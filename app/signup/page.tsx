@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { calculateFee } from "@/lib/feeCalculator";
 
 const GRADES = [
   "Grade 6",
@@ -16,18 +17,6 @@ const GRADES = [
 ];
 const MEDIUMS = ["Tamil", "English"];
 const MODES = ["Group", "Physical", "Online", "One-to-One"];
-
-function calculateFee(grade: string, medium: string): number {
-  let baseFee = 500;
-  const gNum = parseInt(grade.replace(/\D/g, ""), 10);
-
-  if (gNum >= 6 && gNum <= 9) baseFee = 500;
-  else if (gNum >= 10 && gNum <= 11) baseFee = 600;
-  else if (gNum >= 12 && gNum <= 13) baseFee = 700;
-
-  if (medium.toLowerCase() === "english") baseFee += 100;
-  return baseFee;
-}
 
 const INPUT_CLASS =
   "w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-xs text-white placeholder-slate-500 outline-none transition-colors focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]";

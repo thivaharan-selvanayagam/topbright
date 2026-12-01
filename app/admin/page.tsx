@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { calculateFee } from "@/lib/feeCalculator";
 
 type Tab =
   | "submissions"
@@ -60,18 +61,6 @@ const SCHOOL_TERMS = ["Term 1", "Term 2", "Term 3"];
 
 const INPUT_CLASS =
   "w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]";
-
-function calculateFee(grade: string, medium: string): number {
-  let baseFee = 500;
-  const gNum = parseInt(grade.replace(/\D/g, ""), 10);
-
-  if (gNum >= 6 && gNum <= 9) baseFee = 400;
-  else if (gNum >= 10 && gNum <= 11) baseFee = 500;
-  else if (gNum >= 12 && gNum <= 13) baseFee = 700;
-
-  if (medium.toLowerCase() === "english") baseFee += 100;
-  return baseFee;
-}
 
 function formatTime12h(time24: string) {
   if (!time24) return "";

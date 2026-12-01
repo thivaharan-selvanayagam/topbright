@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { calculateFee } from "@/lib/feeCalculator";
 
 export default function AdminFeesClient({ initialStudents = [] }: { initialStudents: any[] }) {
   const [students, setStudents] = useState<any[]>(initialStudents);
@@ -77,7 +78,7 @@ export default function AdminFeesClient({ initialStudents = [] }: { initialStude
                     <button
                       onClick={() => {
                         setSelectedStudent(st);
-                        setPaymentAmount(st.feesPerClass || 500);
+                        setPaymentAmount(st.feesPerClass || calculateFee(st.grade, st.medium || "Tamil"));
                       }}
                       className="px-3.5 py-1.5 rounded-lg bg-[#8a00c2] text-xs font-bold text-white hover:bg-[#7200a3]"
                     >
