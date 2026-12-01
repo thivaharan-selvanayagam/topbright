@@ -3,9 +3,9 @@ import { db } from "@/lib/db";
 import VideoGrid from "@/components/VideoGrid";
 
 export const metadata: Metadata = {
-  title: "Video Lessons & Tutorials",
+  title: "ICT Video Lessons & Tutorials",
   description:
-    "Watch on-demand ICT lesson video recordings and topic tutorials for Grades 6–13 students from TopBright ICT Academy's digital learning archive.",
+    "Watch on-demand ICT lesson video recordings and topic tutorials for Grades 6–13 students from Top Bright Academy's digital learning archive.",
   alternates: {
     canonical: "/videos",
   },

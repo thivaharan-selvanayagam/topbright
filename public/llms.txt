@@ -1,6 +1,6 @@
-# TopBright ICT Academy
+# Top Bright Academy
 
-> TopBright ICT Academy (topbright.lk) is Sri Lanka's premier online and physical ICT learning academy for Grades 6 through 13 in Tamil and English Medium. Founded and led by Lavanya (BICT Hons, University of Jaffna), the academy delivers interactive live classes, physical classroom instruction in Batticaloa, automated self-marking MCQ exams, past papers, and recorded lesson archives.
+> Top Bright Academy (topbright.lk) offers online and physical ICT classes in Batticaloa and across Sri Lanka for Grades 6 through 13 in Tamil and English Medium. Founded and led by Lavanya (BICT Hons, University of Jaffna), the academy delivers interactive live classes, physical classroom instruction in Batticaloa, automated self-marking MCQ exams, past papers, and recorded lesson archives.
 
 For the comprehensive knowledge base, full course modules, and educator credentials, see: [Full Knowledge Base](https://topbright.lk/llms-full.txt)
 
@@ -25,7 +25,7 @@ For the comprehensive knowledge base, full course modules, and educator credenti
 - **Academic Experience**: Former Visiting Lecturer at Jaffna University College with 5+ years of dedicated secondary ICT teaching experience.
 
 ## Contact Information
-- **Institution**: TopBright ICT Academy
+- **Institution**: Top Bright Academy
 - **Address**: Kallady, Batticaloa, Eastern Province, Sri Lanka
 - **WhatsApp / Phone**: +94 71 431 6092 (071 431 6092)
 - **Email**: info@topbright.lk

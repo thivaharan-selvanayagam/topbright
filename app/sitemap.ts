@@ -7,11 +7,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", changeFrequency: "daily" as const, priority: 1.0 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/enroll", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/timetable", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/downloads", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/notes", changeFrequency: "weekly" as const, priority: 0.85 },
+    { path: "/exams", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/videos", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
-    { path: "/login", changeFrequency: "monthly" as const, priority: 0.5 },
+    { path: "/privacy", changeFrequency: "yearly" as const, priority: 0.3 },
+    { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },
   ];
 
   return routes.map((route) => ({

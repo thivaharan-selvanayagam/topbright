@@ -1,13 +1,17 @@
 "use client";
 
-import { useMemo, useState, useRef, useEffect } from "react";
+import { useMemo, useState, useRef, useEffect, useCallback } from "react";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import settings from "@/data/settings.json";
 import type { DownloadItem } from "@/lib/types";
 
 const STANDARD_CATEGORIES = [
   "Past Papers",
+  "Python & Practical Sheets",
+  "Unit Notes",
+  "Books",
   "Model Papers",
   "School Exam Papers",
-  "Books",
 ] as const;
 
 const SCHOOL_TERMS = ["Term 1", "Term 2", "Term 3"] as const;
@@ -48,6 +52,14 @@ function ViewIcon() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+    </svg>
+  );
+}
+
 function EmptyVaultIcon() {
   return (
     <svg className="w-12 h-12 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -57,13 +69,50 @@ function EmptyVaultIcon() {
 }
 
 export default function DownloadsList({ items = [] }: { items: DownloadItem[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const initialCategory = searchParams.get("category") || "";
+  const initialGrade = searchParams.get("grade") || "All";
+  const initialTerm = searchParams.get("term") || "All";
+  const initialQuery = searchParams.get("q") || "";
+
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [activeSubCategory, setActiveSubCategory] = useState<string>("All");
-  const [activeGrade, setActiveGrade] = useState<string>("All");
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [activeSubCategory, setActiveSubCategory] = useState<string>(initialTerm);
+  const [activeGrade, setActiveGrade] = useState<string>(initialGrade);
+  const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
+
+  const updateUrlParams = useCallback(
+    (next: { category?: string; grade?: string; term?: string; q?: string }) => {
+      const params = new URLSearchParams();
+      if (next.category && next.category !== "All") params.set("category", next.category);
+      if (next.grade && next.grade !== "All") params.set("grade", next.grade);
+      if (next.term && next.term !== "All") params.set("term", next.term);
+      if (next.q && next.q.trim()) params.set("q", next.q.trim());
+
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router]
+  );
+
+  // Sync if URL query params change externally (e.g., clicking deep links)
+  useEffect(() => {
+    const cat = searchParams.get("category") || "";
+    const grd = searchParams.get("grade") || "All";
+    const trm = searchParams.get("term") || "All";
+    const q = searchParams.get("q") || "";
+    setSelectedCategory(cat);
+    setActiveGrade(grd);
+    setActiveSubCategory(trm);
+    setSearchQuery(q);
+    setCurrentPage(1);
+  }, [searchParams]);
 
   // Smooth scroll directly to the top of results after page state renders
   useEffect(() => {
@@ -73,7 +122,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
     }
 
     if (containerRef.current) {
-      const navbarOffset = 100; // Offset for sticky navbar header
+      const navbarOffset = 100;
       const elementPosition = containerRef.current.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - navbarOffset;
 
@@ -97,8 +146,9 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
     return ordered;
   }, [items]);
 
-  // Fallback to active available category
+  // Fallback to active available category ("All" allowed when searching)
   const currentCategory = useMemo(() => {
+    if (selectedCategory === "All") return "All";
     if (selectedCategory && availableCategories.includes(selectedCategory)) {
       return selectedCategory;
     }
@@ -119,7 +169,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
   // 3. Filter grades for active category and subcategory
   const availableGrades = useMemo(() => {
     const categoryItems = items.filter((i) => {
-      if (i.category !== currentCategory) return false;
+      if (currentCategory !== "All" && i.category !== currentCategory) return false;
       if (
         currentCategory === "School Exam Papers" &&
         activeSubCategory !== "All" &&
@@ -143,8 +193,9 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
 
   // 4. Final Filtered Items
   const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
-      if (item.category !== currentCategory) return false;
+      if (currentCategory !== "All" && item.category !== currentCategory) return false;
       if (
         currentCategory === "School Exam Papers" &&
         activeSubCategory !== "All" &&
@@ -155,9 +206,13 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
       if (activeGrade !== "All" && item.grade !== activeGrade) {
         return false;
       }
+      if (q) {
+        const haystack = `${item.title} ${item.description || ""} ${item.grade} ${item.category}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
       return true;
     });
-  }, [items, currentCategory, activeSubCategory, activeGrade]);
+  }, [items, currentCategory, activeSubCategory, activeGrade, searchQuery]);
 
   // 5. Pagination Logic (12 items per page)
   const totalPages = Math.ceil(filteredItems.length / ITEMS_PER_PAGE);
@@ -171,6 +226,19 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
     setActiveSubCategory("All");
     setActiveGrade("All");
     setCurrentPage(1);
+    updateUrlParams({ category: cat, grade: "All", term: "All", q: searchQuery });
+  };
+
+  const handleGradeSelect = (g: string) => {
+    setActiveGrade(g);
+    setCurrentPage(1);
+    updateUrlParams({ category: currentCategory, grade: g, term: activeSubCategory, q: searchQuery });
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    setCurrentPage(1);
+    updateUrlParams({ category: currentCategory, grade: activeGrade, term: activeSubCategory, q: val });
   };
 
   if (availableCategories.length === 0) {
@@ -189,8 +257,65 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
 
   return (
     <div ref={containerRef} className="space-y-8 select-none">
+      {/* SEARCH BAR + QUICK RESET */}
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div className="relative flex-1 max-w-md">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2">
+            <SearchIcon />
+          </span>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Search by year, topic, Python, SQL, Grade 11..."
+            className="w-full rounded-xl border border-white/10 bg-slate-900/90 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
+          />
+        </div>
+        <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
+          <span>
+            Showing <strong className="text-white">{filteredItems.length}</strong> files
+          </span>
+          {(searchQuery || activeGrade !== "All" || currentCategory === "All") && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveGrade("All");
+                setActiveSubCategory("All");
+                setSelectedCategory(availableCategories[0] || "");
+                setCurrentPage(1);
+                updateUrlParams({});
+              }}
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white transition"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* CATEGORY FOLDER TABS */}
       <div className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-4">
+        <button
+          onClick={() => handleCategorySelect("All")}
+          className={`group relative flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-300 ${
+            currentCategory === "All"
+              ? "border-[#8a00c2] bg-gradient-to-r from-[#8a00c2]/30 to-purple-950/80 text-white shadow-lg shadow-[#8a00c2]/20 ring-1 ring-[#8a00c2]/50"
+              : "border-white/10 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:bg-slate-900 hover:text-white"
+          }`}
+        >
+          <span>All Files</span>
+          <span
+            className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-extrabold ${
+              currentCategory === "All"
+                ? "bg-[#f0822b] text-slate-950"
+                : "bg-white/5 text-slate-500"
+            }`}
+          >
+            {items.length}
+          </span>
+        </button>
+
         {availableCategories.map((cat) => {
           const isActive = currentCategory === cat;
           const count = items.filter((i) => i.category === cat).length;
@@ -237,6 +362,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                     setActiveSubCategory(sub);
                     setActiveGrade("All");
                     setCurrentPage(1);
+                    updateUrlParams({ category: currentCategory, grade: "All", term: sub, q: searchQuery });
                   }}
                   className={`rounded-xl px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
                     isSubActive
@@ -260,10 +386,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
             return (
               <button
                 key={g}
-                onClick={() => {
-                  setActiveGrade(g);
-                  setCurrentPage(1);
-                }}
+                onClick={() => handleGradeSelect(g)}
                 className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
                   isGradeActive
                     ? "bg-[#8a00c2] text-white shadow-md shadow-[#8a00c2]/30"
@@ -297,6 +420,11 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                           {item.subCategory}
                         </span>
                       )}
+                      {item.comingSoon && (
+                        <span className="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-300 uppercase">
+                          Pending Upload
+                        </span>
+                      )}
                     </div>
                     {item.fileSize && (
                       <span className="font-mono text-[11px] text-slate-500 font-semibold">
@@ -316,24 +444,39 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                  <a
-                    href={item.fileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-bold text-slate-300 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
-                  >
-                    <ViewIcon />
-                    <span>Preview</span>
-                  </a>
+                  {item.comingSoon || !item.fileUrl ? (
+                    <a
+                      href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+                        `Hi Lavanya Teacher, could you please share the ${item.title} (${item.grade}) ICT past paper?`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20"
+                    >
+                      Request via WhatsApp →
+                    </a>
+                  ) : (
+                    <>
+                      <a
+                        href={item.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-bold text-slate-300 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+                      >
+                        <ViewIcon />
+                        <span>Preview</span>
+                      </a>
 
-                  <a
-                    href={item.fileUrl}
-                    download={item.fileName || item.title}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#8a00c2]/20 transition-all hover:bg-[#7200a3] hover:scale-105"
-                  >
-                    <DownloadIcon />
-                    <span>Download</span>
-                  </a>
+                      <a
+                        href={item.fileUrl}
+                        download={item.fileName || item.title}
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#8a00c2]/20 transition-all hover:bg-[#7200a3] hover:scale-105"
+                      >
+                        <DownloadIcon />
+                        <span>Download</span>
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -367,7 +510,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
       ) : (
         <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-8 text-center backdrop-blur-md">
           <p className="font-mono text-xs font-semibold text-slate-400">
-            No downloadable materials match the selected grade or term filter.
+            No downloadable materials match your current search or filter.
           </p>
         </div>
       )}

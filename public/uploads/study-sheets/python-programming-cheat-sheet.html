@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Programming Quick Reference Sheet | TopBright ICT Academy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    header { border-bottom: 3px solid #8a00c2; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; color: #0f172a; font-size: 26px; }
+    .meta { color: #8a00c2; font-weight: 700; font-size: 13px; margin-top: 4px; }
+    h2 { color: #8a00c2; border-left: 4px solid #f0822b; padding-left: 10px; margin-top: 28px; font-size: 18px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+    .tip { background: #fff7ed; border: 1px solid #fdba74; padding: 12px 16px; border-radius: 8px; margin-top: 16px; font-size: 14px; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Python Programming Quick Reference &amp; Code Sheet</h1>
+    <div class="meta">TopBright ICT Academy (topbright.lk) · Grades 10–13 (G.C.E. O/L &amp; A/L ICT)</div>
+    <p class="no-print"><button onclick="window.print()" style="margin-top:10px;padding:8px 14px;background:#8a00c2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Print / Save as PDF</button></p>
+  </header>
+
+  <h2>1. Variables, Data Types &amp; Input/Output</h2>
+  <pre><code>name = input("Enter student name: ")   # Always returns str
+marks = int(input("Enter marks: "))    # Type casting to integer
+gpa = float(input("Enter GPA: "))      # Type casting to float
+passed = marks >= 40                   # Boolean (True / False)
+print(f"{name} scored {marks} marks.")</code></pre>
+
+  <h2>2. Operators (Exam Essentials)</h2>
+  <table>
+    <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+    <tr><td><code>/</code></td><td>Float Division</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+    <tr><td><code>//</code></td><td>Floor (Integer) Division</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+    <tr><td><code>%</code></td><td>Modulus (Remainder)</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+    <tr><td><code>**</code></td><td>Exponentiation (Power)</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
+  </table>
+
+  <h2>3. Control Structures (Selection &amp; Iteration)</h2>
+  <pre><code># Selection (if / elif / else)
+if marks >= 75:
+    grade = "A"
+elif marks >= 65:
+    grade = "B"
+elif marks >= 55:
+    grade = "C"
+else:
+    grade = "S/W"
+
+# For loop with range(start, stop, step)
+total = 0
+for i in range(1, 11):
+    total += i
+
+# While loop
+n = 5
+while n > 0:
+    print(n)
+    n -= 1</code></pre>
+
+  <h2>4. Lists, Tuples, Dictionaries &amp; Functions</h2>
+  <pre><code>scores = [78, 85, 92, 64]
+scores.append(88)
+print(len(scores), max(scores), sum(scores))
+
+student = {"id": "ICT001", "name": "Nithusha", "grade": 12}
+print(student["name"])
+
+def factorial(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result</code></pre>
+
+  <h2>5. File Handling (G.C.E. A/L Syllabus)</h2>
+  <pre><code># Writing to a file
+with open("marks.txt", "w") as f:
+    f.write("ICT001,85\n")
+
+# Reading lines from a file
+with open("marks.txt", "r") as f:
+    for line in f:
+        print(line.strip())</code></pre>
+
+  <div class="tip">
+    <strong>Exam Tip:</strong> Always trace loop boundary values carefully (<code>range(1, 5)</code> produces <code>1, 2, 3, 4</code> — it stops before 5) and remember Python indentation is mandatory (4 spaces).
+  </div>
+</body>
+</html>

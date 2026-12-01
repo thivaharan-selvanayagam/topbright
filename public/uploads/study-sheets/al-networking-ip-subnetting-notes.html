@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A/L ICT Data Communication &amp; Networking Notes | TopBright ICT Academy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    header { border-bottom: 3px solid #8a00c2; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: #8a00c2; font-weight: 700; font-size: 13px; margin-top: 4px; }
+    h2 { color: #8a00c2; border-left: 4px solid #f0822b; padding-left: 10px; margin-top: 28px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unit Notes: Data Communication, OSI Model &amp; IP Subnetting</h1>
+    <div class="meta">TopBright ICT Academy (topbright.lk) · G.C.E. A/L ICT (Grades 12–13)</div>
+    <p class="no-print"><button onclick="window.print()" style="margin-top:10px;padding:8px 14px;background:#8a00c2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Print / Save as PDF</button></p>
+  </header>
+
+  <h2>1. OSI 7-Layer Model &amp; Key Protocols</h2>
+  <table>
+    <tr><th>Layer</th><th>Name</th><th>PDU</th><th>Key Protocols / Devices</th></tr>
+    <tr><td>7</td><td>Application</td><td>Data</td><td>HTTP, HTTPS, DNS, SMTP, FTP, DHCP</td></tr>
+    <tr><td>6</td><td>Presentation</td><td>Data</td><td>SSL/TLS encryption, JPEG, ASCII/UTF-8</td></tr>
+    <tr><td>5</td><td>Session</td><td>Data</td><td>Session setup, authentication, checkpoints</td></tr>
+    <tr><td>4</td><td>Transport</td><td>Segment</td><td>TCP (reliable), UDP (fast/connectionless), Port numbers</td></tr>
+    <tr><td>3</td><td>Network</td><td>Packet</td><td>IPv4, IPv6, ICMP, Routers, Logical addressing</td></tr>
+    <tr><td>2</td><td>Data Link</td><td>Frame</td><td>Ethernet, MAC addresses, Switches, Bridges</td></tr>
+    <tr><td>1</td><td>Physical</td><td>Bits</td><td>Cables (UTP, Fiber), Hubs, Repeaters, Signals</td></tr>
+  </table>
+
+  <h2>2. IPv4 Classes &amp; Subnetting Formulas</h2>
+  <ul>
+    <li><strong>Class A:</strong> 1.0.0.0 – 126.255.255.255 (Default Mask: <code>255.0.0.0</code> /8)</li>
+    <li><strong>Class B:</strong> 128.0.0.0 – 191.255.255.255 (Default Mask: <code>255.255.0.0</code> /16)</li>
+    <li><strong>Class C:</strong> 192.0.0.0 – 223.255.255.255 (Default Mask: <code>255.255.255.0</code> /24)</li>
+    <li><strong>Usable Hosts per Subnet:</strong> <code>2^h - 2</code> (where <code>h</code> = number of host bits; subtract 2 for Network ID and Broadcast ID)</li>
+    <li><strong>Number of Subnets:</strong> <code>2^s</code> (where <code>s</code> = borrowed subnet bits)</li>
+  </ul>
+</body>
+</html>

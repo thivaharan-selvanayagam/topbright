@@ -52,24 +52,24 @@ export default function Footer() {
             <Link href="/" className="inline-block transition-transform hover:scale-105">
               <Image
                 src="/logo_nav.png"
-                alt="TopBright Academy Logo"
+                alt="Top Bright Academy Logo"
                 width={240}
                 height={56}
                 className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-sm font-medium">
-              TopBright Academy provides specialized ICT education for Grades 6–13 across Batticaloa and online. Featuring live lectures, past paper practice, and automated diagnostic testing.
+              Top Bright Academy provides specialized ICT education for Grades 6–13 across Batticaloa and online. Featuring live lectures, past paper practice, and automated diagnostic testing.
             </p>
             
             {/* CLICKABLE ADMISSIONS LINK */}
             <div className="pt-2">
               <Link
-                href="/contact"
+                href="/enroll"
                 className="group inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-mono font-semibold text-slate-200 transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50 hover:text-white"
               >
                 <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Admissions Open for {new Date().getFullYear()} Batches</span>
+                <span>Admissions Open for 2027 Intakes</span>
                 <span className="text-[#f0822b] transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </div>
@@ -84,8 +84,10 @@ export default function Footer() {
               {[
                 { label: "About Academy", href: "/about" },
                 { label: "Class Timetable", href: "/timetable" },
-                { label: "Video Lessons", href: "/videos" },
                 { label: "Study Downloads", href: "/downloads" },
+                { label: "Unit Notes & Python", href: "/notes" },
+                { label: "MCQ Quizzes & Exams", href: "/exams" },
+                { label: "Video Lessons", href: "/videos" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link
@@ -162,7 +164,7 @@ export default function Footer() {
 
         {/* BOTTOM COPYRIGHT BAR */}
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
-          <p>© {new Date().getFullYear()} TopBright Academy, Batticaloa. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Top Bright Academy, Batticaloa. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#f0822b] transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#f0822b] transition-colors">Terms of Service</Link>

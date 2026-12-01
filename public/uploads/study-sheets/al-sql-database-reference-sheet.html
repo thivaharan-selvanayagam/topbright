@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database &amp; SQL Reference Sheet | TopBright ICT Academy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    header { border-bottom: 3px solid #8a00c2; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: #8a00c2; font-weight: 700; font-size: 13px; margin-top: 4px; }
+    h2 { color: #8a00c2; border-left: 4px solid #f0822b; padding-left: 10px; margin-top: 28px; font-size: 18px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Relational Databases (RDBMS), Normalization &amp; SQL Sheet</h1>
+    <div class="meta">TopBright ICT Academy (topbright.lk) · G.C.E. O/L &amp; A/L ICT (Grades 11–13)</div>
+    <p class="no-print"><button onclick="window.print()" style="margin-top:10px;padding:8px 14px;background:#8a00c2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Print / Save as PDF</button></p>
+  </header>
+
+  <h2>1. Normalization Forms (A/L Core)</h2>
+  <ul>
+    <li><strong>1NF (First Normal Form):</strong> Atomic values only — eliminate repeating groups and multi-valued attributes.</li>
+    <li><strong>2NF (Second Normal Form):</strong> In 1NF + remove <em>partial dependencies</em> (non-key attributes must depend on the entire composite primary key).</li>
+    <li><strong>3NF (Third Normal Form):</strong> In 2NF + remove <em>transitive dependencies</em> (non-key attributes must not depend on other non-key attributes).</li>
+  </ul>
+
+  <h2>2. Essential SQL Commands (DDL &amp; DML)</h2>
+  <pre><code>-- Create Table (DDL)
+CREATE TABLE Student (
+  StudentID VARCHAR(10) PRIMARY KEY,
+  FullName VARCHAR(100) NOT NULL,
+  Grade INT,
+  Marks INT
+);
+
+-- Insert Record (DML)
+INSERT INTO Student VALUES ('ICT001', 'Aarav', 12, 88);
+
+-- Query with Filter & Sorting
+SELECT FullName, Marks
+FROM Student
+WHERE Grade = 12 AND Marks >= 75
+ORDER BY Marks DESC;
+
+-- Aggregate & Group By
+SELECT Grade, COUNT(*) AS TotalStudents, AVG(Marks) AS AvgMarks
+FROM Student
+GROUP BY Grade;
+
+-- Update & Delete
+UPDATE Student SET Marks = 91 WHERE StudentID = 'ICT001';
+DELETE FROM Student WHERE StudentID = 'ICT001';</code></pre>
+</body>
+</html>

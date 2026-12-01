@@ -1,0 +1,173 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import EnrollForm from "@/components/EnrollForm";
+
+export const metadata: Metadata = {
+  title: "ICT Class Enrollment & 2027 Batch Registration",
+  description:
+    "Enroll in Top Bright Academy's 2027 O/L, 2027 A/L, and Junior ICT (Grades 6–9) online and physical classes in Batticaloa, Sri Lanka.",
+  alternates: {
+    canonical: "/enroll",
+  },
+};
+
+const INTAKE_BATCHES = [
+  {
+    badge: "2027 Intake",
+    title: "2027 O/L ICT Batch",
+    grades: "Grades 10 – 11",
+    desc: "Complete national syllabus, Python & SQL practicals, and auto-marked MCQ speed drills.",
+    href: "/enroll?batch=2027+O%2FL+Intake&grade=Grade+10",
+    accent: "border-[#8a00c2]/40 hover:border-[#8a00c2]",
+  },
+  {
+    badge: "2027 Intake",
+    title: "2027 A/L ICT Batch",
+    grades: "Grades 12 – 13",
+    desc: "Advanced algorithms, Python OOP, networking, RDBMS normalization, and island-rank prep.",
+    href: "/enroll?batch=2027+A%2FL+Intake&grade=Grade+12",
+    accent: "border-[#f0822b]/40 hover:border-[#f0822b]",
+  },
+  {
+    badge: "2027 Intake",
+    title: "2027 Junior ICT Batch",
+    grades: "Grades 6 – 9",
+    desc: "Early computational thinking, Scratch block coding, hardware, and school term test mastery.",
+    href: "/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6",
+    accent: "border-emerald-500/40 hover:border-emerald-400",
+  },
+];
+
+export default function EnrollPage() {
+  return (
+    <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+      <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-[#8a00c2]/20 blur-[150px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#f0822b]/15 blur-[150px]" />
+
+      {/* Header */}
+      <section className="relative border-b border-white/10 pt-20 pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-emerald-300 uppercase">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+            2027 Intakes Now Open
+          </span>
+          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+            Enroll In{" "}
+            <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
+              Top Bright Academy
+            </span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
+            Reserve your seat for our 2027 O/L, 2027 A/L, or Junior ICT (Grades 6–9) batches. Choose between interactive online live streams nationwide or physical classroom coaching at our Kallady, Batticaloa center in Tamil or English medium.
+          </p>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative z-10 space-y-12">
+        {/* Quick 2027 Batch Selector Cards */}
+        <div>
+          <h2 className="font-display text-xl font-bold text-white uppercase tracking-wider mb-5">
+            Quick-Select 2027 Intake Batch
+          </h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            {INTAKE_BATCHES.map((b) => (
+              <Link
+                key={b.title}
+                href={b.href}
+                className={`group rounded-2xl border bg-slate-900/80 p-6 transition-all duration-300 hover:-translate-y-1 ${b.accent}`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#f0822b]">
+                    {b.badge}
+                  </span>
+                  <span className="font-mono text-xs text-slate-400">{b.grades}</span>
+                </div>
+                <h3 className="font-display text-lg font-bold text-white group-hover:text-[#f0822b] transition-colors">
+                  {b.title}
+                </h3>
+                <p className="mt-2 text-xs text-slate-400 leading-relaxed">{b.desc}</p>
+                <span className="mt-4 inline-block text-xs font-bold text-purple-300 group-hover:text-white">
+                  Select This Batch →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Main Form + Onboarding Steps */}
+        <div className="grid gap-8 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-7 rounded-3xl border border-purple-500/30 bg-slate-900/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+            <div className="mb-6 pb-4 border-b border-white/10">
+              <h2 className="font-display text-2xl font-bold text-white uppercase">
+                Student Registration Form
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Complete the details below. Lavanya Teacher will confirm your timetable slot via WhatsApp.
+              </p>
+            </div>
+            <Suspense
+              fallback={
+                <div className="py-12 text-center font-mono text-xs text-slate-400">
+                  Loading enrollment form...
+                </div>
+              }
+            >
+              <EnrollForm />
+            </Suspense>
+          </div>
+
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-7">
+              <h3 className="font-display text-lg font-bold text-white uppercase mb-4">
+                What Happens After You Apply?
+              </h3>
+              <ol className="space-y-4 text-xs sm:text-sm text-slate-300 list-none p-0">
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#8a00c2] font-mono text-xs font-bold text-white">
+                    1
+                  </span>
+                  <span>
+                    <strong className="text-white block">Batch Confirmation (Within 2 Hours)</strong>
+                    We message you on WhatsApp with available class times and medium options.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f0822b] font-mono text-xs font-bold text-slate-950">
+                    2
+                  </span>
+                  <span>
+                    <strong className="text-white block">Student Portal Credentials</strong>
+                    Receive your personal Student ID for auto-marked MCQ exams, unit notes, and HD class replays.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-mono text-xs font-bold text-slate-950">
+                    3
+                  </span>
+                  <span>
+                    <strong className="text-white block">Join Your First Session</strong>
+                    Attend live online or in-person at Kallady, Batticaloa with full digital study tutes.
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-mono uppercase text-slate-400">Need Schedule First?</p>
+                <p className="text-sm font-bold text-white mt-0.5">Browse All Grades 6–13 Times</p>
+              </div>
+              <Link
+                href="/timetable"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition"
+              >
+                Timetable →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

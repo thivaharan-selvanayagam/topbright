@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import settings from "@/data/settings.json";
 
 function CodeIcon() {
@@ -220,16 +221,23 @@ export default function AcademicRoadmapSection() {
                 <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-mono text-slate-400 uppercase">Availability</span>
-                    <span className="text-xs font-bold text-emerald-400">Open for 2026</span>
+                    <span className="text-xs font-bold text-emerald-400">Open for 2027 Intake</span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleOpenEnroll(item.defaultGrade)}
-                    className="inline-flex items-center justify-center rounded-xl bg-[#8a00c2] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8a00c2]/30 transition-all hover:bg-[#7200a3] hover:scale-105 active:scale-95"
-                  >
-                    Enroll Now &rarr;
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/enroll?grade=${encodeURIComponent(item.defaultGrade)}&batch=${encodeURIComponent(
+                        item.stage === "Stage 01"
+                          ? "2027 Junior Intake (Grades 6–9)"
+                          : item.stage === "Stage 02"
+                          ? "2027 O/L Intake"
+                          : "2027 A/L Intake"
+                      )}`}
+                      className="inline-flex items-center justify-center rounded-xl bg-[#8a00c2] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8a00c2]/30 transition-all hover:bg-[#7200a3] hover:scale-105 active:scale-95"
+                    >
+                      2027 Batch →
+                    </Link>
+                  </div>
                 </div>
               </div>
             );
@@ -329,7 +337,7 @@ export default function AcademicRoadmapSection() {
                   Direct Admissions
                 </span>
                 <h3 className="font-display text-xl font-bold text-white mt-1">
-                  Enroll in TopBright ICT
+                  Enroll in Top Bright Academy
                 </h3>
               </div>
               <button

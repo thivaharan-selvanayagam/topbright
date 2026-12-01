@@ -18,7 +18,7 @@ export default function WhyChooseUsSection() {
         <div className="grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
-              Why TopBright Academy
+              Why Top Bright Academy
             </span>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl">
               Built specifically for Sri Lankan ICT syllabus excellence.

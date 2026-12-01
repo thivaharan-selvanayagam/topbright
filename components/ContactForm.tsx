@@ -43,7 +43,7 @@ export default function ContactForm({ whatsapp }: { whatsapp: string }) {
             <option value="" className="bg-[#0d0114] text-slate-400">
               Select grade
             </option>
-            {["6", "7", "8", "9", "10", "11", "12"].map((g) => (
+            {["6", "7", "8", "9", "10", "11", "12", "13"].map((g) => (
               <option key={g} value={g} className="bg-[#0d0114] text-white">
                 Grade {g}
               </option>

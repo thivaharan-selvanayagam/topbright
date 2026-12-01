@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, phone, grade, medium, mode, place } = body;
+    const { name, phone, grade, batch, medium, mode, place } = body;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -34,6 +34,10 @@ export async function POST(req: NextRequest) {
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
             <td style="padding: 10px 0; color: #94a3b8; width: 40%;">Student Name:</td>
             <td style="padding: 10px 0; color: #ffffff; font-weight: bold;">${name}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <td style="padding: 10px 0; color: #94a3b8;">Intake Batch:</td>
+            <td style="padding: 10px 0; color: #f0822b; font-weight: bold;">${batch || "2027 Intake"}</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
             <td style="padding: 10px 0; color: #94a3b8;">Grade:</td>

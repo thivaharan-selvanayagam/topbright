@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Systems &amp; Logic Gates Unit Notes | TopBright ICT Academy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    header { border-bottom: 3px solid #8a00c2; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; }
+    .meta { color: #8a00c2; font-weight: 700; font-size: 13px; margin-top: 4px; }
+    h2 { color: #8a00c2; border-left: 4px solid #f0822b; padding-left: 10px; margin-top: 28px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+    .box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 8px; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unit Notes: Number Systems &amp; Boolean Logic Gates</h1>
+    <div class="meta">TopBright ICT Academy (topbright.lk) · G.C.E. O/L (Grades 10–11) &amp; A/L Revision</div>
+    <p class="no-print"><button onclick="window.print()" style="margin-top:10px;padding:8px 14px;background:#8a00c2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Print / Save as PDF</button></p>
+  </header>
+
+  <h2>1. Number Systems Overview</h2>
+  <table>
+    <tr><th>System</th><th>Base (Radix)</th><th>Digits Used</th><th>Example</th></tr>
+    <tr><td>Binary</td><td>2</td><td>0, 1</td><td>10110<sub>2</sub></td></tr>
+    <tr><td>Octal</td><td>8</td><td>0 – 7</td><td>26<sub>8</sub></td></tr>
+    <tr><td>Decimal</td><td>10</td><td>0 – 9</td><td>22<sub>10</sub></td></tr>
+    <tr><td>Hexadecimal</td><td>16</td><td>0 – 9, A – F (10–15)</td><td>16<sub>16</sub></td></tr>
+  </table>
+
+  <h2>2. Fast Conversion Rules</h2>
+  <div class="box">
+    <ul>
+      <li><strong>Decimal → Binary:</strong> Repeatedly divide by 2 and read remainders from bottom to top.</li>
+      <li><strong>Binary → Octal:</strong> Group binary digits into sets of <strong>3 bits</strong> from right to left (4-2-1 weights).</li>
+      <li><strong>Binary → Hexadecimal:</strong> Group binary digits into sets of <strong>4 bits</strong> from right to left (8-4-2-1 weights).</li>
+      <li><strong>Two's Complement (A/L):</strong> Invert all bits (1's complement) and add 1 to represent negative integers.</li>
+    </ul>
+  </div>
+
+  <h2>3. Basic &amp; Combinational Logic Gates</h2>
+  <table>
+    <tr><th>Gate</th><th>Boolean Expression</th><th>Output Rule</th></tr>
+    <tr><td>AND</td><td>A · B</td><td>1 only when ALL inputs are 1</td></tr>
+    <tr><td>OR</td><td>A + B</td><td>1 when AT LEAST ONE input is 1</td></tr>
+    <tr><td>NOT</td><td>A' or Ā</td><td>Inverts the input (0 → 1, 1 → 0)</td></tr>
+    <tr><td>NAND</td><td>(A · B)'</td><td>Universal gate; 0 only when all inputs are 1</td></tr>
+    <tr><td>NOR</td><td>(A + B)'</td><td>Universal gate; 1 only when all inputs are 0</td></tr>
+    <tr><td>XOR</td><td>A ⊕ B</td><td>1 when inputs are DIFFERENT</td></tr>
+  </table>
+
+  <h2>4. Key Boolean Algebra Laws (De Morgan's Theorems)</h2>
+  <ul>
+    <li><strong>(A + B)' = A' · B'</strong></li>
+    <li><strong>(A · B)' = A' + B'</strong></li>
+    <li>Identity Laws: <code>A + 0 = A</code>, <code>A · 1 = A</code></li>
+    <li>Complement Laws: <code>A + A' = 1</code>, <code>A · A' = 0</code></li>
+  </ul>
+</body>
+</html>

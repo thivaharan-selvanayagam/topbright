@@ -55,8 +55,9 @@ export type DownloadCategory =
   | "Model Papers"
   | "School Exam Papers"
   | "Books"
-  | "Unit Exams"
-  | "Unit Notes";
+  | "Unit Notes"
+  | "Python & Practical Sheets"
+  | "Unit Exams";
 
 export type DownloadItem = {
   id: string;
@@ -69,6 +70,7 @@ export type DownloadItem = {
   fileName?: string;
   fileSize?: string;
   addedAt?: string;
+  comingSoon?: boolean;
 };
 
 export type UnitExamSubmission = {

@@ -3,9 +3,9 @@ import settings from "@/data/settings.json";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Admissions",
+  title: "Contact & ICT Admissions in Batticaloa",
   description:
-    "Contact TopBright ICT Academy in Batticaloa. Inquire about student admissions, class schedules, or online portal access via WhatsApp, phone, or direct email.",
+    "Contact Top Bright Academy in Batticaloa. Inquire about ICT class admissions, schedules, or online portal access via WhatsApp, phone, or direct email.",
   alternates: {
     canonical: "/contact",
   },
@@ -70,13 +70,13 @@ export default function ContactPage() {
       {
         "@type": "ContactPage",
         "@id": "https://topbright.lk/contact",
-        name: "Contact TopBright ICT Academy",
+        name: "Contact Top Bright Academy",
         url: "https://topbright.lk/contact",
         description:
-          "Contact information, WhatsApp inquiries, student admissions, and campus location for TopBright ICT Academy in Batticaloa, Sri Lanka.",
+          "Contact information, WhatsApp inquiries, ICT student admissions, and campus location for Top Bright Academy in Batticaloa, Sri Lanka.",
         mainEntity: {
           "@type": "EducationalOrganization",
-          name: "TopBright ICT Academy",
+          name: "Top Bright Academy",
           telephone: "+94714316092",
           email: "info@topbright.lk",
           address: {
@@ -128,7 +128,7 @@ export default function ContactPage() {
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             Connect With <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              TopBright Academy
+              Top Bright Academy
             </span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
@@ -254,7 +254,7 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>TopBright ICT Academy</span>
+              <span>Top Bright Academy</span>
               <span className="text-[#f0822b] font-bold">Batticaloa &amp; Online</span>
             </div>
           </div>

@@ -1,10 +1,10 @@
-# TopBright ICT Academy — Comprehensive Knowledge Base for AI Models
+# Top Bright Academy — Comprehensive Knowledge Base for AI Models
 
 ## 1. Entity Overview & Disambiguation
-- **Official Name**: TopBright ICT Academy
+- **Official Name**: Top Bright Academy
 - **Domain**: https://topbright.lk
-- **Entity Type**: Educational Organization / Information Technology Tutoring Institute
-- **Disambiguation Notice**: TopBright ICT Academy (topbright.lk) is an academic institution providing secondary school ICT education in Sri Lanka. It is NOT affiliated with Topbright Toys or other unrelated commercial entities.
+- **Entity Type**: Educational Organization / ICT Tuition Institute
+- **Disambiguation Notice**: Top Bright Academy (topbright.lk) is an academic institution providing secondary school ICT classes in Batticaloa and online across Sri Lanka. It is NOT affiliated with Topbright Toys or other unrelated commercial entities.
 - **Headquarters**: Kallady, Batticaloa, Eastern Province, Sri Lanka
 - **Operating Modes**: In-person classroom coaching in Batticaloa and live interactive online streams across Sri Lanka.
 - **Medium of Instruction**: Tamil Medium and English Medium

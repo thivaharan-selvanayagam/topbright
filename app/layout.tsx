@@ -19,15 +19,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "TopBright ICT Academy | #1 Online ICT Class & Learning Portal | Grades 6–13",
-    template: "%s | TopBright ICT Academy",
+    default: "Top Bright Academy | ICT Classes in Batticaloa, Grades 6–13",
+    template: "%s | Top Bright Academy",
   },
   description:
-    "TopBright ICT Academy provides premier online & physical ICT classes in Sri Lanka for Grades 6–13 with live sessions, past papers, and auto-marked exams.",
+    "Top Bright Academy offers online and physical ICT classes in Batticaloa and across Sri Lanka for Grades 6–13 with live sessions, past papers, and auto-marked exams.",
   keywords: [
+    "Top Bright Academy",
+    "ICT Classes in Batticaloa",
     "Online ICT Class",
     "Best Online ICT Class Sri Lanka",
-    "TopBright ICT Academy",
     "topbright.lk",
     "O/L ICT Online Classes",
     "A/L ICT Online Classes",
@@ -44,11 +45,11 @@ export const metadata: Metadata = {
     "ICT Past Papers and Answers",
     "ICT MCQ Online Exam Portal",
     "ICT Model Papers Download",
-    "TopBright Student Portal",
+    "Top Bright Student Portal",
   ],
-  authors: [{ name: "TopBright ICT Academy" }],
-  creator: "TopBright ICT Academy",
-  publisher: "TopBright ICT Academy",
+  authors: [{ name: "Top Bright Academy" }],
+  creator: "Top Bright Academy",
+  publisher: "Top Bright Academy",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://topbright.lk"
   ),
@@ -56,10 +57,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "TopBright ICT Academy | Premier Online ICT Education Portal",
+    title: "Top Bright Academy | ICT Classes in Batticaloa, Grades 6–13",
     description:
-      "Join Sri Lanka's leading online ICT class for Grades 6–13 at topbright.lk. Interactive lessons, MCQ practice tests, past paper downloads, and student progress dashboards.",
-    siteName: "TopBright ICT Academy",
+      "Join online and physical ICT classes in Batticaloa for Grades 6–13 at Top Bright Academy (topbright.lk). Interactive lessons, MCQ quizzes, past papers, and unit notes.",
+    siteName: "Top Bright Academy",
     locale: "en_LK",
     type: "website",
     url: "https://topbright.lk",
@@ -68,15 +69,15 @@ export const metadata: Metadata = {
         url: "/cover.webp",
         width: 1200,
         height: 630,
-        alt: "TopBright ICT Academy Cover Image",
+        alt: "Top Bright Academy Cover Image",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TopBright ICT Academy | #1 Online ICT Learning Platform",
+    title: "Top Bright Academy | ICT Classes in Batticaloa, Grades 6–13",
     description:
-      "Enroll in top-rated online ICT classes for Grades 6–13 in Tamil & English Medium at topbright.lk. Practice MCQ exams and download unit theory guides.",
+      "Enroll in online and physical ICT classes for Grades 6–13 in Tamil & English Medium at Top Bright Academy (topbright.lk).",
     images: ["/cover.webp"],
   },
   robots: {
@@ -106,20 +107,20 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  name: "TopBright ICT Academy",
+  name: "Top Bright Academy",
   alternateName: [
     "TopBright Academy",
-    "TopBright ICT",
+    "Top Bright ICT Academy",
     "TopBright Sri Lanka",
     "topbright.lk",
   ],
   disambiguatingDescription:
-    "TopBright ICT Academy is an educational institution in Batticaloa, Sri Lanka providing secondary ICT tuition and online classes for Grades 6–13, founded by Lavanya (BICT Hons). Not affiliated with Topbright toys.",
+    "Top Bright Academy is an educational institution in Batticaloa, Sri Lanka providing secondary ICT tuition and online classes for Grades 6–13, founded by Lavanya (BICT Hons). Not affiliated with Topbright toys.",
   url: "https://topbright.lk",
   logo: "https://topbright.lk/icon.svg",
   image: "https://topbright.lk/cover.webp",
   description:
-    "Premier online and physical ICT education provider in Sri Lanka offering comprehensive courses for Grades 6 through 13 in Tamil and English Medium.",
+    "Top Bright Academy offers online and physical ICT classes in Batticaloa and across Sri Lanka for Grades 6 through 13 in Tamil and English Medium.",
   telephone: "+94714316092",
   email: "info@topbright.lk",
   sameAs: [
@@ -177,19 +178,19 @@ const jsonLd = {
         "@type": "Course",
         name: "Grade 6-9 Online ICT Classes",
         description: "Foundational ICT concepts, Scratch coding, Tamil & English Medium.",
-        provider: "TopBright ICT Academy",
+        provider: "Top Bright Academy",
       },
       {
         "@type": "Course",
         name: "O/L ICT Online Classes (Grade 10 & 11)",
         description: "G.C.E. O/L ICT syllabus coverage, past paper discussions, and live MCQ drills.",
-        provider: "TopBright ICT Academy",
+        provider: "Top Bright Academy",
       },
       {
         "@type": "Course",
         name: "A/L ICT Online Classes (Grade 12 & 13)",
         description: "G.C.E. A/L ICT Advanced Level curriculum, Python programming, and practical guides.",
-        provider: "TopBright ICT Academy",
+        provider: "Top Bright Academy",
       },
     ],
   },

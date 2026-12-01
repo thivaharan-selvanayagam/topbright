@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
 import { db } from "@/lib/db";
 import DownloadsList from "@/components/DownloadsList";
 import type { DownloadItem } from "@/lib/types";
@@ -7,9 +9,9 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Study Vault & Past Papers",
+  title: "ICT Study Vault & Past Papers",
   description:
-    "Download free G.C.E. O/L and A/L ICT past papers, model exam papers, unit notes, and school syllabus textbooks from TopBright Academy's Study Vault.",
+    "Download free G.C.E. O/L and A/L ICT past papers, model exam papers, unit notes, and school syllabus textbooks from Top Bright Academy's Study Vault.",
   alternates: {
     canonical: "/downloads",
   },
@@ -34,9 +36,11 @@ export default async function DownloadsPage() {
   // Fetch files dynamically from database storage
   const allDownloads = await db.downloads.all().catch(() => []);
 
-  // Filter out internal student materials (Unit Exams & Unit Notes)
+  // Filter out internal student-only Unit Exams and leftover test placeholders
   const publicItems = (allDownloads as DownloadItem[]).filter(
-    (item) => item.category !== "Unit Exams" && item.category !== "Unit Notes"
+    (item) =>
+      item.category !== "Unit Exams" &&
+      !/^test(\s*\d*)?$/i.test(item.title.trim())
   );
 
   const downloadsJsonLd = {
@@ -83,15 +87,39 @@ export default async function DownloadsPage() {
 
       {/* Downloads List Component */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
-        <div className="mb-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-            Available Study Materials &amp; Past Papers
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Filter by study category or grade level to download syllabus PDFs and past paper discussions.
-          </p>
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Available Study Materials &amp; Past Papers
+            </h2>
+            <p className="text-sm text-slate-400 mt-1">
+              Filter by category, grade level, or search directly to download syllabus PDFs, Python sheets, and unit notes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/notes"
+              className="rounded-xl border border-[#8a00c2]/40 bg-[#8a00c2]/15 px-4 py-2 text-xs font-bold text-purple-200 transition hover:bg-[#8a00c2] hover:text-white"
+            >
+              Interactive Unit Notes →
+            </Link>
+            <Link
+              href="/exams"
+              className="rounded-xl border border-[#f0822b]/40 bg-[#f0822b]/15 px-4 py-2 text-xs font-bold text-[#f0822b] transition hover:bg-[#f0822b] hover:text-slate-950"
+            >
+              Practice MCQ Quizzes →
+            </Link>
+          </div>
         </div>
-        <DownloadsList items={publicItems} />
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-8 text-center font-mono text-xs text-slate-400">
+              Loading Study Vault...
+            </div>
+          }
+        >
+          <DownloadsList items={publicItems} />
+        </Suspense>
 
         {/* Study Vault Resource Matrix Table */}
         <div className="mt-16 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl">

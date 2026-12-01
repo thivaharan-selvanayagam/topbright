@@ -4,9 +4,9 @@ import Image from "next/image";
 import CtaSection from "@/sections/home/CtaSection";
 
 export const metadata: Metadata = {
-  title: "About Academy & Educator",
+  title: "About Us — ICT Classes & Educator in Batticaloa",
   description:
-    "Learn about TopBright ICT Academy and lead tutor Lavanya (BICT Hons). Offering proven physical classes in Batticaloa and interactive online courses islandwide.",
+    "Learn about Top Bright Academy and lead tutor Lavanya (BICT Hons). Offering physical ICT classes in Batticaloa and interactive online courses islandwide.",
   alternates: {
     canonical: "/about",
   },
@@ -108,7 +108,7 @@ export default function AboutPage() {
       {
         "@type": "EducationalOrganization",
         "@id": "https://topbright.lk/#organization",
-        name: "TopBright ICT Academy",
+        name: "Top Bright Academy",
         url: "https://topbright.lk",
         logo: "https://topbright.lk/icon.svg",
         sameAs: [
@@ -138,7 +138,7 @@ export default function AboutPage() {
         jobTitle: "Founder & Lead ICT Educator",
         worksFor: {
           "@type": "EducationalOrganization",
-          name: "TopBright ICT Academy",
+          name: "Top Bright Academy",
         },
         alumniOf: "University of Jaffna",
         knowsAbout: [
@@ -178,7 +178,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            About TopBright Academy
+            About Top Bright Academy
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight max-w-4xl">
             ICT Education Rooted In <br />
@@ -187,7 +187,7 @@ export default function AboutPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            TopBright ICT Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering top-tier ICT education for students from Grade 6 to Advanced Level across Sri Lanka. Through structured physical classes in Batticaloa and interactive online learning nationwide, we provide syllabus-aligned curriculum coverage, rigorous past paper analysis, and automated digital self-assessments designed to turn complex computer concepts into top exam results.
+            Top Bright Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering top-tier ICT education for students from Grade 6 to Advanced Level across Sri Lanka. Through structured physical classes in Batticaloa and interactive online learning nationwide, we provide syllabus-aligned curriculum coverage, rigorous past paper analysis, and automated digital self-assessments designed to turn complex computer concepts into top exam results.
           </p>
         </div>
       </section>
@@ -216,7 +216,7 @@ export default function AboutPage() {
                       BICT (Hons) · University of Jaffna
                     </p>
                     <p className="text-[11px] text-slate-600 font-medium mt-1">
-                      Founder &amp; Lead ICT Educator at TopBright Academy
+                      Founder &amp; Lead ICT Educator at Top Bright Academy
                     </p>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-                At TopBright Academy, classes are engineered and taught directly by <strong className="text-slate-900">Lavanya</strong>, bringing tertiary academic rigour and standardized teaching techniques to secondary school ICT syllabi.
+                At Top Bright Academy, classes are engineered and taught directly by <strong className="text-slate-900">Lavanya</strong>, bringing tertiary academic rigour and standardized teaching techniques to secondary school ICT syllabi.
               </p>
 
               {/* Credential Cards Grid */}
@@ -343,7 +343,7 @@ export default function AboutPage() {
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase tracking-tight">
                 Why Students Excel At <br />
                 <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
-                  TopBright Academy.
+                  Top Bright Academy.
                 </span>
               </h2>
 
@@ -475,7 +475,7 @@ export default function AboutPage() {
               Frequently Asked Questions
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">
-              Questions About TopBright Academy
+              Questions About Top Bright Academy
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base font-medium">
               Common questions from parents and students regarding our educator qualifications, curriculum, and course formats.

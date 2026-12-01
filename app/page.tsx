@@ -11,20 +11,43 @@ import StudyVaultSection from "@/sections/home/StudyVaultSection";
 import ForParentsSection from "@/sections/home/ForParentsSection";
 import FaqSection from "@/sections/home/FaqSection";
 import { faqs } from "@/data/faqs";
+import { db } from "@/lib/db";
+import type { DownloadItem } from "@/lib/types";
 import CtaSection from "@/sections/home/CtaSection";
 import WhatWeOfferSection from "@/sections/home/WhatWeOfferSection";
 import AcademicRoadmapSection from "@/sections/home/AcademicRoadmapSection";
 
 export const metadata: Metadata = {
-  title: "TopBright ICT Academy | Premier Online & Physical ICT Classes | Grades 6–13",
+  title: {
+    absolute: "Top Bright Academy | ICT Classes in Batticaloa, Grades 6–13",
+  },
   description:
-    "TopBright ICT Academy provides premier online & physical ICT classes in Sri Lanka for Grades 6–13 with live sessions, past papers, and auto-marked exams.",
+    "Top Bright Academy offers online and physical ICT classes in Batticaloa and across Sri Lanka for Grades 6–13 with live sessions, past papers, and auto-marked exams.",
   alternates: {
     canonical: "/",
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const allDownloads = (await db.downloads.all().catch(() => [])) as DownloadItem[];
+  const validPublic = allDownloads.filter(
+    (d) =>
+      d.fileUrl &&
+      !d.comingSoon &&
+      d.category !== "Unit Exams" &&
+      !/^test(\s*\d*)?$/i.test(d.title.trim())
+  );
+
+  // Pick 3 diverse featured resources: latest A/L Past Paper, latest O/L Past Paper, and Python/Notes sheet
+  const alPaper = validPublic.find((d) => d.category === "Past Papers" && d.title.includes("A/L"));
+  const olPaper = validPublic.find((d) => d.category === "Past Papers" && d.title.includes("O/L"));
+  const sheetOrBook =
+    validPublic.find((d) => d.category === "Python & Practical Sheets") ||
+    validPublic.find((d) => d.category === "Unit Notes") ||
+    validPublic.find((d) => d.category === "Books");
+
+  const featuredResources = [alPaper, olPaper, sheetOrBook].filter(Boolean) as DownloadItem[];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -53,7 +76,7 @@ export default function HomePage() {
       <HowItWorksSection />
       <HallOfFameSection />
       <TestimonialsSection />
-      <StudyVaultSection />
+      <StudyVaultSection featuredItems={featuredResources} />
       <ForParentsSection />
       <AcademicRoadmapSection/>
       <FaqSection />

@@ -7,10 +7,15 @@ export async function GET() {
   const urlList = [
     `https://${host}/`,
     `https://${host}/about`,
-    `https://${host}/contact`,
+    `https://${host}/enroll`,
     `https://${host}/timetable`,
     `https://${host}/downloads`,
+    `https://${host}/notes`,
+    `https://${host}/exams`,
     `https://${host}/videos`,
+    `https://${host}/contact`,
+    `https://${host}/privacy`,
+    `https://${host}/terms`,
     `https://${host}/llms.txt`,
     `https://${host}/llms-full.txt`,
   ];

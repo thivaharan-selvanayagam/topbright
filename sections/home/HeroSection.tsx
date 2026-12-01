@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import settings from "@/data/settings.json";
 
 export default function HeroSection() {
@@ -19,31 +20,62 @@ export default function HeroSection() {
           <p className="font-mono text-sm font-semibold text-[#8a00c2]">
             Online · Physical · ICT Classes · Grade 6 – 13
           </p>
-         <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold leading-[1.12] text-slate-900">
-  Master Grades 6-13 ICT &amp; Excel in Your Exams
-  <span className="mt-2 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
-    with TopBright ICT Academy
-  </span>
-</h1>
+          <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold leading-[1.12] text-slate-900">
+            Excel in Your Exams with ICT classes
+            <span className="mt-2 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
+              from Top Bright Academy
+            </span>
+          </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
-            TopBright ICT Academy is Sri Lanka&apos;s leading online and physical ICT learning platform for Grades 6 through 13 students, offering comprehensive syllabus coverage in Tamil and English medium. We combine interactive live lectures and physical classes in Batticaloa with instant-marked online MCQ exams, downloadable past papers, complete unit theory guides, and 24/7 recorded video archives to help every student achieve exam mastery.
+            Top Bright Academy is Sri Lanka&apos;s leading online and physical ICT learning platform for Grades 6 through 13 students, offering comprehensive syllabus coverage in Tamil and English medium. We combine interactive live lectures and physical classes in Batticaloa with instant-marked online MCQ exams, downloadable past papers, complete unit theory guides, and 24/7 recorded video archives to help every student achieve exam mastery.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/enroll"
+              className="group relative overflow-hidden rounded-md bg-[#8a00c2] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#8a00c2]/20 transition hover:bg-[#7200a3] focus-ring"
+            >
+              <span className="relative z-10">Enroll for 2027 Intakes →</span>
+            </Link>
             <Link 
               href="/timetable" 
-              className="group relative overflow-hidden rounded-md bg-[#8a00c2] px-6 py-3 text-sm font-medium text-white shadow-md shadow-[#8a00c2]/20 transition hover:bg-[#7200a3] focus-ring"
+              className="rounded-md border border-[#8a00c2]/30 bg-white px-5 py-3 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#8a00c2] hover:text-[#8a00c2] focus-ring"
             >
-              <span className="relative z-10">View class timetable</span>
+              View class timetable
             </Link>
             <a 
               href={`https://wa.me/${settings.whatsapp}`} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="rounded-md border border-[#8a00c2]/30 bg-white px-6 py-3 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#f0822b] hover:text-[#f0822b] focus-ring"
+              className="rounded-md border border-emerald-500/30 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-800 shadow-sm transition hover:border-emerald-600 hover:bg-emerald-100 focus-ring"
             >
-              Message on WhatsApp
+              WhatsApp
             </a>
+          </div>
+
+          {/* 2027 Intake Batch Quick Buttons */}
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              2027 Batches:
+            </span>
+            <Link
+              href="/enroll?batch=2027+O%2FL+Intake&grade=Grade+10"
+              className="rounded-full border border-[#8a00c2]/30 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-bold text-[#8a00c2] transition hover:bg-[#8a00c2] hover:text-white"
+            >
+              2027 O/L Batch
+            </Link>
+            <Link
+              href="/enroll?batch=2027+A%2FL+Intake&grade=Grade+12"
+              className="rounded-full border border-[#f0822b]/40 bg-[#f0822b]/10 px-3.5 py-1 text-xs font-bold text-[#c2590c] transition hover:bg-[#f0822b] hover:text-white"
+            >
+              2027 A/L Batch
+            </Link>
+            <Link
+              href="/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6"
+              className="rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+            >
+              2027 Junior (G6–9)
+            </Link>
           </div>
 
           <div className="mt-10 flex items-center gap-2 font-mono text-xs text-slate-500">
@@ -90,10 +122,13 @@ export default function HeroSection() {
 
             {/* LAVANYA PHOTO CONTAINER */}
             <div className="relative h-[380px] sm:h-[420px] w-full overflow-hidden bg-gradient-to-b from-[#8a00c2]/5 to-slate-100">
-              <img
+              <Image
                 src="/topbright_hero.webp"
-                alt="Lavanya - Lead ICT Educator"
-                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                alt="Lavanya - Lead ICT Educator at Top Bright Academy"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               
               {/* Gradient overlay for contrast */}

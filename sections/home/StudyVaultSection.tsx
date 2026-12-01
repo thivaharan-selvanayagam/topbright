@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { DownloadItem } from "@/lib/types";
 
 function VaultFolderIcon() {
   return (
@@ -34,37 +35,47 @@ function ArrowRightIcon() {
   );
 }
 
-const realResources = [
+const DEFAULT_RESOURCES: DownloadItem[] = [
   {
-    title: "G.C.E. O/L ICT Model Paper & Scheme",
-    type: "Model Paper",
-    format: "PDF Document",
-    size: "2.8 MB",
-    badgeBg: "bg-[#8a00c2]/10 text-[#8a00c2] border-[#8a00c2]/20",
-    icon: PdfFileIcon,
-    link: "/downloads",
+    id: "ORaMqxeE",
+    title: "2025 G.C.E. A/L ICT Past Paper",
+    description: "Official 2025 Advanced Level ICT examination paper.",
+    category: "Past Papers",
+    grade: "Grade 12",
+    fileUrl: "/uploads/1789156871550-2025.pdf",
+    fileName: "2025-AL-ICT-Past-Paper.pdf",
+    fileSize: "1.3 MB",
   },
   {
-    title: "Grade 10 & 11 Python Programming Tute",
-    type: "Study Tute",
-    format: "PDF Handbook",
-    size: "3.4 MB",
-    badgeBg: "bg-[#f0822b]/10 text-[#f0822b] border-[#f0822b]/20",
-    icon: PdfFileIcon,
-    link: "/downloads",
+    id: "8OWN1oIf",
+    title: "2024 G.C.E. O/L ICT Past Paper (Tamil)",
+    description: "Official 2024 Ordinary Level ICT examination paper.",
+    category: "Past Papers",
+    grade: "Grade 11",
+    fileUrl: "/uploads/1789155084857-2024_ol_tamil.pdf",
+    fileName: "2024-OL-ICT-Past-Paper.pdf",
+    fileSize: "2.5 MB",
   },
   {
-    title: "A/L ICT Data Communication Summary",
-    type: "Short Notes",
-    format: "PDF Guide",
-    size: "1.9 MB",
-    badgeBg: "bg-[#8a00c2]/10 text-[#8a00c2] border-[#8a00c2]/20",
-    icon: PdfFileIcon,
-    link: "/downloads",
+    id: "py-sheet-01",
+    title: "Python Programming Quick Reference Sheet",
+    description: "Essential Python syntax, loops, functions, and file handling.",
+    category: "Python & Practical Sheets",
+    grade: "Grade 12",
+    fileUrl: "/uploads/study-sheets/python-programming-cheat-sheet.html",
+    fileName: "TopBright-Python-Cheat-Sheet.html",
+    fileSize: "Printable Sheet",
   },
 ];
 
-export default function StudyVaultSection() {
+export default function StudyVaultSection({
+  featuredItems,
+}: {
+  featuredItems?: DownloadItem[];
+}) {
+  const resources =
+    featuredItems && featuredItems.length > 0 ? featuredItems : DEFAULT_RESOURCES;
+
   return (
     <section className="relative overflow-hidden bg-slate-950 py-24 border-b border-slate-800 text-white select-none">
       {/* Background Soft Glows */}
@@ -72,7 +83,6 @@ export default function StudyVaultSection() {
       <div className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#f0822b]/10 blur-[100px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
@@ -81,9 +91,9 @@ export default function StudyVaultSection() {
               Study Vault
             </span>
             <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white uppercase">
-              Recent Model Papers <br className="hidden sm:inline" />
+              Recent Past Papers <br className="hidden sm:inline" />
               <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
-                &amp; Study Tutes.
+                &amp; Study Sheets.
               </span>
             </h2>
           </div>
@@ -99,26 +109,31 @@ export default function StudyVaultSection() {
 
         {/* Resources Grid */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {realResources.map((res) => {
-            const IconComponent = res.icon;
+          {resources.map((res, idx) => {
+            const badgeBg =
+              idx % 2 === 1
+                ? "bg-[#f0822b]/10 text-[#f0822b] border-[#f0822b]/20"
+                : "bg-[#8a00c2]/10 text-[#d880ff] border-[#8a00c2]/20";
+
             return (
               <div
-                key={res.title}
+                key={res.id || res.title}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-7 shadow-2xl shadow-slate-950/20 transition-all duration-300 hover:-translate-y-2 hover:border-[#8a00c2]/50 hover:shadow-[#8a00c2]/20"
               >
-                {/* Dynamic gradient background effect on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#8a00c2]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                 <div className="relative z-10">
                   {/* Top Badges */}
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider ${res.badgeBg}`}>
-                      <IconComponent />
-                      {res.type}
+                    <span className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider ${badgeBg}`}>
+                      <PdfFileIcon />
+                      {res.category}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-400">
-                      {res.size}
-                    </span>
+                    {res.fileSize && (
+                      <span className="font-mono text-xs font-semibold text-slate-400">
+                        {res.fileSize}
+                      </span>
+                    )}
                   </div>
 
                   {/* Title */}
@@ -126,29 +141,37 @@ export default function StudyVaultSection() {
                     {res.title}
                   </h3>
 
-                  {/* Format Subtitle */}
+                  {/* Subtitle */}
                   <p className="mt-2 font-mono text-xs text-slate-400 font-medium">
-                    Format: <span className="text-slate-200 font-semibold">{res.format}</span>
+                    Grade: <span className="text-slate-200 font-semibold">{res.grade}</span>
+                    {res.description ? ` · ${res.description}` : ""}
                   </p>
                 </div>
 
-                {/* Bottom CTA Button Line */}
-                <div className="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between relative z-10">
-                  <Link
-                    href={res.link}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#8a00c2] group-hover:text-[#f0822b] transition-colors"
+                {/* Direct File Actions */}
+                <div className="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between gap-3 relative z-10">
+                  <a
+                    href={res.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-white/30 hover:text-white transition"
                   >
-                    <span>Download Resource</span>
-                    <DownloadIcon />
-                  </Link>
+                    Preview
+                  </a>
 
-                  <div className="h-1.5 w-1.5 rounded-full bg-slate-700 group-hover:bg-[#f0822b] transition-colors" />
+                  <a
+                    href={res.fileUrl}
+                    download={res.fileName || res.title}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#d880ff] group-hover:text-[#f0822b] transition-colors"
+                  >
+                    <span>Download File</span>
+                    <DownloadIcon />
+                  </a>
                 </div>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

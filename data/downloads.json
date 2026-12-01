@@ -77,6 +77,50 @@
     "fileSize": "0.1 MB"
   },
   {
+    "id": "py-sheet-01",
+    "title": "Python Programming Quick Reference & Code Sheet",
+    "description": "Essential Python syntax, operators, loops, lists, dictionaries, functions, and file handling for O/L & A/L ICT.",
+    "category": "Python & Practical Sheets",
+    "grade": "Grade 12",
+    "fileUrl": "/uploads/study-sheets/python-programming-cheat-sheet.html",
+    "fileName": "TopBright-Python-Cheat-Sheet.html",
+    "fileSize": "Printable Sheet",
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "sql-sheet-01",
+    "title": "Relational Databases (RDBMS), Normalization & SQL Sheet",
+    "description": "1NF, 2NF, 3NF rules plus DDL and DML SQL query examples for G.C.E. O/L & A/L exams.",
+    "category": "Python & Practical Sheets",
+    "grade": "Grade 12",
+    "fileUrl": "/uploads/study-sheets/al-sql-database-reference-sheet.html",
+    "fileName": "TopBright-SQL-Database-Sheet.html",
+    "fileSize": "Printable Sheet",
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "note-ol-01",
+    "title": "Unit Notes: Number Systems & Boolean Logic Gates",
+    "description": "Binary/Octal/Hex conversions, Two's Complement, Logic Gate truth tables, and De Morgan's Laws.",
+    "category": "Unit Notes",
+    "grade": "Grade 10",
+    "fileUrl": "/uploads/study-sheets/ol-number-systems-logic-gates-notes.html",
+    "fileName": "TopBright-Number-Systems-Logic-Notes.html",
+    "fileSize": "Printable Note",
+    "addedAt": "2026-12-01"
+  },
+  {
+    "id": "note-al-01",
+    "title": "Unit Notes: Data Communication, OSI Model & IP Subnetting",
+    "description": "Complete 7-layer OSI breakdown, TCP/UDP comparison, IPv4 classes, and subnetting formulas.",
+    "category": "Unit Notes",
+    "grade": "Grade 13",
+    "fileUrl": "/uploads/study-sheets/al-networking-ip-subnetting-notes.html",
+    "fileName": "TopBright-AL-Networking-Notes.html",
+    "fileSize": "Printable Note",
+    "addedAt": "2026-12-01"
+  },
+  {
     "id": "4t0MPvXL",
     "title": "ICT Book Grade 11 English Medium",
     "description": "5th Edition (2019)",
@@ -174,6 +218,18 @@
     "fileName": "2024.pdf",
     "addedAt": "2026-09-11",
     "fileSize": "4.5 MB"
+  },
+  {
+    "id": "al-2023-pending",
+    "title": "2023 A/L",
+    "description": "2023 GCE AL ICT Past Paper (PDF upload in progress — request directly on WhatsApp)",
+    "category": "Past Papers",
+    "grade": "Grade 12",
+    "fileUrl": "",
+    "fileName": "2023_al_ict.pdf",
+    "addedAt": "2026-12-01",
+    "fileSize": "Pending PDF",
+    "comingSoon": true
   },
   {
     "id": "a_Z-yPvO",
@@ -320,7 +376,7 @@
   },
   {
     "id": "63oY8Spq",
-    "title": "2019",
+    "title": "2019 O/L",
     "description": "2019 O/L past paper",
     "category": "Past Papers",
     "grade": "Grade 11",
@@ -347,7 +403,7 @@
     "category": "Past Papers",
     "grade": "Grade 11",
     "fileUrl": "/uploads/1789154641654-2017_ol_tamil.pdf",
-    "fileName": "2018_ol_tamil.pdf",
+    "fileName": "2017_ol_tamil.pdf",
     "addedAt": "2026-09-11",
     "fileSize": "0.8 MB"
   },
@@ -358,7 +414,7 @@
     "category": "Past Papers",
     "grade": "Grade 11",
     "fileUrl": "/uploads/1789154609512-2016_ol_tamil.pdf",
-    "fileName": "2017_ol_tamil.pdf",
+    "fileName": "2016_ol_tamil.pdf",
     "addedAt": "2026-09-11",
     "fileSize": "0.7 MB"
   },
