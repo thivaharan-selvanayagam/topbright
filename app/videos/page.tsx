@@ -56,25 +56,34 @@ export default async function VideosPage() {
       <section className="relative overflow-hidden border-b border-[#8a00c2]/30 bg-[#0d0114]">
         <div className="absolute -left-20 -top-20 h-80 w-80 animate-pulse rounded-full bg-[#8a00c2]/25 blur-[120px]" />
         <div className="container-page relative z-10 py-16">
-          <p className="font-mono text-sm font-medium text-[#f0822b]">Videos</p>
+          <p className="font-mono text-sm font-medium text-[#f0822b]">Curated ICT Video Library</p>
           <h1 className="mt-3 max-w-2xl font-display text-3xl font-semibold text-white sm:text-4xl">
-            Lesson recordings, whenever you need them
+            Curated Recommended ICT Tutorials
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Access high-definition recorded lessons and video tutorials from Top Bright Academy covering key Grade 6 through 13 ICT topics. Whether revising complex algorithms, reviewing practical spreadsheet formulas, or catching up on missed live classes, our curated video library delivers clear, step-by-step instruction accessible around the clock for every enrolled student.
+            Explore hand-picked ICT video tutorials recommended by Top Bright Academy for Grades 6 through 13 revision. Enrolled students can also access our private live class recordings inside the Student Portal.
           </p>
         </div>
       </section>
 
       {/* Video Grid Section */}
       <section className="container-page relative z-10 py-14">
-        <div className="mb-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-            Available Class Video Lectures &amp; Practical Guides
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Browse our video collection by grade level and subject category.
-          </p>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Recommended YouTube Tutorials &amp; Practical Guides
+            </h2>
+            <p className="text-sm text-slate-400 mt-1">
+              Browse curated tutorials by grade level and subject topic.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#f0822b]/30 bg-[#f0822b]/10 px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f0822b] self-start sm:self-auto">
+            Curated Recommended Tutorials
+          </span>
+        </div>
+
+        <div className="mb-8 rounded-xl border border-white/10 bg-[#160221]/80 px-4 py-3 text-xs text-slate-300">
+          <strong className="text-white">Note:</strong> This public library includes curated third-party YouTube tutorials selected to support your syllabus revision. Top Bright Academy&apos;s own live class recordings are shared privately with enrolled students via the Student Portal.
         </div>
         <VideoGrid videos={videos as any} />
 

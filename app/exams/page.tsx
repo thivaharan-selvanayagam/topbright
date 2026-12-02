@@ -132,7 +132,7 @@ export default async function ExamsHubPage() {
               Revision Hub
             </span>
             <h3 className="mt-1 font-display text-lg font-bold text-white">
-              Read ICT Unit Notes &amp; Python Sheets →
+              Read ICT Unit Notes &amp; Study Sheets →
             </h3>
             <p className="mt-1 text-xs text-slate-400">
               Review key formulas, logic gates, SQL queries, and Python code before attempting exams.

@@ -44,7 +44,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute left-0 bottom-0 h-80 w-80 rounded-full bg-[#8a00c2]/10 blur-[120px]" />
       <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#f0822b]/10 blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16 pb-20 sm:pb-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           
           {/* BRAND COLUMN */}
@@ -85,7 +85,7 @@ export default function Footer() {
                 { label: "About Academy", href: "/about" },
                 { label: "Class Timetable", href: "/timetable" },
                 { label: "Study Downloads", href: "/downloads" },
-                { label: "Unit Notes & Python", href: "/notes" },
+                { label: "ICT Unit Notes", href: "/notes" },
                 { label: "MCQ Quizzes & Exams", href: "/exams" },
                 { label: "Interactive ICT Tools", href: "/tools" },
                 { label: "Video Lessons", href: "/videos" },

@@ -14,23 +14,23 @@ export default function HeroSection() {
       <div className="absolute -bottom-20 right-10 h-96 w-96 animate-pulse rounded-full bg-[#f0822b]/15 blur-[120px]" style={{ animationDuration: "6s" }} />
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-15" />
 
-      <div className="container-page relative z-20 grid gap-12 py-20 md:grid-cols-[1.15fr_1fr] md:py-28 items-center">
+      <div className="container-page relative z-20 grid gap-10 py-10 sm:py-16 md:grid-cols-[1.15fr_1fr] md:py-24 items-center">
         {/* LEFT COLUMN: HERO CONTENT */}
         <div>
-          <p className="font-mono text-sm font-semibold text-[#8a00c2]">
-            Online · Physical · ICT Classes · Grade 6 – 13
+          <p className="font-mono text-xs sm:text-sm font-semibold text-[#8a00c2]">
+            Online · Physical · ICT Classes · Grades 6 – 13
           </p>
-          <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold leading-[1.12] text-slate-900">
+          <h1 className="mt-3 font-display text-3xl sm:text-5xl font-semibold leading-[1.12] text-slate-900">
             Excel in Your Exams with ICT classes
-            <span className="mt-2 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
+            <span className="mt-1.5 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
               from Top Bright Academy
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
-            Top Bright Academy is Sri Lanka&apos;s leading online and physical ICT learning platform for Grades 6 through 13 students, offering comprehensive syllabus coverage in Tamil and English medium. We combine interactive live lectures and physical classes in Batticaloa with instant-marked online MCQ exams, downloadable past papers, complete unit theory guides, and 24/7 recorded video archives to help every student achieve exam mastery.
+          <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600">
+            Online and physical ICT classes in Batticaloa for Grades 6–13 (Tamil &amp; English medium), taught by Lavanya, BICT (Hons) — with past papers, unit notes, and auto-marked quizzes.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/enroll"
               className="group relative overflow-hidden rounded-md bg-[#8a00c2] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#8a00c2]/20 transition hover:bg-[#7200a3] focus-ring"

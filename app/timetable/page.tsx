@@ -40,7 +40,18 @@ export default async function TimetablePage() {
   const missingGradeEntries = (defaultTimetable as TimetableEntry[]).filter(
     (entry) => !existingGrades.has(entry.grade)
   );
-  const timetable: TimetableEntry[] = [...storedTimetable, ...missingGradeEntries];
+
+  // Protect student privacy on the public timetable: strip personal student names from One-to-One slots
+  const timetable: TimetableEntry[] = [...storedTimetable, ...missingGradeEntries].map((entry) => {
+    if (entry.mode === "One-to-One") {
+      const cleaned = entry.topic.replace(/\s*\([^)]*\)\s*/g, "").trim();
+      return {
+        ...entry,
+        topic: cleaned ? `${cleaned} (Private Slot)` : "Individual One-to-One Coaching",
+      };
+    }
+    return entry;
+  });
 
   const timetableJsonLd = {
     "@context": "https://schema.org",

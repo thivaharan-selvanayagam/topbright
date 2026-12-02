@@ -159,7 +159,7 @@ export default function ContactPage() {
                       <WhatsAppIcon />
                       Instant Messaging
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">24/7 Available</span>
+                    <span className="text-[10px] font-mono text-slate-400">Daily 8 AM – 9 PM</span>
                   </div>
                   <h3 className="font-display text-xl font-bold text-white">WhatsApp Inquiry</h3>
                   <p className="text-xs text-slate-300 font-medium mt-1">Get immediate responses regarding fees, batch times, and study tutes.</p>
@@ -286,15 +286,15 @@ export default function ContactPage() {
                 <tr className="hover:bg-white/[0.02] transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">WhatsApp Desk</td>
                   <td className="py-4 px-4 sm:px-6 font-mono text-[#27c93f] whitespace-nowrap">+94 71 431 6092</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">24 Hours / 7 Days</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Under 15 Mins</td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Daily: 8 AM – 9 PM</td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Same Day (Usually 1–2 hrs)</td>
                   <td className="py-4 px-4 sm:px-6">Batch admission inquiries, fee slips &amp; portal login help</td>
                 </tr>
                 <tr className="hover:bg-white/[0.02] transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Direct Phone Call</td>
                   <td className="py-4 px-4 sm:px-6 font-mono text-[#f0822b] whitespace-nowrap">+94 71 431 6092</td>
                   <td className="py-4 px-4 sm:px-6 whitespace-nowrap">8:00 AM – 8:00 PM</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Immediate</td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">During Call Hours</td>
                   <td className="py-4 px-4 sm:px-6">Direct academic discussion with Lavanya Teacher</td>
                 </tr>
                 <tr className="hover:bg-white/[0.02] transition-colors">

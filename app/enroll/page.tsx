@@ -128,7 +128,7 @@ export default function EnrollPage() {
                     1
                   </span>
                   <span>
-                    <strong className="text-white block">Batch Confirmation (Within 2 Hours)</strong>
+                    <strong className="text-white block">Batch Confirmation (Usually Same Day)</strong>
                     We message you on WhatsApp with available class times and medium options.
                   </span>
                 </li>

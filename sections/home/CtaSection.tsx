@@ -93,7 +93,7 @@ export default function CtaSection() {
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheckIcon />
-            <span>24/7 Student Portal Access</span>
+            <span>Student Portal Access</span>
           </div>
         </div>
 

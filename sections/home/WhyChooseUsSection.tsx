@@ -2,20 +2,20 @@ import Link from "next/link";
 
 const whyChooseUs = [
   {
-    title: "Tailored Exam Strategy",
-    desc: "We dissect past national papers to teach exactly what examiners are looking for.",
-    stat: "98%",
-    statLabel: "Exam Pass Rate",
+    title: "University-Qualified Instruction",
+    desc: "Taught directly by Lavanya, BICT (Hons) from the University of Jaffna and former Visiting Lecturer.",
+    stat: "BICT",
+    statLabel: "Hons Degree",
   },
   {
-    title: "24/7 Recorded Revisions",
-    desc: "Every live class is archived in HD. Revisit complex topics anytime before term tests.",
-    stat: "500+",
-    statLabel: "Video Hours",
+    title: "On-Demand Recorded Revisions",
+    desc: "Live online classes are recorded in HD so enrolled students can revisit complex topics before term tests.",
+    stat: "HD",
+    statLabel: "Class Replays",
   },
   {
     title: "Instant Diagnostic Marks",
-    desc: "Get instant automated breakdowns for your online exams to spot weak units instantly.",
+    desc: "Get immediate automated breakdowns for online MCQ practice tests to spot weak units early.",
     stat: "Live",
     statLabel: "Test Analytics",
   },

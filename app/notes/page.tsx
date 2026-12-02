@@ -3,9 +3,9 @@ import Link from "next/link";
 import NotesHubClient from "@/components/NotesHubClient";
 
 export const metadata: Metadata = {
-  title: "ICT Unit Notes & Python Reference Sheets",
+  title: "ICT Unit Notes & Study Sheets (Grades 6–13)",
   description:
-    "Read and print curated ICT unit revision notes, Python programming cheat sheets, SQL query guides, and networking summaries for Grades 6–13 at Top Bright Academy.",
+    "Read and print curated Sri Lankan school syllabus ICT unit revision notes and study sheets for Grades 6–13 at Top Bright Academy.",
   alternates: {
     canonical: "/notes",
   },
@@ -22,12 +22,12 @@ export default function NotesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            Study Notes &amp; Code Sheets
+            Sri Lankan School Syllabus Notes
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             ICT Unit Notes &amp;{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              Python Sheets
+              Study Sheets
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">

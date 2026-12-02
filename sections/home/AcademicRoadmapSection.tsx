@@ -71,7 +71,7 @@ const roadmaps = [
     title: "O/Level Masterclass",
     badge: "Core Syllabus",
     badgeColor: "bg-[#8a00c2]/20 border-[#8a00c2]/40 text-purple-300",
-    desc: "Targeted national syllabus preparation designed to convert complex theory into guaranteed 'A' passes.",
+    desc: "Targeted national syllabus preparation designed to build strong conceptual clarity and confident O/L exam performance.",
     topics: [
       "Number Systems & Binary Logic",
       "Python Programming & Algorithms",

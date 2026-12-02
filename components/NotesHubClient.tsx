@@ -189,23 +189,14 @@ export default function NotesHubClient() {
 
             <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
               {note.sheetUrl ? (
-                <>
-                  <a
-                    href={note.sheetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white hover:bg-[#7200a3] transition"
-                  >
-                    Open Full Printable Sheet →
-                  </a>
-                  <a
-                    href={note.sheetUrl}
-                    download
-                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white transition"
-                  >
-                    Download Sheet
-                  </a>
-                </>
+                <a
+                  href={note.sheetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white hover:bg-[#7200a3] transition"
+                >
+                  Open Printable Sheet (Print / Save PDF) →
+                </a>
               ) : (
                 <Link
                   href="/downloads?category=Books"

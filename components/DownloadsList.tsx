@@ -455,6 +455,16 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                     >
                       Request via WhatsApp →
                     </a>
+                  ) : item.fileUrl.endsWith(".html") ? (
+                    <a
+                      href={item.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#8a00c2]/20 transition-all hover:bg-[#7200a3]"
+                    >
+                      <ViewIcon />
+                      <span>Open Printable Sheet →</span>
+                    </a>
                   ) : (
                     <>
                       <a
