@@ -121,6 +121,10 @@ export const db = {
     all: () => readJson<import("./types").UnitExamSubmission[]>("unitSubmissions.json", []),
     save: (data: import("./types").UnitExamSubmission[]) => writeJson("unitSubmissions.json", data),
   },
+  enrollments: {
+    all: () => readJson<any[]>("enrollments.json", []),
+    save: (data: any[]) => writeJson("enrollments.json", data),
+  },
   settings: {
     get: () => readJson<import("./types").Settings>("settings.json", {} as import("./types").Settings),
     save: (data: import("./types").Settings) => writeJson("settings.json", data),
