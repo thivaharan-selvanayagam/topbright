@@ -16,9 +16,9 @@ const ALL_GRADES = [
 ];
 
 const BATCH_OPTIONS = [
+  "2027 Junior Intake (Grades 6–9)",
   "2027 O/L Intake",
   "2027 A/L Intake",
-  "2027 Junior Intake (Grades 6–9)",
   "2026 Current Revision Batch",
   "One-to-One Individual Coaching",
 ];

@@ -59,6 +59,12 @@ export default function HeroSection() {
               2027 Batches:
             </span>
             <Link
+              href="/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6"
+              className="rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+            >
+              2027 Junior (G6–9)
+            </Link>
+            <Link
               href="/enroll?batch=2027+O%2FL+Intake&grade=Grade+10"
               className="rounded-full border border-[#8a00c2]/30 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-bold text-[#8a00c2] transition hover:bg-[#8a00c2] hover:text-white"
             >
@@ -69,12 +75,6 @@ export default function HeroSection() {
               className="rounded-full border border-[#f0822b]/40 bg-[#f0822b]/10 px-3.5 py-1 text-xs font-bold text-[#c2590c] transition hover:bg-[#f0822b] hover:text-white"
             >
               2027 A/L Batch
-            </Link>
-            <Link
-              href="/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6"
-              className="rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
-            >
-              2027 Junior (G6–9)
             </Link>
           </div>
 

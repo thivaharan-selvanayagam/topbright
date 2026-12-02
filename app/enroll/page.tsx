@@ -15,6 +15,14 @@ export const metadata: Metadata = {
 const INTAKE_BATCHES = [
   {
     badge: "2027 Intake",
+    title: "2027 Junior ICT Batch",
+    grades: "Grades 6 – 9",
+    desc: "Early computational thinking, Scratch block coding, hardware, and school term test mastery.",
+    href: "/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6",
+    accent: "border-emerald-500/40 hover:border-emerald-400",
+  },
+  {
+    badge: "2027 Intake",
     title: "2027 O/L ICT Batch",
     grades: "Grades 10 – 11",
     desc: "Complete national syllabus, Python & SQL practicals, and auto-marked MCQ speed drills.",
@@ -28,14 +36,6 @@ const INTAKE_BATCHES = [
     desc: "Advanced algorithms, Python OOP, networking, RDBMS normalization, and island-rank prep.",
     href: "/enroll?batch=2027+A%2FL+Intake&grade=Grade+12",
     accent: "border-[#f0822b]/40 hover:border-[#f0822b]",
-  },
-  {
-    badge: "2027 Intake",
-    title: "2027 Junior ICT Batch",
-    grades: "Grades 6 – 9",
-    desc: "Early computational thinking, Scratch block coding, hardware, and school term test mastery.",
-    href: "/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6",
-    accent: "border-emerald-500/40 hover:border-emerald-400",
   },
 ];
 
