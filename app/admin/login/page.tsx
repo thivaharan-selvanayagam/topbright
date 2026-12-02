@@ -48,7 +48,7 @@ export default function AdminLoginPage() {
         <div className="w-full max-w-md">
           <div className="mb-6 text-center">
             <p className="font-mono text-sm font-medium text-[#f0822b]">
-              TopBright ICT Academy
+              Top Bright Academy
             </p>
             <h1 className="mt-2 font-display text-2xl font-semibold text-white">
               Admin Portal Login

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import settings from "@/data/settings.json";
+import defaultTimetable from "@/data/timetable.json";
 import { db } from "@/lib/db";
 import type { TimetableEntry } from "@/lib/types";
 import TimetableClient from "@/components/TimetableClient";
@@ -32,7 +33,14 @@ const timetableFaqs = [
 ];
 
 export default async function TimetablePage() {
-  const timetable: TimetableEntry[] = await db.timetable.all();
+  const storedTimetable: TimetableEntry[] = (await db.timetable.all().catch(() => [])) || [];
+
+  // Ensure every grade (6–13) has schedule entries even if Redis still holds an older snapshot
+  const existingGrades = new Set(storedTimetable.map((t) => t.grade));
+  const missingGradeEntries = (defaultTimetable as TimetableEntry[]).filter(
+    (entry) => !existingGrades.has(entry.grade)
+  );
+  const timetable: TimetableEntry[] = [...storedTimetable, ...missingGradeEntries];
 
   const timetableJsonLd = {
     "@context": "https://schema.org",

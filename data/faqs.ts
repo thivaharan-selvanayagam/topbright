@@ -10,7 +10,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Which mediums and syllabi are covered?",
-    a: "TopBright ICT Academy provides full coverage for Grades 6 through 13 in both Tamil Medium and English Medium, strictly aligned with the Sri Lankan National Curriculum for G.C.E. O/L and A/L examinations.",
+    a: "Top Bright Academy provides full coverage for Grades 6 through 13 in both Tamil Medium and English Medium, strictly aligned with the Sri Lankan National Curriculum for G.C.E. O/L and A/L examinations.",
   },
   {
     q: "Can I switch between physical and online classes?",

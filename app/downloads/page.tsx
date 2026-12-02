@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
+import defaultDownloads from "@/data/downloads.json";
 import { db } from "@/lib/db";
 import DownloadsList from "@/components/DownloadsList";
 import type { DownloadItem } from "@/lib/types";
@@ -33,11 +34,49 @@ const downloadsFaqs = [
 ];
 
 export default async function DownloadsPage() {
-  // Fetch files dynamically from database storage
-  const allDownloads = await db.downloads.all().catch(() => []);
+  // Fetch files dynamically from database storage (Redis in production, local JSON in dev)
+  const storedDownloads = (await db.downloads.all().catch(() => [])) as DownloadItem[];
+  const bundledDownloads = defaultDownloads as DownloadItem[];
+
+  // Merge curated Unit Notes, Python Sheets, and 2023 A/L placeholder if Redis still has an older snapshot
+  const existingIds = new Set(storedDownloads.map((d) => d.id));
+  const hasReal2023AL = storedDownloads.some(
+    (d) =>
+      d.category === "Past Papers" &&
+      /2023/i.test(d.title) &&
+      /a\/l/i.test(d.title) &&
+      !d.comingSoon &&
+      Boolean(d.fileUrl)
+  );
+
+  const curatedAdditions = bundledDownloads.filter((item) => {
+    if (existingIds.has(item.id)) return false;
+    if (item.id === "al-2023-pending") return !hasReal2023AL;
+    return (
+      item.category === "Python & Practical Sheets" ||
+      (item.category === "Unit Notes" && !/^test(\s*\d*)?$/i.test(item.title.trim()))
+    );
+  });
+
+  // Insert 2023 A/L cleanly right after 2024 A/L if added
+  const mergedDownloads: DownloadItem[] = [...storedDownloads];
+  for (const add of curatedAdditions) {
+    if (add.id === "al-2023-pending") {
+      const idx2024 = mergedDownloads.findIndex(
+        (d) => d.category === "Past Papers" && /2024/i.test(d.title) && /a\/l/i.test(d.title)
+      );
+      if (idx2024 !== -1) {
+        mergedDownloads.splice(idx2024 + 1, 0, add);
+      } else {
+        mergedDownloads.push(add);
+      }
+    } else {
+      mergedDownloads.unshift(add);
+    }
+  }
 
   // Filter out internal student-only Unit Exams and leftover test placeholders
-  const publicItems = (allDownloads as DownloadItem[]).filter(
+  const publicItems = mergedDownloads.filter(
     (item) =>
       item.category !== "Unit Exams" &&
       !/^test(\s*\d*)?$/i.test(item.title.trim())
