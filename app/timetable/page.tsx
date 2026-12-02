@@ -77,8 +77,22 @@ export default async function TimetablePage() {
 
         <TimetableClient entries={timetable} />
 
+        {/* Info Box */}
+        <div className="mt-10 rounded-lg border border-[#8a00c2]/30 bg-[#160221] p-6 text-sm text-slate-300 backdrop-blur">
+          Want a one-to-one session outside these times? Message{" "}
+          <a
+            href={`https://wa.me/${settings.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#f0822b] transition-colors hover:underline"
+          >
+            {settings.phone}
+          </a>{" "}
+          on WhatsApp to arrange a time.
+        </div>
+
         {/* Timetable Guidelines List */}
-        <div className="mt-14 rounded-xl border border-[#8a00c2]/30 bg-[#160221]/90 p-6 sm:p-8 backdrop-blur">
+        <div className="mt-12 rounded-xl border border-[#8a00c2]/30 bg-[#160221]/90 p-6 sm:p-8 backdrop-blur">
           <h3 className="font-display text-lg font-bold text-white mb-4">
             Class Attendance &amp; Participation Guidelines
           </h3>
@@ -126,20 +140,6 @@ export default async function TimetablePage() {
               </details>
             ))}
           </div>
-        </div>
-
-        {/* Info Box */}
-        <div className="mt-12 rounded-lg border border-[#8a00c2]/30 bg-[#160221] p-6 text-sm text-slate-300 backdrop-blur">
-          Want a one-to-one session outside these times? Message{" "}
-          <a
-            href={`https://wa.me/${settings.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-[#f0822b] transition-colors hover:underline"
-          >
-            {settings.phone}
-          </a>{" "}
-          on WhatsApp to arrange a time.
         </div>
       </section>
     </div>
