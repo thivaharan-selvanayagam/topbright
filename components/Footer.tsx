@@ -87,6 +87,7 @@ export default function Footer() {
                 { label: "Study Downloads", href: "/downloads" },
                 { label: "Unit Notes & Python", href: "/notes" },
                 { label: "MCQ Quizzes & Exams", href: "/exams" },
+                { label: "Interactive ICT Tools", href: "/tools" },
                 { label: "Video Lessons", href: "/videos" },
               ].map((item) => (
                 <li key={item.label}>

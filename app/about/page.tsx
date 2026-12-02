@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import CtaSection from "@/sections/home/CtaSection";
 
@@ -28,22 +27,6 @@ function BriefcaseIcon() {
   );
 }
 
-function CheckCircleIcon() {
-  return (
-    <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-    </svg>
-  );
-}
-
 const modes = [
   { 
     title: "Online Live Classes", 
@@ -67,24 +50,9 @@ const modes = [
   },
 ];
 
-const pillars = [
-  {
-    title: "Real Exam Blueprint Alignment",
-    desc: "Every theoretical module is linked straight to past national examination questions, marking schemes, and time management strategies.",
-  },
-  {
-    title: "Instant Portal Self-Assessment",
-    desc: "Students don't wait weeks for feedback. Online MCQ exams auto-mark immediately with complete logical explanations provided.",
-  },
-  {
-    title: "Comprehensive Resource Vault",
-    desc: "Subscribers receive full digital access to model papers, downloadable tutes, revision handbooks, and recorded lecture backups.",
-  },
-];
-
 const aboutFaqs = [
   {
-    q: "Who teaches the ICT classes at TopBright Academy?",
+    q: "Who teaches the ICT classes at Top Bright Academy?",
     a: "All classes are led directly by Lavanya, who graduated with a Bachelor of Information and Communication Technology (Honours) from the University of Jaffna and has served as a visiting lecturer at Jaffna University College.",
   },
   {
@@ -96,7 +64,7 @@ const aboutFaqs = [
     a: "Yes, we conduct in-person physical classes at our Kallady, Batticaloa center, along with live interactive online classes streamed nationwide with 24/7 video recording replays.",
   },
   {
-    q: "How does TopBright Academy prepare students for national exams?",
+    q: "How does Top Bright Academy prepare students for national exams?",
     a: "We provide unit-by-unit syllabus coverage, past paper discussions from 2015 to the latest year, model test papers, and instant auto-marked online MCQ assessments through our student portal.",
   },
 ];
@@ -330,102 +298,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 4: OUR TEACHING METHODOLOGY (LIGHT THEME) */}
-      <section className="bg-slate-50 text-slate-900 border-b border-slate-200 py-16 lg:py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid gap-12 lg:grid-cols-12 items-center">
-            
-            <div className="lg:col-span-6 space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/20 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-mono font-bold tracking-widest text-[#8a00c2] uppercase">
-                Academic Philosophy
-              </span>
-              
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase tracking-tight">
-                Why Students Excel At <br />
-                <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
-                  Top Bright Academy.
-                </span>
-              </h2>
-
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-                Secondary ICT is not merely about memorizing hardware terms or software menus. We teach algorithmic logic, system design, binary math, and programming fundamentals with structured exam techniques.
-              </p>
-
-              <ul className="space-y-4 pt-2 list-none p-0">
-                {pillars.map((p) => (
-                  <li key={p.title} className="flex items-start gap-3.5">
-                    <CheckCircleIcon />
-                    <div>
-                      <h4 className="font-display text-sm font-bold text-slate-900">{p.title}</h4>
-                      <p className="text-xs text-slate-600 font-medium mt-0.5 leading-relaxed">{p.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Feature Showcase Box */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl relative overflow-hidden">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-                  <span className="font-mono text-xs font-bold text-slate-500">STUDENT LEARNING ECOSYSTEM</span>
-                  <span className="font-mono text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">ACTIVE 24/7</span>
-                </div>
-
-                <ul className="space-y-4 list-none p-0">
-                  <li className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <span className="text-xs font-mono text-slate-800 font-semibold">1. Live Interactive Lectures</span>
-                    <span className="text-[10px] font-mono text-[#f0822b] font-bold">Online &amp; Physical</span>
-                  </li>
-                  <li className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <span className="text-xs font-mono text-slate-800 font-semibold">2. HD Video Replay Archives</span>
-                    <span className="text-[10px] font-mono text-[#8a00c2] font-bold">Unlimited Access</span>
-                  </li>
-                  <li className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <span className="text-xs font-mono text-slate-800 font-semibold">3. Automated Online Exams</span>
-                    <span className="text-[10px] font-mono text-emerald-600 font-bold">Instant Scoring</span>
-                  </li>
-                </ul>
-
-                <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-mono text-slate-500 block uppercase">Admissions Status</span>
-                    <span className="text-xs font-bold text-slate-900">Open For Grades 6 – 13</span>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[#8a00c2] px-5 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-[#7200a3]"
-                  >
-                    <span>Inquire Batches</span>
-                    <ArrowRightIcon />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: CURRICULUM MATRIX & GRADE COMPARISON (TABLE) */}
-      <section className="bg-slate-900 text-white border-b border-slate-800 py-16 lg:py-20 relative overflow-hidden">
+      {/* SECTION 4: CURRICULUM MATRIX & GRADE COMPARISON (LIGHT THEME) */}
+      <section className="bg-white text-slate-900 border-b border-slate-200 py-16 lg:py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-10">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
               Curriculum Matrix
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase">
               Academic Levels &amp; Course Structure
             </h2>
-            <p className="mt-3 text-slate-300 text-sm sm:text-base font-medium">
+            <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
               A comprehensive overview of our ICT programs across secondary school stages in Tamil and English medium.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/80 shadow-2xl">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-white/10 bg-white/5 font-mono text-[11px] uppercase tracking-wider text-[#f0822b]">
+                <tr className="border-b border-slate-200 bg-slate-100 font-mono text-[11px] uppercase tracking-wider text-[#8a00c2]">
                   <th scope="col" className="py-4 px-4 sm:px-6">Level / Grades</th>
                   <th scope="col" className="py-4 px-4 sm:px-6">Key Focus Areas</th>
                   <th scope="col" className="py-4 px-4 sm:px-6">Medium</th>
@@ -433,9 +324,9 @@ export default function AboutPage() {
                   <th scope="col" className="py-4 px-4 sm:px-6">Assessments</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-slate-300">
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">
+              <tbody className="divide-y divide-slate-200 bg-white text-slate-600">
+                <tr className="hover:bg-purple-50/40 transition-colors">
+                  <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
                     Junior ICT<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 6–9</span>
                   </td>
                   <td className="py-4 px-4 sm:px-6">Foundational hardware, software, Scratch coding, basic logic &amp; spreadsheets</td>
@@ -443,8 +334,8 @@ export default function AboutPage() {
                   <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Physical &amp; Online</td>
                   <td className="py-4 px-4 sm:px-6">Term end tests &amp; practical checks</td>
                 </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">
+                <tr className="hover:bg-purple-50/40 transition-colors">
+                  <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
                     G.C.E. O/L<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 10–11</span>
                   </td>
                   <td className="py-4 px-4 sm:px-6">Number systems, boolean logic, databases, web design &amp; national past paper drills</td>
@@ -452,8 +343,8 @@ export default function AboutPage() {
                   <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Physical, Online &amp; 1-to-1</td>
                   <td className="py-4 px-4 sm:px-6">Auto-marked MCQ exams &amp; paper tutes</td>
                 </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">
+                <tr className="hover:bg-purple-50/40 transition-colors">
+                  <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
                     G.C.E. A/L<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 12–13</span>
                   </td>
                   <td className="py-4 px-4 sm:px-6">Python programming, relational DBMS (SQL), networking, systems analysis &amp; theory</td>
@@ -467,17 +358,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 6: FREQUENTLY ASKED QUESTIONS */}
-      <section className="bg-slate-950 text-white border-b border-slate-800 py-16 lg:py-20 relative overflow-hidden">
+      {/* SECTION 5: FREQUENTLY ASKED QUESTIONS (LIGHT THEME) */}
+      <section className="bg-slate-50 text-slate-900 border-b border-slate-200 py-16 lg:py-20 relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
               Frequently Asked Questions
             </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase">
               Questions About Top Bright Academy
             </h2>
-            <p className="mt-3 text-slate-300 text-sm sm:text-base font-medium">
+            <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
               Common questions from parents and students regarding our educator qualifications, curriculum, and course formats.
             </p>
           </div>
@@ -486,16 +377,16 @@ export default function AboutPage() {
             {aboutFaqs.map((faq, idx) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-white/10 bg-slate-900/80 p-6 transition-all duration-300 hover:border-purple-500/40"
+                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#8a00c2]/40"
                 open={idx === 0}
               >
-                <summary className="flex cursor-pointer items-center justify-between font-display text-base sm:text-lg font-bold text-white group-hover:text-[#f0822b]">
+                <summary className="flex cursor-pointer items-center justify-between font-display text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#8a00c2]">
                   <span>{faq.q}</span>
-                  <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 font-mono text-sm text-[#f0822b] transition-transform duration-300 group-open:rotate-45">
+                  <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8a00c2]/10 font-mono text-sm text-[#8a00c2] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-300 font-medium">
+                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600 font-medium">
                   {faq.a}
                 </p>
               </details>

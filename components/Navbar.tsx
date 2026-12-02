@@ -15,6 +15,7 @@ const resourceLinks = [
   { href: "/downloads", label: "Downloads", desc: "Past papers, books & sheets" },
   { href: "/notes", label: "Notes", desc: "Unit notes & Python guides" },
   { href: "/exams", label: "Quizzes", desc: "MCQ practice & unit exams" },
+  { href: "/tools", label: "ICT Tools", desc: "Binary converter & logic gates" },
   { href: "/videos", label: "Videos", desc: "Recorded lesson archive" },
 ];
 

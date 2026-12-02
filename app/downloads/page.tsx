@@ -28,7 +28,7 @@ const downloadsFaqs = [
   },
   {
     q: "How can enrolled students access private unit exam papers?",
-    a: "Enrolled academy students receive private login credentials to the TopBright student portal, where confidential unit-by-unit assessment papers and auto-marked exams are published.",
+    a: "Enrolled academy students receive private login credentials to the Top Bright Academy student portal, where confidential unit-by-unit assessment papers and auto-marked exams are published.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default async function DownloadsPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Welcome to TopBright Academy&apos;s Study Vault, a free digital resource library for school students and ICT candidates. Download official G.C.E. O/L and A/L past papers, provincial model papers, school term tests, and unit revision notes in Tamil and English medium. Select your grade below to access high-quality educational materials curated to support your exam preparation.
+            Welcome to Top Bright Academy&apos;s Study Vault, a free digital resource library for school students and ICT candidates. Download official G.C.E. O/L and A/L past papers, provincial model papers, school term tests, and unit revision notes in Tamil and English medium. Select your grade below to access high-quality educational materials curated to support your exam preparation.
           </p>
         </div>
       </section>
@@ -120,54 +120,6 @@ export default async function DownloadsPage() {
         >
           <DownloadsList items={publicItems} />
         </Suspense>
-
-        {/* Study Vault Resource Matrix Table */}
-        <div className="mt-16 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl">
-          <div className="border-b border-white/10 bg-white/5 px-6 py-4">
-            <h3 className="font-display text-lg font-bold text-white uppercase tracking-wider">
-              Curriculum Resource &amp; Material Index
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Available document categories, language mediums, and distribution formats across grades.
-            </p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-white/10 bg-slate-950 font-mono text-[11px] uppercase tracking-wider text-[#f0822b]">
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Grade Stage</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Resource Category</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Medium</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Material Format</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Access Type</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5 text-slate-300">
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Junior ICT (Grades 6–9)</td>
-                  <td className="py-4 px-4 sm:px-6">Unit notes, term test papers &amp; practical guides</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">PDF Documents</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Public Free Access</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">G.C.E. O/L (Grades 10–11)</td>
-                  <td className="py-4 px-4 sm:px-6">National past papers, model papers &amp; answer schemes</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">PDF Papers &amp; Tutes</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Public Free Access</td>
-                </tr>
-                <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">G.C.E. A/L (Grades 12–13)</td>
-                  <td className="py-4 px-4 sm:px-6">A/L past papers, Python code sheets &amp; revision models</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">Structured PDF Vault</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Public Free Access</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
 
         {/* Study Vault Instructions List */}
         <div className="mt-12 rounded-xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 backdrop-blur">

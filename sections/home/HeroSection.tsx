@@ -86,7 +86,9 @@ export default function HeroSection() {
           <div className="mt-3 flex flex-wrap items-center gap-1">
             {["6", "7", "8", "9", "10", "11", "12", "13"].map((g, i) => (
               <div key={g} className="flex items-center">
-                <button
+                <Link
+                  href={`/enroll?grade=Grade+${g}`}
+                  title={`Enroll for Grade ${g} ICT`}
                   onMouseEnter={() => setHoveredGrade(g)}
                   onMouseLeave={() => setHoveredGrade(null)}
                   className={`flex h-9 w-9 items-center justify-center rounded-md border font-mono text-sm transition-all duration-200 ${
@@ -96,7 +98,7 @@ export default function HeroSection() {
                   }`}
                 >
                   {g}
-                </button>
+                </Link>
                 {i < 7 && <span className="h-px w-3 bg-[#8a00c2]/20" />}
               </div>
             ))}

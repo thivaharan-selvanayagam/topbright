@@ -61,7 +61,7 @@ export default async function VideosPage() {
             Lesson recordings, whenever you need them
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Access high-definition recorded lessons and video tutorials from TopBright ICT Academy covering key Grade 6 through 13 computer science topics. Whether revising complex algorithms, reviewing practical spreadsheet formulas, or catching up on missed live classes, our curated video library delivers clear, step-by-step instruction accessible around the clock for every enrolled student.
+            Access high-definition recorded lessons and video tutorials from Top Bright Academy covering key Grade 6 through 13 ICT topics. Whether revising complex algorithms, reviewing practical spreadsheet formulas, or catching up on missed live classes, our curated video library delivers clear, step-by-step instruction accessible around the clock for every enrolled student.
           </p>
         </div>
       </section>
@@ -77,54 +77,6 @@ export default async function VideosPage() {
           </p>
         </div>
         <VideoGrid videos={videos as any} />
-
-        {/* Video Curriculum Matrix Table */}
-        <div className="mt-16 overflow-hidden rounded-xl border border-[#8a00c2]/30 bg-[#160221]/90 shadow-2xl backdrop-blur">
-          <div className="border-b border-[#8a00c2]/30 bg-[#1e032d]/80 px-6 py-4">
-            <h3 className="font-display text-lg font-bold text-white uppercase tracking-wider">
-              Video Lesson Modules &amp; Coverage
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Available video lecture series, practical demos, and topic deep-dives.
-            </p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-[#8a00c2]/30 bg-[#1e032d] font-mono text-[11px] uppercase tracking-wider text-[#f0822b]">
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Curriculum Track</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Key Lecture Content</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Language</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Video Resolution</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Access Window</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#8a00c2]/20 text-slate-300">
-                <tr className="hover:bg-[#1e032d]/50 transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Junior ICT (Grades 6–9)</td>
-                  <td className="py-4 px-4 sm:px-6">Scratch logic, computer hardware concepts &amp; productivity suites</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">1080p Full HD</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Full Academic Year</td>
-                </tr>
-                <tr className="hover:bg-[#1e032d]/50 transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">G.C.E. O/L (Grades 10–11)</td>
-                  <td className="py-4 px-4 sm:px-6">Binary math, logic gates, database SQL queries &amp; paper reviews</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">1080p Full HD</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Full Academic Year</td>
-                </tr>
-                <tr className="hover:bg-[#1e032d]/50 transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">G.C.E. A/L (Grades 12–13)</td>
-                  <td className="py-4 px-4 sm:px-6">Python programming, network routing, systems design &amp; models</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 font-mono text-xs">1080p Full HD</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Full Academic Year</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
 
         {/* Video Study Tips List */}
         <div className="mt-12 rounded-xl border border-[#8a00c2]/30 bg-[#160221]/90 p-6 sm:p-8 backdrop-blur">

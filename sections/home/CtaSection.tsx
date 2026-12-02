@@ -29,7 +29,7 @@ function ShieldCheckIcon() {
 
 export default function CtaSection() {
   return (
-    <section className="relative min-h-screen w-full bg-slate-950 text-white flex flex-col justify-center items-center overflow-hidden border-b border-slate-800 py-20 select-none">
+    <section className="relative w-full bg-slate-950 text-white flex flex-col justify-center items-center overflow-hidden border-b border-slate-800 py-24 sm:py-28 select-none">
       
       {/* Glowing Ambient Background Blurs */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] sm:h-[700px] sm:w-[700px] rounded-full bg-gradient-to-tr from-[#8a00c2]/30 to-[#f0822b]/20 blur-[150px] opacity-70" />
@@ -42,7 +42,7 @@ export default function CtaSection() {
         {/* Top Tag */}
         <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-lg shadow-[#8a00c2]/20 mb-8 backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-          Enrollment Open For 2026 Batches
+          Enrollment Open For 2027 Intakes
         </span>
 
         {/* Hero Display Headline */}
@@ -71,12 +71,12 @@ export default function CtaSection() {
             <span>Chat on WhatsApp</span>
           </a>
 
-          {/* Secondary Contact / Timetable Link */}
+          {/* Secondary Enroll Link */}
           <Link
-            href="/contact"
+            href="/enroll"
             className="group flex items-center justify-center gap-3 w-full sm:w-auto rounded-2xl border border-white/20 bg-white/10 px-8 py-4 text-base font-bold text-white backdrop-blur-md shadow-lg transition-all duration-300 hover:bg-white hover:text-slate-900 hover:border-white hover:scale-105 active:scale-95"
           >
-            <span>Contact Page</span>
+            <span>Enroll for 2027</span>
             <ArrowRightIcon />
           </Link>
         </div>

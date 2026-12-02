@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import SmokeCanvas from "@/sections/home/SmokeCanvas";
 import HeroSection from "@/sections/home/HeroSection";
-import HighlightsSection from "@/sections/home/HighlightsSection";
-import WhyChooseUsSection from "@/sections/home/WhyChooseUsSection";
-import PlatformFeaturesSection from "@/sections/home/PlatformFeaturesSection";
-import HowItWorksSection from "@/sections/home/HowItWorksSection";
-import HallOfFameSection from "@/sections/home/HallOfFameSection";
-import TestimonialsSection from "@/sections/home/TestimonialsSection";
-import StudyVaultSection from "@/sections/home/StudyVaultSection";
-import ForParentsSection from "@/sections/home/ForParentsSection";
-import FaqSection from "@/sections/home/FaqSection";
-import { faqs } from "@/data/faqs";
-import { db } from "@/lib/db";
-import type { DownloadItem } from "@/lib/types";
-import CtaSection from "@/sections/home/CtaSection";
-import WhatWeOfferSection from "@/sections/home/WhatWeOfferSection";
 import AcademicRoadmapSection from "@/sections/home/AcademicRoadmapSection";
+import WhyChooseUsSection from "@/sections/home/WhyChooseUsSection";
+import IctToolsSection from "@/sections/home/IctToolsSection";
+import TestimonialsSection from "@/sections/home/TestimonialsSection";
+import FaqSection from "@/sections/home/FaqSection";
+import CtaSection from "@/sections/home/CtaSection";
+import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: {
@@ -28,26 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const allDownloads = (await db.downloads.all().catch(() => [])) as DownloadItem[];
-  const validPublic = allDownloads.filter(
-    (d) =>
-      d.fileUrl &&
-      !d.comingSoon &&
-      d.category !== "Unit Exams" &&
-      !/^test(\s*\d*)?$/i.test(d.title.trim())
-  );
-
-  // Pick 3 diverse featured resources: latest A/L Past Paper, latest O/L Past Paper, and Python/Notes sheet
-  const alPaper = validPublic.find((d) => d.category === "Past Papers" && d.title.includes("A/L"));
-  const olPaper = validPublic.find((d) => d.category === "Past Papers" && d.title.includes("O/L"));
-  const sheetOrBook =
-    validPublic.find((d) => d.category === "Python & Practical Sheets") ||
-    validPublic.find((d) => d.category === "Unit Notes") ||
-    validPublic.find((d) => d.category === "Books");
-
-  const featuredResources = [alPaper, olPaper, sheetOrBook].filter(Boolean) as DownloadItem[];
-
+export default function HomePage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -69,16 +42,10 @@ export default async function HomePage() {
       />
       <SmokeCanvas />
       <HeroSection />
-      <HighlightsSection />
-      <WhatWeOfferSection/>
+      <AcademicRoadmapSection />
       <WhyChooseUsSection />
-      <PlatformFeaturesSection />
-      <HowItWorksSection />
-      <HallOfFameSection />
+      <IctToolsSection />
       <TestimonialsSection />
-      <StudyVaultSection featuredItems={featuredResources} />
-      <ForParentsSection />
-      <AcademicRoadmapSection/>
       <FaqSection />
       <CtaSection />
     </div>

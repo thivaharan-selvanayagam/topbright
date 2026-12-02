@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/downloads", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/notes", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/exams", changeFrequency: "weekly" as const, priority: 0.85 },
+    { path: "/tools", changeFrequency: "monthly" as const, priority: 0.85 },
     { path: "/videos", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/privacy", changeFrequency: "yearly" as const, priority: 0.3 },

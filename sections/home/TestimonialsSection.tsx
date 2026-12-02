@@ -34,7 +34,7 @@ const testimonials = [
     avatarBg: "from-[#f0822b] to-amber-700",
   },
   {
-    quote: "The one-to-one sessions fixed all my weaknesses in Python programming. Highly recommend TopBright Academy!",
+    quote: "The one-to-one sessions fixed all my weaknesses in Python programming. Highly recommend Top Bright Academy!",
     name: "T. Dilakshan",
     grade: "Grade 10 Student",
     result: "Score: 94/100",

@@ -61,10 +61,10 @@ export default async function TimetablePage() {
             Class Schedule
           </p>
           <h1 className="mt-3 max-w-2xl font-display text-3xl font-semibold text-white sm:text-4xl">
-            Class Time Tables
+            ICT Class Timetable
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Explore the complete weekly class schedule for TopBright ICT Academy across Grades 6 through 13. Our structured timetable accommodates both physical classroom batches held in Batticaloa and live interactive online sessions for students islandwide. Review session timings, subject modules, and study modes below, or contact us directly on WhatsApp to confirm availability and reserve your individual student slot.
+            Explore the complete weekly ICT class schedule for Top Bright Academy across Grades 6 through 13. Our structured timetable accommodates both physical classroom batches held in Batticaloa and live interactive online sessions for students islandwide. Review session timings, subject modules, and study modes below, or contact us directly on WhatsApp to confirm availability and reserve your individual student slot.
           </p>
         </div>
       </section>

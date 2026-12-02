@@ -39,7 +39,7 @@ export default async function ExamsHubPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Sharpen your G.C.E. O/L, A/L, and Junior ICT exam readiness with TopBright Academy&apos;s auto-marked MCQ quizzes and timed unit assessments. Try the instant practice challenge below, or log in to the Student Portal to complete full graded exams and track your progress.
+            Sharpen your G.C.E. O/L, A/L, and Junior ICT exam readiness with Top Bright Academy&apos;s auto-marked MCQ quizzes and timed unit assessments. Try the instant practice challenge below, or log in to the Student Portal to complete full graded exams and track your progress.
           </p>
         </div>
       </section>

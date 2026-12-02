@@ -46,8 +46,8 @@ function MailIcon() {
 
 const contactFaqs = [
   {
-    q: "How can I enroll a student at TopBright ICT Academy?",
-    a: "You can enroll by messaging us on WhatsApp (+94 71 431 6092), calling directly, or filling out the contact form on this page. Our admissions desk will confirm batch schedules and send registration details.",
+    q: "How can I enroll a student at Top Bright Academy?",
+    a: "You can enroll directly through our online enrollment page (/enroll), by messaging us on WhatsApp (+94 71 431 6092), calling directly, or submitting the contact form on this page. Our admissions desk will confirm batch schedules and send registration details.",
   },
   {
     q: "Are admissions open for both physical and online classes?",
@@ -132,7 +132,7 @@ export default function ContactPage() {
             </span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Get in touch with TopBright ICT Academy for student admissions, course enrollment inquiries, timetable scheduling, and technical portal support. Whether you want to attend our physical classroom sessions in Kallady, Batticaloa or join live interactive online batches from anywhere in Sri Lanka, our academic team is ready to assist you via WhatsApp, direct phone, or email.
+            Get in touch with Top Bright Academy for ICT student admissions, course enrollment inquiries, timetable scheduling, and technical portal support. Whether you want to attend our physical classroom sessions in Kallady, Batticaloa or join live interactive online batches from anywhere in Sri Lanka, our academic team is ready to assist you via WhatsApp, direct phone, or email.
           </p>
         </div>
 

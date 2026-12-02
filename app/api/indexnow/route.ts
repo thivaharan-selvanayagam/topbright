@@ -12,6 +12,7 @@ export async function GET() {
     `https://${host}/downloads`,
     `https://${host}/notes`,
     `https://${host}/exams`,
+    `https://${host}/tools`,
     `https://${host}/videos`,
     `https://${host}/contact`,
     `https://${host}/privacy`,
