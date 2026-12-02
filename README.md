@@ -1,137 +1,135 @@
-# Lavanya ICT Classes — Website
+# Top Bright Academy (`topbright.lk`)
 
-A Next.js 14 website for Lavanya's ICT classes (Grade 6–12, Batticaloa): landing page, about,
-timetable, downloads, videos, contact, student login, online exams with instant marking, and a
-simple admin panel — plus a WhatsApp button on every page.
+A Next.js 14 (App Router + TypeScript + Tailwind CSS) web platform for **Top Bright Academy** — offering online and physical ICT classes in Batticaloa and across Sri Lanka for **Grades 6–13** (Tamil & English Medium), taught by **Lavanya, BICT (Hons)**.
 
-## What's included
+---
 
-- **Public pages:** Home, About, Timetable, Downloads, Videos, Contact
-- **Student accounts:** unique Student ID + password, JWT session cookies
-- **Online exams:** multiple-choice, timed, auto-graded the instant a student submits, with the
-  score saved permanently against their Student ID and visible on their dashboard
-- **Admin panel** (`/admin`, password-protected): add/remove students, create & publish exams,
-  add YouTube videos, add downloadable papers/books/tutes (upload a file or paste a link), and
-  edit the timetable
-- **WhatsApp button** fixed to the bottom-right corner on every page, pre-filled with a greeting
-  message, linking to **071 431 6092**
+## Features
 
-## 1. Run it locally
+### Public Website & Student Resources
+- **Home (`/`)**: Hero with 2027 intake quick-select buttons, curriculum roadmap & delivery matrix, direct Study Vault file downloads, testimonials, FAQs, and CTA sections.
+- **About (`/about`)**: Educator credentials (BICT Hons, University of Jaffna; former Visiting Lecturer), teaching methodology, curriculum matrix table, and FAQs.
+- **Class Timetable (`/timetable`)**: Complete Grades 6–13 weekly schedule across Online, Physical (Kallady Center), Group, and One-to-One modes with interactive Grade & Mode filters.
+- **Enrollment (`/enroll`)**: Dedicated student registration page with 2027 O/L, 2027 A/L, and Junior batch quick-selectors, URL prefill (`?batch=&grade=&mode=`), Nodemailer email alerts, and WhatsApp follow-up.
+- **Resources Hub (`Resources ▾` dropdown)**:
+  - **Downloads (`/downloads`)**: URL-routed Study Vault (`?category=&grade=&term=&q=`) with instant search, G.C.E. O/L & A/L past papers, textbooks, unit notes, and Python/SQL cheat sheets.
+  - **Unit Notes & Python Sheets (`/notes`)**: Searchable, stage-filterable ICT revision notes with printable study sheets.
+  - **Quizzes & Online Exams (`/exams`)**: Public 5-question auto-marked ICT challenge plus a catalog of published Student Portal unit exams.
+  - **Videos (`/videos`)**: On-demand YouTube lecture archive organized by grade and topic.
+- **Contact (`/contact`)**: WhatsApp quick-message form (Grades 6–13), support channels directory table, and admissions FAQs.
+- **Legal (`/privacy`, `/terms`)**: Privacy Policy and Terms of Service.
+- **Floating WhatsApp Button**: Persistent bottom-right direct chat button linking to `+94 71 431 6092`.
 
-You need [Node.js](https://nodejs.org) 18 or newer installed.
+### Student Portal & Admin Panel
+- **Student Portal (`/login`, `/signup`, `/dashboard`, `/exam/[id]`)**:
+  - Unique Student ID + bcrypt-hashed password authentication using HTTP-only JWT cookies.
+  - Timed online MCQ exams with instant auto-grading, answer review, and persistent score history.
+  - Unit exam answer sheet uploads (auto-expiring after 30 days) and fee status tracking.
+- **Admin Panel (`/admin`, `/admin/login`, `/admin/students`, `/admin/fees`, `/admin/submissions`)**:
+  - Manage students, approve registrations, log monthly fee payments, review unit exam submissions, publish MCQ exams, upload downloads/videos, and edit the timetable.
+
+### SEO & AI Search Optimization (GEO)
+- Unified brand identity (`Top Bright Academy`) with local ICT keyword page titles (`ICT Classes in Batticaloa, Grades 6–13`).
+- Dynamic `sitemap.xml` (`app/sitemap.ts`) and `robots.txt` (`app/robots.ts`) allowing major search and AI crawlers (`Googlebot`, `Bingbot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`).
+- Structured JSON-LD schemas (`EducationalOrganization` with entity disambiguation & GeoCoordinates, `Person`, `Course`, `ContactPage`, `FAQPage`).
+- AI knowledge base files at `/llms.txt` and `/llms-full.txt`.
+- Instant Bing/IndexNow submission endpoint at `/api/indexnow`.
+
+---
+
+## Fee Structure (`lib/feeCalculator.ts`)
+
+Base fees are centrally managed in `lib/feeCalculator.ts` and shared across student signup, admin panels, and APIs:
+
+| Stage | Base Fee (Tamil Medium) | English Medium (+LKR 100) |
+| :--- | :--- | :--- |
+| **Grades 6–9 (Junior ICT)** | LKR 400 | LKR 500 |
+| **Grades 10–11 (G.C.E. O/L)** | LKR 600 | LKR 700 |
+| **Grades 12–13 (G.C.E. A/L)** | LKR 1,000 | LKR 1,100 |
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router), React 18, TypeScript
+- **Styling:** Tailwind CSS 3 (`Space Grotesk`, `Inter`, `JetBrains Mono`)
+- **Storage:** Upstash Redis / Vercel KV (`@upstash/redis`) in production with automatic local JSON fallback (`data/*.json`) in development
+- **Auth & Security:** `bcryptjs` password hashing + `jsonwebtoken` HTTP-only cookies
+- **Email:** `nodemailer` (Gmail SMTP for enrollment notifications)
+
+---
+
+## Local Development
+
+Requires **Node.js 18+**.
 
 ```bash
 npm install
-cp .env.example .env.local     # then edit .env.local, see below
-npm run seed                   # creates 3 demo student logins
+cp .env.example .env.local   # fill in your environment variables
+npm run seed                 # creates demo student logins
 npm run dev
 ```
 
-Open http://localhost:3000
+Open [http://localhost:3000](http://localhost:3000).
 
-**Demo student logins** (created by `npm run seed`):
+### Environment Variables (`.env.local` & Vercel)
 
-| Student ID  | Password    |
-|-------------|-------------|
-| ICT2026001  | student123  |
-| ICT2026002  | student123  |
-| ICT2026003  | student123  |
+```env
+# Site URL (used for canonical URLs, sitemap, robots.txt, and OpenGraph)
+NEXT_PUBLIC_SITE_URL=https://topbright.lk
 
-**Admin login:** go to `/admin/login` and use the password set in `ADMIN_PASSWORD` (see below).
-
-### Environment variables (`.env.local`)
-
-```
+# Authentication
 AUTH_SECRET=change-this-to-a-long-random-string
-ADMIN_PASSWORD=changeme123
+ADMIN_PASSWORD=your-strong-admin-password
+
+# Upstash Redis / Vercel KV (production persistence; optional locally)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Gmail SMTP for /api/enroll email notifications
+EMAIL_USER=your-gmail@gmail.com
+EMAIL_PASS=your-gmail-app-password
 ```
 
-Change both before putting this online. `AUTH_SECRET` can be any long random string (used to
-sign login sessions). `ADMIN_PASSWORD` is what Lavanya types in at `/admin/login`.
+> **Note on Redis Seeding:** On first request in production, `lib/db.ts` automatically seeds Upstash Redis from the local `data/*.json` files if a key does not exist yet. If you update `data/timetable.json` or `data/downloads.json` in Git and want production to reflect those JSON changes, clear the corresponding key in Upstash or update it via `/admin`.
 
-## 2. Editing the starter content
+---
 
-Everything the site ships with — sample videos, sample papers, the timetable, the two demo
-exams — lives in the `data/` folder as plain JSON files. You can either:
+## Project Structure
 
-- Edit those JSON files directly (safe, simple, and works great before launch), **or**
-- Use the `/admin` panel once the site is running (see the note about Vercel below).
-
-Real student accounts should be added either by running a variation of `scripts/seed.mjs`, or
-through the admin panel's **Students** tab.
-
-## 3. Deploying to Vercel
-
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) → **New Project** → import that repository.
-3. Under **Environment Variables**, add `AUTH_SECRET` and `ADMIN_PASSWORD` (same as your
-   `.env.local`, but use a fresh random `AUTH_SECRET` for production).
-4. Deploy. Vercel auto-detects Next.js — no extra build settings are needed.
-
-### ⚠️ Important: Vercel's filesystem is read-only in production
-
-This project stores data (students, exam results, videos, downloads, timetable) in JSON files
-under `data/`, read and written with plain Node `fs` calls. That's simple and works perfectly:
-
-- when running locally (`npm run dev` / `npm start`), and
-- when self-hosted on any server that keeps its disk between requests (a VPS, Railway, Render,
-  etc).
-
-**On Vercel specifically**, each request can run on a fresh, temporary serverless instance whose
-filesystem is **read-only** outside of `/tmp`, and `/tmp` isn't shared between requests. In
-practice this means:
-
-- New student logins added via the admin panel may work in that moment but **won't reliably be
-  there** the next time someone logs in.
-- Exam results a student submits may not reliably be saved for the teacher to see later.
-- New videos/downloads/timetable entries added via `/admin` won't show on the public pages
-  anyway, since those pages read a bundled copy of the JSON at build time — they need a
-  redeploy either way.
-
-**This is fine for a demo, a portfolio preview, or content that only changes by editing the
-JSON files and redeploying.** For a live class where students will actually log in and sit
-exams, upgrade the data layer to a real database before relying on it:
-
-- **Easiest:** [Vercel Postgres](https://vercel.com/docs/storage/vercel-postgres) or
-  [Supabase](https://supabase.com) (both have a free tier)
-- Swap the functions in `lib/db.ts` to read/write that database instead of JSON files — the
-  rest of the app (API routes, pages) doesn't need to change, since everything already goes
-  through `lib/db.ts`.
-- For file uploads (past papers, books), use a storage bucket such as
-  [Vercel Blob](https://vercel.com/docs/storage/vercel-blob), Supabase Storage, or Google
-  Drive/Dropbox links pasted into the admin panel (already supported — see the "paste a link"
-  option in **Downloads**).
-
-If you'd like, this can be wired up for you — it's a fairly small change since `lib/db.ts` is
-the single place all data reads/writes go through.
-
-## 4. Project structure
-
-```
-app/                 Pages (App Router) and API routes
-  admin/              Admin login + panel
-  api/                 All backend endpoints (auth, exams, admin CRUD)
-  dashboard/          Student dashboard (available exams + past results)
-  exam/[id]/          Timed exam-taking page with instant grading
-  login/              Student login
-  <page>/             about, timetable, downloads, videos, contact
-components/          Navbar, Footer, WhatsAppButton, page-specific UI
-lib/                 db.ts (data layer), auth.ts (sessions), types.ts
-data/                JSON "database" — students, exams, results, videos, downloads, timetable
-scripts/seed.mjs    Creates demo student logins with hashed passwords
+```text
+app/
+  about/                About page + Educator profile & curriculum matrix
+  admin/                Password-protected Admin dashboard (students, fees, submissions, exams, uploads)
+  api/                  REST API routes (auth, enroll, exams, student, admin, timetable, videos, indexnow)
+  contact/              Contact page + WhatsApp form + support directory
+  dashboard/            Authenticated Student Portal
+  downloads/            URL-routed Study Vault (past papers, books, notes, Python sheets)
+  enroll/               Dedicated 2027 intake enrollment page
+  exam/[id]/            Timed auto-marked MCQ exam session
+  exams/                Public ICT quizzes & published portal exams hub
+  login/ & signup/      Student authentication pages
+  notes/                Interactive ICT Unit Notes & Python reference hub
+  privacy/ & terms/     Privacy Policy & Terms of Service
+  timetable/            Grades 6–13 filterable weekly class schedule
+  videos/               YouTube video lesson library
+  layout.tsx            Root layout, metadata, and EducationalOrganization JSON-LD
+  page.tsx              Homepage
+  robots.ts             Crawler rules
+  sitemap.ts            Dynamic XML sitemap
+components/             Navbar, Footer, DownloadsList, TimetableClient, EnrollForm, QuickPracticeQuiz, NotesHubClient, ContactForm, WhatsAppButton
+sections/home/          Homepage sections (Hero, StudyVault, AcademicRoadmap, WhyChooseUs, FAQ, etc.)
+lib/                    db.ts (Redis + JSON storage), auth.ts, feeCalculator.ts, types.ts, compressor.ts
+data/                   Starter JSON datasets & settings (settings, timetable, downloads, exams, videos, faqs)
+public/                 Static assets, uploaded PDFs/study-sheets, llms.txt, llms-full.txt, IndexNow key
+scripts/seed.mjs        Seeds demo student accounts
 ```
 
-## 5. Customising
+---
 
-- **Contact details / WhatsApp number:** `data/settings.json`
-- **Colours and fonts:** `tailwind.config.ts` and `app/layout.tsx`
-- **Site title/description:** `app/layout.tsx` → `metadata`
-- **Demo student accounts:** `scripts/seed.mjs`
+## Deploying to Vercel
 
-## 6. A note on security
-
-- Student and admin passwords are hashed with bcrypt before being stored — never stored in
-  plain text.
-- Sessions are signed JWTs stored in `httpOnly` cookies (not readable by page JavaScript).
-- Before going live, set a strong, random `AUTH_SECRET` and a strong `ADMIN_PASSWORD` in your
-  Vercel environment variables (not the defaults in `.env.example`).
+1. Push to GitHub and import the repository in [Vercel](https://vercel.com).
+2. Configure the environment variables listed above (including Upstash Redis / Vercel KV for persistent student, exam, fee, and content storage).
+3. Deploy — Vercel auto-detects Next.js 14.
+4. After deploying, visit `https://topbright.lk/api/indexnow` to notify Bing/IndexNow and submit `https://topbright.lk/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
