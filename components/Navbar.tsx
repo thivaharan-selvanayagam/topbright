@@ -4,24 +4,56 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const primaryLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/timetable", label: "Timetable" },
+  { href: "/", en: "Home", ta: "முகப்பு" },
+  { href: "/about", en: "About", ta: "எங்களைப் பற்றி" },
+  { href: "/timetable", en: "Timetable", ta: "நேர அட்டவணை" },
 ];
 
 const resourceLinks = [
-  { href: "/downloads", label: "Downloads", desc: "Past papers, books & sheets" },
-  { href: "/notes", label: "Notes", desc: "School syllabus unit notes" },
-  { href: "/exams", label: "Quizzes", desc: "MCQ practice & unit exams" },
-  { href: "/tools", label: "ICT Tools", desc: "Binary converter & logic gates" },
-  { href: "/videos", label: "Videos", desc: "Recorded lesson archive" },
+  {
+    href: "/downloads",
+    en: "Downloads",
+    ta: "பதிவிறக்கங்கள்",
+    descEn: "Past papers, books & sheets",
+    descTa: "கடந்தகால வினாத்தாள்கள் & நூல்கள்",
+  },
+  {
+    href: "/notes",
+    en: "Notes",
+    ta: "குறிப்புகள்",
+    descEn: "School syllabus unit notes",
+    descTa: "பாடத்திட்ட அலகுக் குறிப்புகள்",
+  },
+  {
+    href: "/exams",
+    en: "Quizzes",
+    ta: "வினாடி வினா",
+    descEn: "MCQ practice & unit exams",
+    descTa: "பல்தேர்வு பயிற்சி & பரீட்சைகள்",
+  },
+  {
+    href: "/tools",
+    en: "ICT Tools",
+    ta: "ICT கருவிகள்",
+    descEn: "Interactive games & calculators",
+    descTa: "விளையாட்டுகள் & கணிப்பான்கள்",
+  },
+  {
+    href: "/videos",
+    en: "Videos",
+    ta: "வீடியோக்கள்",
+    descEn: "Curated ICT tutorials",
+    descTa: "பரிந்துரைக்கப்பட்ட பாட வீடியோக்கள்",
+  },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { lang, isTamil, setLang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
@@ -37,13 +69,11 @@ export default function Navbar() {
       .catch(() => setSession({ loggedIn: false }));
   }, [pathname]);
 
-  // Close menus on route change
   useEffect(() => {
     setResourcesOpen(false);
     setOpen(false);
   }, [pathname]);
 
-  // Close desktop dropdown on outside click or Escape
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -70,7 +100,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#8a00c2]/30 bg-[#0d0114]/95 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-3">
         {/* Brand Nav Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
@@ -84,18 +114,18 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links (5 items) */}
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:gap-7 md:flex">
           {primaryLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`text-sm transition-colors focus-ring ${
+              className={`text-sm transition-colors focus-ring whitespace-nowrap ${
                 pathname === l.href
                   ? "font-medium text-[#f0822b]"
                   : "text-slate-300 hover:text-[#f0822b]"
               }`}
             >
-              {l.label}
+              {isTamil ? l.ta : l.en}
             </Link>
           ))}
 
@@ -111,13 +141,13 @@ export default function Navbar() {
               onClick={() => setResourcesOpen((v) => !v)}
               aria-expanded={resourcesOpen}
               aria-haspopup="menu"
-              className={`inline-flex items-center gap-1.5 text-sm transition-colors focus-ring ${
+              className={`inline-flex items-center gap-1.5 text-sm transition-colors focus-ring whitespace-nowrap ${
                 isResourceActive || resourcesOpen
                   ? "font-medium text-[#f0822b]"
                   : "text-slate-300 hover:text-[#f0822b]"
               }`}
             >
-              <span>Resources</span>
+              <span>{isTamil ? "வளங்கள்" : "Resources"}</span>
               <svg
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
                   resourcesOpen ? "rotate-180" : ""
@@ -156,10 +186,10 @@ export default function Navbar() {
                             active ? "text-[#f0822b]" : "text-white"
                           }`}
                         >
-                          {r.label}
+                          {isTamil ? r.ta : r.en}
                         </span>
                         <span className="block text-[11px] text-slate-400 mt-0.5">
-                          {r.desc}
+                          {isTamil ? r.descTa : r.descEn}
                         </span>
                       </Link>
                     );
@@ -171,23 +201,49 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className={`text-sm transition-colors focus-ring ${
+            className={`text-sm transition-colors focus-ring whitespace-nowrap ${
               pathname === "/contact"
                 ? "font-medium text-[#f0822b]"
                 : "text-slate-300 hover:text-[#f0822b]"
             }`}
           >
-            Contact
+            {isTamil ? "தொடர்புக்கு" : "Contact"}
           </Link>
         </nav>
 
-        {/* Desktop Action Buttons: [Enroll] [Student Login] */}
+        {/* Desktop Actions: [EN|தமிழ்] [Enroll] [Student Login] */}
         <div className="hidden items-center gap-2.5 md:flex shrink-0">
+          {/* Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language Switcher"
+            className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-xs font-bold"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`rounded-md px-2 py-1 transition ${
+                lang === "en" ? "bg-white text-slate-950" : "text-slate-300 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("ta")}
+              className={`rounded-md px-2 py-1 transition ${
+                lang === "ta" ? "bg-[#f0822b] text-slate-950" : "text-slate-300 hover:text-white"
+              }`}
+            >
+              தமிழ்
+            </button>
+          </div>
+
           <Link
             href="/enroll"
-            className="rounded-md bg-[#f0822b] px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm shadow-[#f0822b]/20 transition hover:bg-[#df7420] focus-ring"
+            className="rounded-md bg-[#f0822b] px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm shadow-[#f0822b]/20 transition hover:bg-[#df7420] focus-ring whitespace-nowrap"
           >
-            Enroll
+            {isTamil ? "பதிவு செய்க" : "Enroll"}
           </Link>
 
           {session?.loggedIn ? (
@@ -202,30 +258,53 @@ export default function Navbar() {
                 onClick={handleLogout}
                 className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-slate-300 hover:border-[#f0822b] hover:text-[#f0822b] focus-ring"
               >
-                Log out
+                {isTamil ? "வெளியேறு" : "Log out"}
               </button>
             </>
           ) : (
             <Link
               href="/login"
-              className="rounded-md bg-[#8a00c2] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#7200a3] focus-ring"
+              className="rounded-md bg-[#8a00c2] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#7200a3] focus-ring whitespace-nowrap"
             >
-              Student Login
+              {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
             </Link>
           )}
         </div>
 
-        {/* Mobile Toggle Button */}
-        <button
-          className="flex h-9 w-9 items-center justify-center rounded-md text-slate-200 hover:text-[#f0822b] md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        {/* Mobile Right Controls: Compact EN/தமிழ் + Hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <div className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-[11px] font-bold">
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`rounded-md px-2 py-1 transition ${
+                lang === "en" ? "bg-white text-slate-950" : "text-slate-300"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("ta")}
+              className={`rounded-md px-2 py-1 transition ${
+                lang === "ta" ? "bg-[#f0822b] text-slate-950" : "text-slate-300"
+              }`}
+            >
+              தமிழ்
+            </button>
+          </div>
+
+          <button
+            className="flex h-9 w-9 items-center justify-center rounded-md text-slate-200 hover:text-[#f0822b]"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
@@ -241,7 +320,7 @@ export default function Navbar() {
                   pathname === l.href ? "font-medium text-[#f0822b]" : "text-slate-300 hover:text-white"
                 }`}
               >
-                {l.label}
+                {isTamil ? l.ta : l.en}
               </Link>
             ))}
 
@@ -255,7 +334,7 @@ export default function Navbar() {
                   isResourceActive ? "font-medium text-[#f0822b]" : "text-slate-300 hover:text-white"
                 }`}
               >
-                <span>Resources</span>
+                <span>{isTamil ? "வளங்கள்" : "Resources"}</span>
                 <svg
                   className={`h-4 w-4 transition-transform duration-200 ${
                     mobileResourcesOpen ? "rotate-180" : ""
@@ -282,7 +361,7 @@ export default function Navbar() {
                           : "text-slate-400 hover:text-white"
                       }`}
                     >
-                      {r.label}
+                      {isTamil ? r.ta : r.en}
                     </Link>
                   ))}
                 </div>
@@ -296,7 +375,7 @@ export default function Navbar() {
                 pathname === "/contact" ? "font-medium text-[#f0822b]" : "text-slate-300 hover:text-white"
               }`}
             >
-              Contact
+              {isTamil ? "தொடர்புக்கு" : "Contact"}
             </Link>
 
             {/* Mobile Action Buttons */}
@@ -306,7 +385,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center rounded-md bg-[#f0822b] px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-[#df7420]"
               >
-                Enroll
+                {isTamil ? "2027 வகுப்பில் பதிவு செய்க" : "Enroll"}
               </Link>
 
               {session?.loggedIn ? (
@@ -315,7 +394,7 @@ export default function Navbar() {
                     {session.name} — Dashboard
                   </Link>
                   <button onClick={handleLogout} className="text-sm text-[#f0822b]">
-                    Log out
+                    {isTamil ? "வெளியேறு" : "Log out"}
                   </button>
                 </div>
               ) : (
@@ -324,7 +403,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-center rounded-md bg-[#8a00c2] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#7200a3]"
                 >
-                  Student Login
+                  {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
                 </Link>
               )}
             </div>

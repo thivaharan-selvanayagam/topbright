@@ -3,6 +3,7 @@
 import { useState } from "react";
 import settings from "@/data/settings.json";
 import { faqs } from "@/data/faqs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function HelpIcon() {
   return (
@@ -35,6 +36,7 @@ function WhatsAppIcon() {
 }
 
 export default function FaqSection() {
+  const { isTamil } = useLanguage();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const faqSchema = {
@@ -66,16 +68,29 @@ export default function FaqSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8a00c2]/20 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-mono font-bold tracking-widest text-[#8a00c2] uppercase">
             <HelpIcon />
-            FAQ &amp; Support
+            {isTamil ? "அடிக்கடி கேட்கப்படும் கேள்விகள்" : "FAQ & Support"}
           </span>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 uppercase">
-            Frequently Asked <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
-              Questions
-            </span>
+            {isTamil ? (
+              <>
+                பொதுவான{" "}
+                <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
+                  கேள்விகள்
+                </span>
+              </>
+            ) : (
+              <>
+                Frequently Asked <br className="hidden sm:inline" />
+                <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
+                  Questions
+                </span>
+              </>
+            )}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 font-medium">
-            Everything you need to know about enrollment, class modes, student ID access, and online exam portals.
+            {isTamil
+              ? "வகுப்புப் பதிவு, கற்பித்தல் முறைகள், மாணவர் ID மற்றும் இணையப் பரீட்சைகள் தொடர்பான அனைத்துத் தகவல்களும்."
+              : "Everything you need to know about enrollment, class modes, student ID access, and online exam portals."}
           </p>
         </div>
 
@@ -107,7 +122,7 @@ export default function FaqSection() {
                   <span className={`font-display text-base sm:text-lg font-bold pr-4 transition-colors ${
                     isOpen ? "text-[#8a00c2]" : "text-slate-900 group-hover:text-[#8a00c2]"
                   }`}>
-                    {faq.q}
+                    {isTamil ? faq.qTa : faq.q}
                   </span>
                   <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                     isOpen ? "bg-[#8a00c2]/10" : "bg-slate-100 group-hover:bg-slate-200"
@@ -124,7 +139,7 @@ export default function FaqSection() {
                 >
                   <div className="overflow-hidden">
                     <div className="border-t border-slate-100 px-6 pb-6 pt-4 text-xs sm:text-sm leading-relaxed text-slate-600 font-medium">
-                      {faq.a}
+                      {isTamil ? faq.aTa : faq.a}
                     </div>
                   </div>
                 </div>
@@ -136,8 +151,14 @@ export default function FaqSection() {
         {/* Bottom Quick Help Prompt */}
         <div className="mt-12 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h3 className="font-display text-sm font-bold text-slate-900">Have a question not listed here?</h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">Message Lavanya Teacher directly for fee structures and batch openings.</p>
+            <h3 className="font-display text-sm font-bold text-slate-900">
+              {isTamil ? "வேறு கேள்விகள் உள்ளதா?" : "Have a question not listed here?"}
+            </h3>
+            <p className="text-xs text-slate-500 font-medium mt-0.5">
+              {isTamil
+                ? "வகுப்புக் கட்டணங்கள் மற்றும் புதிய தொகுதி விவரங்களுக்கு லாவண்யா ஆசிரியருக்கு நேரடியாகச் செய்தி அனுப்பவும்."
+                : "Message Lavanya Teacher directly for fee structures and batch openings."}
+            </p>
           </div>
           <a
             href={`https://wa.me/${settings.whatsapp}`}
@@ -146,7 +167,7 @@ export default function FaqSection() {
             className="inline-flex items-center gap-2 shrink-0 rounded-xl bg-[#f0822b] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#f0822b]/20 transition-all hover:bg-[#e07522] hover:-translate-y-0.5"
           >
             <WhatsAppIcon />
-            <span>Ask on WhatsApp</span>
+            <span>{isTamil ? "WhatsApp இல் கேளுங்கள்" : "Ask on WhatsApp"}</span>
           </a>
         </div>
 

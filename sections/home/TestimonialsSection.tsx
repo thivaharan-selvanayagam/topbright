@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/LanguageProvider";
+
 function StarIcon() {
   return (
     <svg className="w-4 h-4 text-[#f0822b]" fill="currentColor" viewBox="0 0 20 20">
@@ -19,31 +21,41 @@ function QuoteIcon() {
 const testimonials = [
   {
     quote: "Teacher's explanation of Number Systems made O/L ICT effortless. The instant online quizzes helped me get my 'A' pass!",
+    quoteTa: "ஆசிரியரின் எண் முறைமை விளக்கங்கள் O/L ICT ஐ மிகவும் எளிதாக்கின. உடனடி இணைய வினாடி வினாக்கள் 'A' சித்தி பெற உதவின!",
     name: "S. Kaviraj",
     grade: "Grade 11 Student",
+    gradeTa: "தரம் 11 மாணவர்",
     result: "A Grade in O/L ICT",
+    resultTa: "O/L ICT இல் 'A' சித்தி",
     initials: "SK",
     avatarBg: "from-[#8a00c2] to-purple-800",
   },
   {
     quote: "Having access to recorded lessons whenever I miss a class saved my term test scores. The tutes are very detailed.",
+    quoteTa: "வகுப்பு தவறும்போது பதிவு செய்யப்பட்ட பாடங்களைப் பார்க்க முடிந்தது எனது தவணைப் பரீட்சைப் புள்ளிகளை உயர்த்தியது. குறிப்புகள் மிகத் தெளிவானவை.",
     name: "F. Ayesha",
     grade: "Grade 12 Student",
+    gradeTa: "தரம் 12 மாணவி",
     result: "Top Batch Ranker",
+    resultTa: "தொகுதியில் முன்னணி",
     initials: "FA",
     avatarBg: "from-[#f0822b] to-amber-700",
   },
   {
     quote: "The one-to-one sessions fixed all my weaknesses in Python programming. Highly recommend Top Bright Academy!",
+    quoteTa: "தனிப்பட்ட (One-to-One) வகுப்புகள் Python நிரலாக்கத்தில் இருந்த என் சிரமங்களை முழுமையாக நீக்கின. Top Bright Academy ஐப் பரிந்துரைக்கிறேன்!",
     name: "T. Dilakshan",
     grade: "Grade 10 Student",
+    gradeTa: "தரம் 10 மாணவர்",
     result: "Score: 94/100",
+    resultTa: "புள்ளி: 94/100",
     initials: "TD",
     avatarBg: "from-[#8a00c2] to-[#f0822b]",
   },
 ];
 
 export default function TestimonialsSection() {
+  const { isTamil } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-slate-50/80 py-24 border-b border-slate-200">
       {/* Background Soft Glows */}
@@ -56,16 +68,29 @@ export default function TestimonialsSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f0822b]/30 bg-[#f0822b]/10 px-3.5 py-1 text-xs font-mono font-bold tracking-widest text-[#f0822b] uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-[#8a00c2]" />
-            Student Stories
+            {isTamil ? "மாணவர் கருத்துகள்" : "Student Stories"}
           </span>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 uppercase">
-            Trusted across <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
-              Batticaloa & Online
-            </span>
+            {isTamil ? (
+              <>
+                மட்டக்களப்பு &amp; இணையம் முழுவதும்{" "}
+                <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
+                  நம்பிக்கைக்குரிய கல்வி
+                </span>
+              </>
+            ) : (
+              <>
+                Trusted across <br className="hidden sm:inline" />
+                <span className="bg-gradient-to-r from-[#8a00c2] to-[#f0822b] bg-clip-text text-transparent">
+                  Batticaloa &amp; Online
+                </span>
+              </>
+            )}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 font-medium">
-            Real feedback from students who transformed their ICT understanding and examination ranks.
+            {isTamil
+              ? "ICT புரிதலையும் பரீட்சைப் பெறுபேறுகளையும் உயர்த்திய மாணவர்களின் உண்மையான அனுபவங்கள்."
+              : "Real feedback from students who transformed their ICT understanding and examination ranks."}
           </p>
         </div>
 
@@ -91,7 +116,7 @@ export default function TestimonialsSection() {
 
                 {/* Quote Text */}
                 <p className="text-sm sm:text-base leading-relaxed text-slate-700 font-medium italic">
-                  &ldquo;{t.quote}&rdquo;
+                  &ldquo;{isTamil ? t.quoteTa : t.quote}&rdquo;
                 </p>
               </div>
 
@@ -106,13 +131,13 @@ export default function TestimonialsSection() {
                       {t.name}
                     </h3>
                     <p className="text-xs font-mono font-medium text-slate-400">
-                      {t.grade}
+                      {isTamil ? t.gradeTa : t.grade}
                     </p>
                   </div>
                 </div>
 
                 <span className="shrink-0 rounded-full border border-[#8a00c2]/20 bg-[#8a00c2]/5 px-3 py-1 font-mono text-[11px] font-bold text-[#8a00c2] shadow-sm">
-                  {t.result}
+                  {isTamil ? t.resultTa : t.result}
                 </span>
               </div>
             </div>

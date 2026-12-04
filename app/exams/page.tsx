@@ -3,6 +3,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import type { Exam } from "@/lib/types";
 import QuickPracticeQuiz from "@/components/QuickPracticeQuiz";
+import { T } from "@/components/LocalizedText";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -30,16 +31,19 @@ export default async function ExamsHubPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            Quizzes &amp; Assessments
+            <T en="Quizzes & Assessments" ta="வினாடி வினா & பரீட்சைகள்" />
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
-            ICT Quizzes &amp;{" "}
+            <T en="ICT Quizzes &" ta="ICT வினாடி வினா &" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              Online Exams
+              <T en="Online Exams" ta="இணையப் பரீட்சைகள்" />
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Sharpen your G.C.E. O/L, A/L, and Junior ICT exam readiness with Top Bright Academy&apos;s auto-marked MCQ quizzes and timed unit assessments. Try the instant practice challenge below, or log in to the Student Portal to complete full graded exams and track your progress.
+            <T
+              en="Sharpen your G.C.E. O/L, A/L, and Junior ICT exam readiness with Top Bright Academy's auto-marked MCQ quizzes and timed unit assessments. Try the instant practice challenge below, or log in to the Student Portal to complete full graded exams and track your progress."
+              ta="Top Bright Academy இன் தானியங்கி மதிப்பீட்டு MCQ வினாடி வினாக்கள் மற்றும் நேரக்கட்டுப்பாட்டுப் பரீட்சைகள் மூலம் உங்கள் O/L, A/L மற்றும் கனிஷ்ட ICT பரீட்சைத் தயார்படுத்தலை வலுப்படுத்துங்கள்."
+            />
           </p>
         </div>
       </section>
@@ -53,17 +57,20 @@ export default async function ExamsHubPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                Published Portal Unit Exams
+                <T en="Published Portal Unit Exams" ta="வெளியிடப்பட்ட அலகுப் பரீட்சைகள்" />
               </h2>
               <p className="text-sm text-slate-400 mt-1">
-                Timed MCQ assessments available inside the Student Portal with automatic score recording.
+                <T
+                  en="Timed MCQ assessments available inside the Student Portal with automatic score recording."
+                  ta="மாணவர் இணையத்தளத்தில் தானியங்கிப் புள்ளிப் பதிவுடன் கிடைக்கும் நேரக்கட்டுப்பாட்டு MCQ பரீட்சைகள்."
+                />
               </p>
             </div>
             <Link
               href="/login"
               className="rounded-xl bg-[#8a00c2] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8a00c2]/25 hover:bg-[#7200a3] transition"
             >
-              Student Portal Login →
+              <T en="Student Portal Login →" ta="மாணவர் உள்நுழைவு →" />
             </Link>
           </div>
 

@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import settings from "@/data/settings.json";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function HeroSection() {
   const [hoveredGrade, setHoveredGrade] = useState<string | null>(null);
+  const { isTamil } = useLanguage();
 
   return (
     <section className="relative overflow-hidden border-b border-[#8a00c2]/10 bg-gradient-to-b from-[#fdf8ff] via-white to-slate-50">
@@ -18,16 +20,31 @@ export default function HeroSection() {
         {/* LEFT COLUMN: HERO CONTENT */}
         <div>
           <p className="font-mono text-xs sm:text-sm font-semibold text-[#8a00c2]">
-            Online · Physical · ICT Classes · Grades 6 – 13
+            {isTamil
+              ? "ஆன்லைன் · நேரடி வகுப்புகள் · ICT · தரம் 6 – 13 (தமிழ் & English)"
+              : "Online · Physical · ICT Classes · Grades 6 – 13"}
           </p>
           <h1 className="mt-3 font-display text-3xl sm:text-5xl font-semibold leading-[1.12] text-slate-900">
-            Excel in Your Exams with ICT classes
-            <span className="mt-1.5 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
-              from Top Bright Academy
-            </span>
+            {isTamil ? (
+              <>
+                ICT பரீட்சைகளில் சிறந்து விளங்குங்கள்
+                <span className="mt-1.5 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
+                  Top Bright Academy உடன்
+                </span>
+              </>
+            ) : (
+              <>
+                Excel in Your Exams with ICT classes
+                <span className="mt-1.5 block text-[#f0822b] text-2xl sm:text-4xl font-bold">
+                  from Top Bright Academy
+                </span>
+              </>
+            )}
           </h1>
           <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600">
-            Online and physical ICT classes in Batticaloa for Grades 6–13 (Tamil &amp; English medium), taught by Lavanya, BICT (Hons) — with past papers, unit notes, and auto-marked quizzes.
+            {isTamil
+              ? "மட்டக்களப்பில் நேரடி மற்றும் இலங்கை முழுவதும் ஆன்லைன் ICT வகுப்புகள் (தரம் 6–13, தமிழ் & ஆங்கில மொழி). லாவண்யா, BICT (Hons) அவர்களின் வழிகாட்டலுடன் கடந்தகால வினாத்தாள்கள், குறிப்புகள் மற்றும் இணைய வினாடி வினாக்கள்."
+              : "Online and physical ICT classes in Batticaloa for Grades 6–13 (Tamil & English medium), taught by Lavanya, BICT (Hons) — with past papers, unit notes, and auto-marked quizzes."}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -35,13 +52,15 @@ export default function HeroSection() {
               href="/enroll"
               className="group relative overflow-hidden rounded-md bg-[#8a00c2] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#8a00c2]/20 transition hover:bg-[#7200a3] focus-ring"
             >
-              <span className="relative z-10">Enroll for 2027 Intakes →</span>
+              <span className="relative z-10">
+                {isTamil ? "2027 வகுப்பில் பதிவு செய்க →" : "Enroll for 2027 Intakes →"}
+              </span>
             </Link>
             <Link 
               href="/timetable" 
               className="rounded-md border border-[#8a00c2]/30 bg-white px-5 py-3 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#8a00c2] hover:text-[#8a00c2] focus-ring"
             >
-              View class timetable
+              {isTamil ? "நேர அட்டவணை" : "View class timetable"}
             </Link>
             <a 
               href={`https://wa.me/${settings.whatsapp}`} 
@@ -56,31 +75,32 @@ export default function HeroSection() {
           {/* 2027 Intake Batch Quick Buttons */}
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
-              2027 Batches:
+              {isTamil ? "2027 வகுப்புகள்:" : "2027 Batches:"}
             </span>
             <Link
               href="/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6"
               className="rounded-full border border-emerald-600/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
             >
-              2027 Junior (G6–9)
+              {isTamil ? "2027 தரம் 6–9" : "2027 Junior (G6–9)"}
             </Link>
             <Link
               href="/enroll?batch=2027+O%2FL+Intake&grade=Grade+10"
               className="rounded-full border border-[#8a00c2]/30 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-bold text-[#8a00c2] transition hover:bg-[#8a00c2] hover:text-white"
             >
-              2027 O/L Batch
+              {isTamil ? "2027 O/L வகுப்பு" : "2027 O/L Batch"}
             </Link>
             <Link
               href="/enroll?batch=2027+A%2FL+Intake&grade=Grade+12"
               className="rounded-full border border-[#f0822b]/40 bg-[#f0822b]/10 px-3.5 py-1 text-xs font-bold text-[#c2590c] transition hover:bg-[#f0822b] hover:text-white"
             >
-              2027 A/L Batch
+              {isTamil ? "2027 A/L வகுப்பு" : "2027 A/L Batch"}
             </Link>
           </div>
 
           <div className="mt-10 flex items-center gap-2 font-mono text-xs text-slate-500">
             <span className="flex h-2 w-2 animate-ping rounded-full bg-[#f0822b]" />
-            Grades taught {hoveredGrade ? `(Grade ${hoveredGrade} Selected)` : ""}
+            {isTamil ? "கற்பிக்கப்படும் தரங்கள்" : "Grades taught"}{" "}
+            {hoveredGrade ? `(${isTamil ? "தரம்" : "Grade"} ${hoveredGrade})` : ""}
           </div>
           
           <div className="mt-3 flex flex-wrap items-center gap-1">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import settings from "@/data/settings.json";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function WhatsAppIcon() {
   return (
@@ -28,6 +29,7 @@ function ShieldCheckIcon() {
 }
 
 export default function CtaSection() {
+  const { isTamil } = useLanguage();
   return (
     <section className="relative w-full bg-slate-950 text-white flex flex-col justify-center items-center overflow-hidden border-b border-slate-800 py-24 sm:py-28 select-none">
       
@@ -42,20 +44,33 @@ export default function CtaSection() {
         {/* Top Tag */}
         <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-lg shadow-[#8a00c2]/20 mb-8 backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-          Enrollment Open For 2027 Intakes
+          {isTamil ? "2027 புதிய தொகுதிகளுக்கான பதிவு ஆரம்பம்" : "Enrollment Open For 2027 Intakes"}
         </span>
 
         {/* Hero Display Headline */}
-        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase leading-[1.08] max-w-4xl">
-          Ready to achieve your target <br />
-          <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-            A Grade in ICT?
-          </span>
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase leading-[1.12] max-w-4xl">
+          {isTamil ? (
+            <>
+              ICT இல் உங்கள் இலக்கான{" "}
+              <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
+                &apos;A&apos; சித்தியை அடையத் தயாரா?
+              </span>
+            </>
+          ) : (
+            <>
+              Ready to achieve your target <br />
+              <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
+                A Grade in ICT?
+              </span>
+            </>
+          )}
         </h2>
 
         {/* Subtitle */}
         <p className="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl font-medium leading-relaxed">
-          Message Lavanya Teacher directly to inquire about class schedules, online &amp; physical batch openings, and enrollment details.
+          {isTamil
+            ? "வகுப்பு நேர அட்டவணை, இணைய & நேரடி தொகுதி விவரங்கள் மற்றும் பதிவுக்கு லாவண்யா ஆசிரியருக்கு நேரடியாகச் செய்தி அனுப்பவும்."
+            : "Message Lavanya Teacher directly to inquire about class schedules, online & physical batch openings, and enrollment details."}
         </p>
 
         {/* Main CTA Buttons */}
@@ -68,7 +83,7 @@ export default function CtaSection() {
             className="group relative flex items-center justify-center gap-3 w-full sm:w-auto rounded-2xl bg-[#8a00c2] px-8 py-4 text-base font-bold text-white shadow-xl shadow-[#8a00c2]/30 transition-all duration-300 hover:bg-[#7200a3] hover:scale-105 active:scale-95 ring-2 ring-purple-400/30"
           >
             <WhatsAppIcon />
-            <span>Chat on WhatsApp</span>
+            <span>{isTamil ? "WhatsApp இல் உரையாடுங்கள்" : "Chat on WhatsApp"}</span>
           </a>
 
           {/* Secondary Enroll Link */}
@@ -76,7 +91,7 @@ export default function CtaSection() {
             href="/enroll"
             className="group flex items-center justify-center gap-3 w-full sm:w-auto rounded-2xl border border-white/20 bg-white/10 px-8 py-4 text-base font-bold text-white backdrop-blur-md shadow-lg transition-all duration-300 hover:bg-white hover:text-slate-900 hover:border-white hover:scale-105 active:scale-95"
           >
-            <span>Enroll for 2027</span>
+            <span>{isTamil ? "2027 வகுப்பில் இணைக" : "Enroll for 2027"}</span>
             <ArrowRightIcon />
           </Link>
         </div>
@@ -85,15 +100,15 @@ export default function CtaSection() {
         <div className="mt-16 sm:mt-20 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm font-mono text-slate-300 font-semibold">
           <div className="flex items-center gap-2">
             <ShieldCheckIcon />
-            <span>Grades 6–13 Syllabus</span>
+            <span>{isTamil ? "தரம் 6–13 பாடத்திட்டம்" : "Grades 6–13 Syllabus"}</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheckIcon />
-            <span>Batticaloa &amp; Online Live</span>
+            <span>{isTamil ? "மட்டக்களப்பு & நேரலை இணையம்" : "Batticaloa & Online Live"}</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheckIcon />
-            <span>Student Portal Access</span>
+            <span>{isTamil ? "மாணவர் இணையத்தள அணுகல்" : "Student Portal Access"}</span>
           </div>
         </div>
 

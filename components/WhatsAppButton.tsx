@@ -1,6 +1,12 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import settings from "@/data/settings.json";
 
 export default function WhatsAppButton() {
+  const pathname = usePathname();
+  if (pathname === "/tools") return null;
+
   const message = encodeURIComponent(
     "Hi Lavanya Teacher, I'd like to know more about your ICT classes."
   );

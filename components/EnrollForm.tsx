@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import settings from "@/data/settings.json";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const ALL_GRADES = [
   "Grade 6",
@@ -25,6 +26,7 @@ const BATCH_OPTIONS = [
 
 export default function EnrollForm() {
   const searchParams = useSearchParams();
+  const { isTamil } = useLanguage();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -132,7 +134,7 @@ export default function EnrollForm() {
 
       <div>
         <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-          Select Intake / Batch
+          {isTamil ? "வகுப்பு / தொகுதியைத் தேர்ந்தெடுக்கவும்" : "Select Intake / Batch"}
         </label>
         <select
           value={formData.batch}
@@ -149,12 +151,12 @@ export default function EnrollForm() {
 
       <div>
         <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-          Student Full Name *
+          {isTamil ? "மாணவரின் முழுப் பெயர் *" : "Student Full Name *"}
         </label>
         <input
           required
           type="text"
-          placeholder="e.g. Nithusha Kumar"
+          placeholder={isTamil ? "உதா: நிதுஷா குமார்" : "e.g. Nithusha Kumar"}
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
@@ -164,7 +166,7 @@ export default function EnrollForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Grade (6 – 13) *
+            {isTamil ? "தரம் (6 – 13) *" : "Grade (6 – 13) *"}
           </label>
           <select
             value={formData.grade}
@@ -173,7 +175,7 @@ export default function EnrollForm() {
           >
             {ALL_GRADES.map((g) => (
               <option key={g} value={g}>
-                {g}
+                {isTamil ? g.replace("Grade", "தரம்") : g}
               </option>
             ))}
           </select>
@@ -181,15 +183,15 @@ export default function EnrollForm() {
 
         <div>
           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Language Medium *
+            {isTamil ? "கற்பித்தல் மொழி *" : "Language Medium *"}
           </label>
           <select
             value={formData.medium}
             onChange={(e) => setFormData({ ...formData, medium: e.target.value })}
             className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
           >
-            <option value="Tamil Medium">Tamil Medium</option>
-            <option value="English Medium">English Medium</option>
+            <option value="Tamil Medium">{isTamil ? "தமிழ் மொழி (Tamil Medium)" : "Tamil Medium"}</option>
+            <option value="English Medium">{isTamil ? "ஆங்கில மொழி (English Medium)" : "English Medium"}</option>
           </select>
         </div>
       </div>
@@ -197,27 +199,27 @@ export default function EnrollForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Preferred Class Mode *
+            {isTamil ? "விரும்பிய வகுப்பு முறை *" : "Preferred Class Mode *"}
           </label>
           <select
             value={formData.mode}
             onChange={(e) => setFormData({ ...formData, mode: e.target.value })}
             className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
           >
-            <option value="Online">Online Live Class</option>
-            <option value="Physical">Physical (Batticaloa Center)</option>
-            <option value="One-to-One">One-to-One Individual</option>
-            <option value="Group">Small Group Batch</option>
+            <option value="Online">{isTamil ? "ஆன்லைன் நேரலை வகுப்பு (Online)" : "Online Live Class"}</option>
+            <option value="Physical">{isTamil ? "நேரடி வகுப்பு – மட்டக்களப்பு (Physical)" : "Physical (Batticaloa Center)"}</option>
+            <option value="One-to-One">{isTamil ? "தனிப்பட்ட வகுப்பு (One-to-One)" : "One-to-One Individual"}</option>
+            <option value="Group">{isTamil ? "சிறு குழு வகுப்பு (Group)" : "Small Group Batch"}</option>
           </select>
         </div>
 
         <div>
           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Town / School
+            {isTamil ? "ஊர் / பாடசாலை" : "Town / School"}
           </label>
           <input
             type="text"
-            placeholder="e.g. Batticaloa / Hindu College"
+            placeholder={isTamil ? "உதா: மட்டக்களப்பு / இந்துக் கல்லூரி" : "e.g. Batticaloa / Hindu College"}
             value={formData.place}
             onChange={(e) => setFormData({ ...formData, place: e.target.value })}
             className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
@@ -227,7 +229,7 @@ export default function EnrollForm() {
 
       <div>
         <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-          WhatsApp Contact Number *
+          {isTamil ? "WhatsApp தொலைபேசி இலக்கம் *" : "WhatsApp Contact Number *"}
         </label>
         <input
           required
@@ -245,7 +247,13 @@ export default function EnrollForm() {
           disabled={loading}
           className="flex-1 sm:flex-none rounded-xl bg-[#8a00c2] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#8a00c2]/30 hover:bg-[#7200a3] transition-all hover:scale-[1.01] disabled:opacity-50"
         >
-          {loading ? "Submitting Application..." : "Submit Enrollment Application →"}
+          {loading
+            ? isTamil
+              ? "சமர்ப்பிக்கப்படுகிறது..."
+              : "Submitting Application..."
+            : isTamil
+            ? "விண்ணப்பத்தை சமர்ப்பிக்கவும் →"
+            : "Submit Enrollment Application →"}
         </button>
 
         <a
@@ -254,7 +262,7 @@ export default function EnrollForm() {
           rel="noopener noreferrer"
           className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition"
         >
-          Or Apply via WhatsApp
+          {isTamil ? "அல்லது WhatsApp மூலம் விண்ணப்பிக்கவும்" : "Or Apply via WhatsApp"}
         </a>
       </div>
     </form>

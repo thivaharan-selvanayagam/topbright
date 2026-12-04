@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import settings from "@/data/settings.json";
 import ContactForm from "@/components/ContactForm";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "Contact & ICT Admissions in Batticaloa",
@@ -123,16 +124,19 @@ export default function ContactPage() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            Admissions &amp; Support
+            <T en="Admissions & Support" ta="பதிவு & உதவி மையம்" />
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
-            Connect With <br className="hidden sm:inline" />
+            <T en="Connect With" ta="தொடர்பு கொள்ளுங்கள் —" /> <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               Top Bright Academy
             </span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Get in touch with Top Bright Academy for ICT student admissions, course enrollment inquiries, timetable scheduling, and technical portal support. Whether you want to attend our physical classroom sessions in Kallady, Batticaloa or join live interactive online batches from anywhere in Sri Lanka, our academic team is ready to assist you via WhatsApp, direct phone, or email.
+            <T
+              en="Get in touch with Top Bright Academy for ICT student admissions, course enrollment inquiries, timetable scheduling, and technical portal support via WhatsApp, direct phone, or email."
+              ta="ICT வகுப்புப் பதிவு, நேர அட்டவணை மற்றும் மாணவர் இணையத்தள உதவிக்கு WhatsApp, நேரடி தொலைபேசி அல்லது மின்னஞ்சல் மூலம் Top Bright Academy ஐத் தொடர்பு கொள்ளுங்கள்."
+            />
           </p>
         </div>
 

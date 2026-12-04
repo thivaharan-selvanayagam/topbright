@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import EnrollForm from "@/components/EnrollForm";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "ICT Class Enrollment & 2027 Batch Registration",
@@ -17,7 +18,7 @@ const INTAKE_BATCHES = [
     badge: "2027 Intake",
     title: "2027 Junior ICT Batch",
     grades: "Grades 6 – 9",
-    desc: "Early computational thinking, Scratch block coding, hardware, and school term test mastery.",
+    desc: "Sri Lankan NIE Junior ICT syllabus: computer systems, office tools, Scratch, flowcharts, and term test mastery.",
     href: "/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6",
     accent: "border-emerald-500/40 hover:border-emerald-400",
   },
@@ -25,7 +26,7 @@ const INTAKE_BATCHES = [
     badge: "2027 Intake",
     title: "2027 O/L ICT Batch",
     grades: "Grades 10 – 11",
-    desc: "Complete national syllabus, Python & SQL practicals, and auto-marked MCQ speed drills.",
+    desc: "Complete NIE G.C.E. O/L syllabus: number systems, logic gates, DBMS, Pascal, HTML web design, and past papers.",
     href: "/enroll?batch=2027+O%2FL+Intake&grade=Grade+10",
     accent: "border-[#8a00c2]/40 hover:border-[#8a00c2]",
   },
@@ -33,7 +34,7 @@ const INTAKE_BATCHES = [
     badge: "2027 Intake",
     title: "2027 A/L ICT Batch",
     grades: "Grades 12 – 13",
-    desc: "Advanced algorithms, Python OOP, networking, RDBMS normalization, and island-rank prep.",
+    desc: "All 13 NIE G.C.E. A/L ICT units: Python, SQL & normalization, IPv4 networking, PHP/MySQL web dev, and IoT.",
     href: "/enroll?batch=2027+A%2FL+Intake&grade=Grade+12",
     accent: "border-[#f0822b]/40 hover:border-[#f0822b]",
   },
@@ -50,16 +51,19 @@ export default function EnrollPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-emerald-300 uppercase">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-            2027 Intakes Now Open
+            <T en="2027 Intakes Now Open" ta="2027 புதிய பதிவுகள் ஆரம்பம்" />
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
-            Enroll In{" "}
+            <T en="Enroll In" ta="இணைந்திடுங்கள் —" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               Top Bright Academy
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Reserve your seat for our 2027 O/L, 2027 A/L, or Junior ICT (Grades 6–9) batches. Choose between interactive online live streams nationwide or physical classroom coaching at our Kallady, Batticaloa center in Tamil or English medium.
+            <T
+              en="Reserve your seat for our 2027 O/L, 2027 A/L, or Junior ICT (Grades 6–9) batches. Choose between interactive online live streams nationwide or physical classroom coaching at our Kallady, Batticaloa center in Tamil or English medium."
+              ta="2027 சாதாரண தரம் (O/L), உயர்தரம் (A/L) அல்லது கனிஷ்ட ICT (தரம் 6–9) தொகுதிகளில் உங்கள் இடத்தை முன்பதிவு செய்யுங்கள். தமிழ் மற்றும் ஆங்கில மொழி மூலங்களில் நாடு தழுவிய நேரலை இணைய வகுப்பு அல்லது மட்டக்களப்பு கல்லடி நேரடி வகுப்பைத் தெரிவு செய்யலாம்."
+            />
           </p>
         </div>
       </section>
@@ -68,7 +72,7 @@ export default function EnrollPage() {
         {/* Quick 2027 Batch Selector Cards */}
         <div>
           <h2 className="font-display text-xl font-bold text-white uppercase tracking-wider mb-5">
-            Quick-Select 2027 Intake Batch
+            <T en="Quick-Select 2027 Intake Batch" ta="2027 வகுப்புத் தொகுதியைத் தெரிவு செய்க" />
           </h2>
           <div className="grid gap-5 md:grid-cols-3">
             {INTAKE_BATCHES.map((b) => (
@@ -88,7 +92,7 @@ export default function EnrollPage() {
                 </h3>
                 <p className="mt-2 text-xs text-slate-400 leading-relaxed">{b.desc}</p>
                 <span className="mt-4 inline-block text-xs font-bold text-purple-300 group-hover:text-white">
-                  Select This Batch →
+                  <T en="Select This Batch →" ta="இந்தத் தொகுதியைத் தெரிவு செய் →" />
                 </span>
               </Link>
             ))}
@@ -100,10 +104,13 @@ export default function EnrollPage() {
           <div className="lg:col-span-7 rounded-3xl border border-purple-500/30 bg-slate-900/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
             <div className="mb-6 pb-4 border-b border-white/10">
               <h2 className="font-display text-2xl font-bold text-white uppercase">
-                Student Registration Form
+                <T en="Student Registration Form" ta="மாணவர் பதிவுப் படிவம்" />
               </h2>
               <p className="text-xs text-slate-400 mt-1">
-                Complete the details below. Lavanya Teacher will confirm your timetable slot via WhatsApp.
+                <T
+                  en="Complete the details below. Lavanya Teacher will confirm your timetable slot via WhatsApp."
+                  ta="கீழே உள்ள விவரங்களை நிரப்பவும். லாவண்யா ஆசிரியர் உங்கள் வகுப்பு நேரத்தை WhatsApp மூலம் உறுதிப்படுத்துவார்."
+                />
               </p>
             </div>
             <Suspense

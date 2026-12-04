@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import CtaSection from "@/sections/home/CtaSection";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "About Us — ICT Classes & Educator in Batticaloa",
@@ -28,44 +29,64 @@ function BriefcaseIcon() {
 }
 
 const modes = [
-  { 
-    title: "Online Live Classes", 
+  {
+    title: "Online Live Classes",
+    titleTa: "நேரலை இணைய வகுப்புகள்",
     body: "Interactive live streaming sessions accessible from anywhere, with HD lesson video archives uploaded within 24 hours.",
-    tag: "Virtual Classroom" 
+    bodyTa: "எங்கிருந்தும் இணையக்கூடிய நேரலை வகுப்புகள், 24 மணி நேரத்திற்குள் பதிவேற்றப்படும் HD வீடியோ பதிவுகளுடன்.",
+    tag: "Virtual Classroom",
+    tagTa: "இணைய வகுப்பறை",
   },
-  { 
-    title: "Physical Classes in Batticaloa", 
+  {
+    title: "Physical Classes in Batticaloa",
+    titleTa: "மட்டக்களப்பு நேரடி வகுப்புகள்",
     body: "Direct face-to-face instruction held in a modern classroom setup for students who learn best in an in-person environment.",
-    tag: "In-Person Learning" 
+    bodyTa: "நேரடியாகக் கற்க விரும்பும் மாணவர்களுக்காக மட்டக்களப்பு கல்லடியில் நவீன வகுப்பறையில் நடைபெறும் வகுப்புகள்.",
+    tag: "In-Person Learning",
+    tagTa: "நேரடி வகுப்பு",
   },
-  { 
-    title: "One-to-One Personalized Sessions", 
+  {
+    title: "One-to-One Personalized Sessions",
+    titleTa: "தனிப்பட்ட (One-to-One) வகுப்புகள்",
     body: "Tailored private coaching focused entirely on a single student's learning speed, programming practice, and exam weak spots.",
-    tag: "Individual Focus" 
+    bodyTa: "ஒரு மாணவரின் கற்றல் வேகம், நிரலாக்கப் பயிற்சி மற்றும் பரீட்சைப் பலவீனங்களில் முழுக் கவனம் செலுத்தும் தனிப்பட்ட பயிற்சி.",
+    tag: "Individual Focus",
+    tagTa: "தனிப்பட்ட கவனம்",
   },
-  { 
-    title: "Interactive Group Batches", 
+  {
+    title: "Interactive Group Batches",
+    titleTa: "சிறு குழு வகுப்புகள்",
     body: "Small peer cohorts designed for collective past paper solving, group logic exercises, and collaborative problem-solving.",
-    tag: "Collaborative Learning" 
+    bodyTa: "கடந்தகால வினாத்தாள் பயிற்சிகள் மற்றும் குழுப் பயிற்சிகளுக்காக உருவாக்கப்பட்ட சிறு மாணவர் தொகுதிகள்.",
+    tag: "Collaborative Learning",
+    tagTa: "குழுக் கற்றல்",
   },
 ];
 
 const aboutFaqs = [
   {
     q: "Who teaches the ICT classes at Top Bright Academy?",
+    qTa: "Top Bright Academy இல் ICT வகுப்புகளைக் கற்பிப்பவர் யார்?",
     a: "All classes are led directly by Lavanya, who graduated with a Bachelor of Information and Communication Technology (Honours) from the University of Jaffna and has served as a visiting lecturer at Jaffna University College.",
+    aTa: "அனைத்து வகுப்புகளும் யாழ்ப்பாணப் பல்கலைக்கழகத்தில் BICT (Honours) பட்டம் பெற்று, யாழ்ப்பாணப் பல்கலைக்கழகக் கல்லூரியில் வருகை விரிவுரையாளராகப் பணியாற்றிய லாவண்யா ஆசிரியரால் நேரடியாகக் கற்பிக்கப்படுகின்றன.",
   },
   {
     q: "Are the courses aligned with the Sri Lankan national curriculum?",
-    a: "Yes, our teaching follows the official National Institute of Education (NIE) Sri Lanka syllabus for Grade 6–9 Junior ICT, G.C.E. O/L ICT, and G.C.E. A/L ICT in both Tamil and English mediums.",
+    qTa: "வகுப்புகள் இலங்கை தேசியப் பாடத்திட்டத்திற்கு ஏற்ப அமைந்துள்ளனவா?",
+    a: "Yes, our teaching follows the official National Institute of Education (NIE) Sri Lanka syllabus for Grade 6–9 Junior ICT, G.C.E. O/L ICT, and G.C.E. A/L ICT in both Tamil and English mediums, adapting smoothly to new syllabus reforms.",
+    aTa: "ஆம், தமிழ் மற்றும் ஆங்கில மொழி மூலங்களில் தரம் 6–9 கனிஷ்ட ICT, க.பொ.த. O/L மற்றும் A/L ஆகிய அனைத்தும் இலங்கை தேசியக் கல்வி நிறுவக (NIE) புதிய பாடத்திட்டத்திற்கு ஏற்பக் கற்பிக்கப்படுகின்றன.",
   },
   {
     q: "Can students attend physical classes in Batticaloa as well as online?",
-    a: "Yes, we conduct in-person physical classes at our Kallady, Batticaloa center, along with live interactive online classes streamed nationwide with 24/7 video recording replays.",
+    qTa: "மட்டக்களப்பில் நேரடி வகுப்பிலும் இணைய வகுப்பிலும் கலந்துகொள்ள முடியுமா?",
+    a: "Yes, we conduct in-person physical classes at our Kallady, Batticaloa center, along with live interactive online classes streamed nationwide with recorded video replays.",
+    aTa: "ஆம், மட்டக்களப்பு கல்லடியில் நேரடி வகுப்புகளும், நாடு முழுவதும் உள்ள மாணவர்களுக்குப் பதிவு செய்யப்பட்ட வீடியோக்களுடன் கூடிய நேரலை இணைய வகுப்புகளும் நடைபெறுகின்றன.",
   },
   {
     q: "How does Top Bright Academy prepare students for national exams?",
+    qTa: "தேசியப் பரீட்சைகளுக்கு Top Bright Academy மாணவர்களை எவ்வாறு தயார்படுத்துகிறது?",
     a: "We provide unit-by-unit syllabus coverage, past paper discussions from 2015 to the latest year, model test papers, and instant auto-marked online MCQ assessments through our student portal.",
+    aTa: "அலகு வாரியான முழுப் பாடத்திட்டம், 2015 முதல் அண்மைய ஆண்டு வரையான கடந்தகால வினாத்தாள் கலந்துரையாடல்கள், மாதிரி வினாத்தாள்கள் மற்றும் மாணவர் இணையத்தளத்தில் உடனடி MCQ பரீட்சைகள் வழங்கப்படுகின்றன.",
   },
 ];
 
@@ -146,16 +167,19 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            About Top Bright Academy
+            <T en="About Top Bright Academy" ta="Top Bright Academy பற்றி" />
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight max-w-4xl">
-            ICT Education Rooted In <br />
+            <T en="ICT Education Rooted In" ta="சிறந்த பரீட்சைப் பெறுபேற்றை நோக்கிய" /> <br />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              Real Exam Mastery.
+              <T en="Real Exam Mastery." ta="நம்பிக்கைக்குரிய ICT கல்வி." />
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Top Bright Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering top-tier ICT education for students from Grade 6 to Advanced Level across Sri Lanka. Through structured physical classes in Batticaloa and interactive online learning nationwide, we provide syllabus-aligned curriculum coverage, rigorous past paper analysis, and automated digital self-assessments designed to turn complex computer concepts into top exam results.
+            <T
+              en="Top Bright Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering top-tier ICT education for students from Grade 6 to Advanced Level across Sri Lanka through physical classes in Batticaloa and interactive online learning nationwide."
+              ta="யாழ்ப்பாணப் பல்கலைக்கழக BICT (Hons) பட்டதாரி லாவண்யா ஆசிரியரால் நிறுவப்பட்ட Top Bright Academy, மட்டக்களப்பு நேரடி வகுப்புகள் மற்றும் நாடு தழுவிய நேரலை இணைய வகுப்புகள் ஊடாகத் தரம் 6 முதல் உயர்தரம் வரை தரமான ICT கல்வியை வழங்குகின்றது."
+            />
           </p>
         </div>
       </section>
@@ -179,12 +203,17 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                   
                   <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-white/90 p-4 backdrop-blur-md shadow-lg">
-                    <h3 className="font-display text-lg font-bold text-slate-900">Lavanya</h3>
+                    <h3 className="font-display text-lg font-bold text-slate-900">
+                      <T en="Lavanya" ta="லாவண்யா ஆசிரியர்" />
+                    </h3>
                     <p className="font-mono text-xs font-semibold text-[#8a00c2] mt-0.5">
-                      BICT (Hons) · University of Jaffna
+                      <T en="BICT (Hons) · University of Jaffna" ta="BICT (Hons) · யாழ்ப்பாணப் பல்கலைக்கழகம்" />
                     </p>
                     <p className="text-[11px] text-slate-600 font-medium mt-1">
-                      Founder &amp; Lead ICT Educator at Top Bright Academy
+                      <T
+                        en="Founder & Lead ICT Educator at Top Bright Academy"
+                        ta="நிறுவனர் & முதன்மை ICT ஆசிரியர் · Top Bright Academy"
+                      />
                     </p>
                   </div>
                 </div>
@@ -195,16 +224,21 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/20 bg-[#8a00c2]/5 px-3.5 py-1 text-xs font-mono font-bold tracking-widest text-[#8a00c2] uppercase">
                 <AcademicCapIcon />
-                Academic Credential &amp; Background
+                <T en="Academic Credential & Background" ta="கல்வித் தகுதி & அனுபவம்" />
               </span>
 
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase tracking-tight">
-                Guided by University-Level <br />
-                <span className="text-[#f0822b]">Academic Expertise.</span>
+                <T en="Guided by University-Level" ta="பல்கலைக்கழகத் தகுதியுடன் கூடிய" /> <br />
+                <span className="text-[#f0822b]">
+                  <T en="Academic Expertise." ta="சிறந்த ICT வழிகாட்டல்." />
+                </span>
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-                At Top Bright Academy, classes are engineered and taught directly by <strong className="text-slate-900">Lavanya</strong>, bringing tertiary academic rigour and standardized teaching techniques to secondary school ICT syllabi.
+                <T
+                  en="At Top Bright Academy, classes are engineered and taught directly by Lavanya, bringing tertiary academic rigour and structured NIE syllabus teaching techniques to secondary school ICT."
+                  ta="Top Bright Academy இல் அனைத்து வகுப்புகளும் லாவண்யா ஆசிரியரால் நேரடியாக வடிவமைக்கப்பட்டு, பல்கலைக்கழகத் தரத்திலான புரிதலுடனும் இலங்கை NIE பாடத்திட்ட முறைமையுடனும் கற்பிக்கப்படுகின்றன."
+                />
               </p>
 
               {/* Credential Cards Grid */}
@@ -214,10 +248,15 @@ export default function AboutPage() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0822b]/10 border border-[#f0822b]/30">
                       <AcademicCapIcon />
                     </div>
-                    <h4 className="font-display text-sm font-bold text-slate-900">BICT (Honours) Degree</h4>
+                    <h4 className="font-display text-sm font-bold text-slate-900">
+                      <T en="BICT (Honours) Degree" ta="BICT (Honours) பட்டம்" />
+                    </h4>
                   </div>
                   <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                    Graduated with an Honours Degree in Bachelor of Information &amp; Communication Technology from the <strong>University of Jaffna</strong>.
+                    <T
+                      en="Graduated with an Honours Degree in Bachelor of Information & Communication Technology from the University of Jaffna."
+                      ta="யாழ்ப்பாணப் பல்கலைக்கழகத்தில் தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பத்தில் (BICT Honours) சிறப்புப் பட்டம் பெற்றவர்."
+                    />
                   </p>
                 </div>
 
@@ -226,10 +265,15 @@ export default function AboutPage() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8a00c2]/10 border border-[#8a00c2]/30">
                       <BriefcaseIcon />
                     </div>
-                    <h4 className="font-display text-sm font-bold text-slate-900">Visiting Lecturer</h4>
+                    <h4 className="font-display text-sm font-bold text-slate-900">
+                      <T en="Visiting Lecturer" ta="வருகை விரிவுரையாளர்" />
+                    </h4>
                   </div>
                   <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                    Served as a Visiting Lecturer at <strong>Jaffna University College</strong>, delivering higher education ICT frameworks.
+                    <T
+                      en="Served as a Visiting Lecturer at Jaffna University College, delivering higher education ICT frameworks."
+                      ta="யாழ்ப்பாணப் பல்கலைக்கழகக் கல்லூரியில் வருகை விரிவுரையாளராகப் பணியாற்றி உயர்கல்வி ICT பாடங்களைக் கற்பித்த அனுபவம்."
+                    />
                   </p>
                 </div>
               </div>
@@ -240,9 +284,14 @@ export default function AboutPage() {
                   5+
                 </div>
                 <div>
-                  <h4 className="font-display text-sm font-bold text-slate-900">Years of Proven Teaching Experience</h4>
+                  <h4 className="font-display text-sm font-bold text-slate-900">
+                    <T en="Years of Proven Teaching Experience" ta="5+ ஆண்டுகால கற்பித்தல் அனுபவம்" />
+                  </h4>
                   <p className="text-xs text-slate-600 font-medium mt-0.5">
-                    Over 5 years of dedicated experience conducting physical classes in Batticaloa and live interactive online streams islandwide.
+                    <T
+                      en="Over 5 years of dedicated experience conducting physical classes in Batticaloa and live interactive online streams islandwide."
+                      ta="மட்டக்களப்பில் நேரடி வகுப்புகள் மற்றும் நாடு தழுவிய நேரலை இணைய வகுப்புகளை நடத்திவரும் 5 ஆண்டுகளுக்கும் மேற்பட்ட அனுபவம்."
+                    />
                   </p>
                 </div>
               </div>
@@ -260,13 +309,16 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
-              Flexible Delivery
+              <T en="Flexible Delivery" ta="நெகிழ்வான கற்றல் முறைகள்" />
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-white uppercase">
-              4 Tailored Ways To Learn
+              <T en="4 Tailored Ways To Learn" ta="கற்பதற்கான 4 சிறந்த வழிகள்" />
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base font-medium">
-              Whether you prefer the energy of a physical classroom or the comfort of online studying, we offer flexible class modes to suit every student.
+              <T
+                en="Whether you prefer the energy of a physical classroom or the comfort of online studying, we offer flexible class modes to suit every student."
+                ta="நேரடி வகுப்பறையாக இருந்தாலும் அல்லது வீட்டிலிருந்தே இணைய வழியாகக் கற்பதாக இருந்தாலும் ஒவ்வொரு மாணவருக்கும் பொருத்தமான கற்றல் முறைகளை வழங்குகின்றோம்."
+              />
             </p>
           </div>
 
@@ -278,19 +330,19 @@ export default function AboutPage() {
               >
                 <div>
                   <span className="font-mono text-[10px] font-bold text-[#f0822b] bg-[#f0822b]/10 px-2.5 py-1 rounded-md uppercase tracking-wider inline-block mb-4 border border-[#f0822b]/20">
-                    {m.tag}
+                    <T en={m.tag} ta={m.tagTa} />
                   </span>
                   <h3 className="font-display text-lg font-bold text-white group-hover:text-[#f0822b] transition-colors">
-                    {m.title}
+                    <T en={m.title} ta={m.titleTa} />
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-300 font-medium">
-                    {m.body}
+                    <T en={m.body} ta={m.bodyTa} />
                   </p>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Grades 6–13</span>
-                  <span className="text-[#8a00c2] font-bold">Available</span>
+                  <span><T en="Grades 6–13" ta="தரம் 6–13" /></span>
+                  <span className="text-[#8a00c2] font-bold"><T en="Available" ta="கிடைக்கும்" /></span>
                 </div>
               </li>
             ))}
@@ -303,13 +355,16 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-10">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
-              Curriculum Matrix
+              <T en="Curriculum Matrix" ta="பாடத்திட்ட அட்டவணை" />
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase">
-              Academic Levels &amp; Course Structure
+              <T en="Academic Levels & Course Structure" ta="கல்வி நிலைகள் & பாடத்திட்டக் கட்டமைப்பு" />
             </h2>
             <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
-              A comprehensive overview of our ICT programs across secondary school stages in Tamil and English medium.
+              <T
+                en="A comprehensive overview of our Sri Lankan NIE ICT programs across secondary school stages in Tamil and English medium."
+                ta="தமிழ் மற்றும் ஆங்கில மொழி மூலங்களில் இலங்கை NIE பாடத்திட்டத்திற்கு ஏற்ப எமது ICT வகுப்புகளின் முழுமையான விவரம்."
+              />
             </p>
           </div>
 
@@ -317,40 +372,64 @@ export default function AboutPage() {
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-100 font-mono text-[11px] uppercase tracking-wider text-[#8a00c2]">
-                  <th scope="col" className="py-4 px-4 sm:px-6">Level / Grades</th>
-                  <th scope="col" className="py-4 px-4 sm:px-6">Key Focus Areas</th>
-                  <th scope="col" className="py-4 px-4 sm:px-6">Medium</th>
-                  <th scope="col" className="py-4 px-4 sm:px-6">Delivery Modes</th>
-                  <th scope="col" className="py-4 px-4 sm:px-6">Assessments</th>
+                  <th scope="col" className="py-4 px-4 sm:px-6"><T en="Level / Grades" ta="நிலை / தரம்" /></th>
+                  <th scope="col" className="py-4 px-4 sm:px-6"><T en="Key Focus Areas" ta="முக்கிய பாட அலகுகள்" /></th>
+                  <th scope="col" className="py-4 px-4 sm:px-6"><T en="Medium" ta="மொழி மூலம்" /></th>
+                  <th scope="col" className="py-4 px-4 sm:px-6"><T en="Delivery Modes" ta="வகுப்பு முறை" /></th>
+                  <th scope="col" className="py-4 px-4 sm:px-6"><T en="Assessments" ta="மதிப்பீடுகள்" /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white text-slate-600">
                 <tr className="hover:bg-purple-50/40 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
-                    Junior ICT<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 6–9</span>
+                    <T en="Junior ICT" ta="கனிஷ்ட ICT" /><br />
+                    <span className="font-mono text-xs text-[#8a00c2] font-semibold">
+                      <T en="Grades 6–9" ta="தரம் 6–9" />
+                    </span>
                   </td>
-                  <td className="py-4 px-4 sm:px-6">Foundational hardware, software, Scratch coding, basic logic &amp; spreadsheets</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Physical &amp; Online</td>
-                  <td className="py-4 px-4 sm:px-6">Term end tests &amp; practical checks</td>
+                  <td className="py-4 px-4 sm:px-6">
+                    <T
+                      en="Computer systems, OS, office tools, Scratch coding, flowcharts & cyber safety"
+                      ta="கணினி முறைமைகள், OS, அலுவலக மென்பொருட்கள், Scratch, பாய்வுக்கோட்டுப் படம் & இணையப் பாதுகாப்பு"
+                    />
+                  </td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Tamil & English" ta="தமிழ் & ஆங்கிலம்" /></td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Physical & Online" ta="நேரடி & இணையம்" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Term tests & practical checks" ta="தவணைப் பரீட்சை & செய்முறை" /></td>
                 </tr>
                 <tr className="hover:bg-purple-50/40 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
-                    G.C.E. O/L<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 10–11</span>
+                    <T en="G.C.E. O/L" ta="க.பொ.த. O/L" /><br />
+                    <span className="font-mono text-xs text-[#8a00c2] font-semibold">
+                      <T en="Grades 10–11" ta="தரம் 10–11" />
+                    </span>
                   </td>
-                  <td className="py-4 px-4 sm:px-6">Number systems, boolean logic, databases, web design &amp; national past paper drills</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Physical, Online &amp; 1-to-1</td>
-                  <td className="py-4 px-4 sm:px-6">Auto-marked MCQ exams &amp; paper tutes</td>
+                  <td className="py-4 px-4 sm:px-6">
+                    <T
+                      en="Number systems, logic gates, DBMS, Pascal programming, HTML web design & past papers"
+                      ta="எண் முறைமைகள், தர்க்க வாயில்கள், DBMS, Pascal நிரலாக்கம், HTML இணைய வடிவமைப்பு & கடந்தகால வினாத்தாள்கள்"
+                    />
+                  </td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Tamil & English" ta="தமிழ் & ஆங்கிலம்" /></td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Physical, Online & 1-to-1" ta="நேரடி, இணையம் & தனிப்பட்ட" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Auto-marked MCQ exams & paper tutes" ta="தானியங்கி MCQ & வினாத்தாள் பயிற்சி" /></td>
                 </tr>
                 <tr className="hover:bg-purple-50/40 transition-colors">
                   <td className="py-4 px-4 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
-                    G.C.E. A/L<br /><span className="font-mono text-xs text-[#8a00c2] font-semibold">Grades 12–13</span>
+                    <T en="G.C.E. A/L" ta="க.பொ.த. A/L" /><br />
+                    <span className="font-mono text-xs text-[#8a00c2] font-semibold">
+                      <T en="Grades 12–13" ta="தரம் 12–13" />
+                    </span>
                   </td>
-                  <td className="py-4 px-4 sm:px-6">Python programming, relational DBMS (SQL), networking, systems analysis &amp; theory</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Tamil &amp; English</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Physical &amp; Online Batches</td>
-                  <td className="py-4 px-4 sm:px-6">Model papers &amp; national blueprint tests</td>
+                  <td className="py-4 px-4 sm:px-6">
+                    <T
+                      en="Computer architecture, Python, SQL & normalization, IPv4 networking, PHP/MySQL & IoT"
+                      ta="கணினி கட்டமைப்பு, Python, SQL & இயல்பாக்கம், IPv4 வலையமைப்பு, PHP/MySQL & IoT"
+                    />
+                  </td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Tamil & English" ta="தமிழ் & ஆங்கிலம்" /></td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Physical & Online Batches" ta="நேரடி & இணைய தொகுதிகள்" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Model papers & past paper drills" ta="மாதிரி வினாத்தாள் & கடந்தகால பயிற்சி" /></td>
                 </tr>
               </tbody>
             </table>
@@ -363,13 +442,16 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
-              Frequently Asked Questions
+              <T en="Frequently Asked Questions" ta="அடிக்கடி கேட்கப்படும் கேள்விகள்" />
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 uppercase">
-              Questions About Top Bright Academy
+              <T en="Questions About Top Bright Academy" ta="Top Bright Academy குறித்த கேள்விகள்" />
             </h2>
             <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
-              Common questions from parents and students regarding our educator qualifications, curriculum, and course formats.
+              <T
+                en="Common questions from parents and students regarding our educator qualifications, curriculum, and course formats."
+                ta="ஆசிரியர் தகுதி, பாடத்திட்டம் மற்றும் வகுப்பு முறைகள் குறித்துப் பெற்றோரும் மாணவர்களும் கேட்கும் பொதுவான கேள்விகள்."
+              />
             </p>
           </div>
 
@@ -381,13 +463,13 @@ export default function AboutPage() {
                 open={idx === 0}
               >
                 <summary className="flex cursor-pointer items-center justify-between font-display text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#8a00c2]">
-                  <span>{faq.q}</span>
+                  <span><T en={faq.q} ta={faq.qTa} /></span>
                   <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8a00c2]/10 font-mono text-sm text-[#8a00c2] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
                 <p className="mt-4 text-xs sm:text-sm leading-relaxed text-slate-600 font-medium">
-                  {faq.a}
+                  <T en={faq.a} ta={faq.aTa} />
                 </p>
               </details>
             ))}

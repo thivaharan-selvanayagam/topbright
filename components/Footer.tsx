@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import settings from "@/data/settings.json";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function MapPinIcon() {
   return (
@@ -38,6 +39,7 @@ function ChevronRightIcon() {
 }
 
 export default function Footer() {
+  const { isTamil } = useLanguage();
   return (
     <footer className="relative overflow-hidden bg-slate-950 text-slate-300 border-t border-purple-900/40 select-none">
       {/* Background Ambient Glows */}
@@ -59,7 +61,9 @@ export default function Footer() {
               />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-sm font-medium">
-              Top Bright Academy provides specialized ICT education for Grades 6–13 across Batticaloa and online. Featuring live lectures, past paper practice, and automated diagnostic testing.
+              {isTamil
+                ? "Top Bright Academy மட்டக்களப்பு மற்றும் இணையம் வழியாக தரம் 6–13 மாணவர்களுக்கு நேரலை வகுப்புகள், கடந்தகால வினாத்தாள்கள் மற்றும் தானியங்கிப் பரீட்சைகளுடன் சிறப்பு ICT கல்வியை வழங்குகிறது."
+                : "Top Bright Academy provides specialized ICT education for Grades 6–13 across Batticaloa and online. Featuring live lectures, past paper practice, and automated diagnostic testing."}
             </p>
             
             {/* CLICKABLE ADMISSIONS LINK */}
@@ -69,7 +73,7 @@ export default function Footer() {
                 className="group inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-mono font-semibold text-slate-200 transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50 hover:text-white"
               >
                 <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Admissions Open for 2027 Intakes</span>
+                <span>{isTamil ? "2027 புதிய பதிவுகள் ஆரம்பம்" : "Admissions Open for 2027 Intakes"}</span>
                 <span className="text-[#f0822b] transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </div>
@@ -78,19 +82,19 @@ export default function Footer() {
           {/* EXPLORE NAVIGATION */}
           <div className="lg:col-span-2">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b border-white/10 pb-2 inline-block">
-              Explore
+              {isTamil ? "பக்கங்கள்" : "Explore"}
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs sm:text-sm font-medium">
               {[
-                { label: "About Academy", href: "/about" },
-                { label: "Class Timetable", href: "/timetable" },
-                { label: "Study Downloads", href: "/downloads" },
-                { label: "ICT Unit Notes", href: "/notes" },
-                { label: "MCQ Quizzes & Exams", href: "/exams" },
-                { label: "Interactive ICT Tools", href: "/tools" },
-                { label: "Video Lessons", href: "/videos" },
+                { label: isTamil ? "எம்மைப் பற்றி" : "About Academy", href: "/about" },
+                { label: isTamil ? "வகுப்பு அட்டவணை" : "Class Timetable", href: "/timetable" },
+                { label: isTamil ? "கல்விப் பதிவிறக்கங்கள்" : "Study Downloads", href: "/downloads" },
+                { label: isTamil ? "ICT பாடக் குறிப்புகள்" : "ICT Unit Notes", href: "/notes" },
+                { label: isTamil ? "MCQ வினாடி வினா & பரீட்சை" : "MCQ Quizzes & Exams", href: "/exams" },
+                { label: isTamil ? "ICT பயிற்சிக் கருவிகள்" : "Interactive ICT Tools", href: "/tools" },
+                { label: isTamil ? "வீடியோ பாடங்கள்" : "Video Lessons", href: "/videos" },
               ].map((item) => (
-                <li key={item.label}>
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     className="group inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#f0822b]"
@@ -106,15 +110,15 @@ export default function Footer() {
           {/* STUDENTS PORTAL */}
           <div className="lg:col-span-3">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b border-white/10 pb-2 inline-block">
-              Student Portal
+              {isTamil ? "மாணவர் பகுதி" : "Student Portal"}
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs sm:text-sm font-medium">
               {[
-                { label: "Student Login", href: "/login" },
-                { label: "My Exam Results", href: "/dashboard" },
-                { label: "Help & Contact", href: "/contact" },
+                { label: isTamil ? "மாணவர் உள்நுழைவு" : "Student Login", href: "/login" },
+                { label: isTamil ? "எனது பரீட்சைப் பெறுபேறுகள்" : "My Exam Results", href: "/dashboard" },
+                { label: isTamil ? "உதவி & தொடர்பு" : "Help & Contact", href: "/contact" },
               ].map((item) => (
-                <li key={item.label}>
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     className="group inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#f0822b]"
@@ -130,7 +134,7 @@ export default function Footer() {
           {/* CONTACT INFO */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white border-b border-white/10 pb-2 inline-block">
-              Get In Touch
+              {isTamil ? "தொடர்பு கொள்ள" : "Get In Touch"}
             </h3>
             
             <ul className="mt-4 space-y-3 text-xs sm:text-sm font-medium">
@@ -155,7 +159,9 @@ export default function Footer() {
                   className="inline-flex items-center gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-emerald-400 transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50"
                 >
                   <WhatsAppIcon />
-                  <span className="font-bold text-xs">Chat on WhatsApp</span>
+                  <span className="font-bold text-xs">
+                    {isTamil ? "WhatsApp இல் உரையாடுங்கள்" : "Chat on WhatsApp"}
+                  </span>
                 </a>
               </li>
             </ul>
@@ -165,10 +171,17 @@ export default function Footer() {
 
         {/* BOTTOM COPYRIGHT BAR */}
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
-          <p>© {new Date().getFullYear()} Top Bright Academy, Batticaloa. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Top Bright Academy, Batticaloa.{" "}
+            {isTamil ? "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." : "All rights reserved."}
+          </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#f0822b] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#f0822b] transition-colors">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-[#f0822b] transition-colors">
+              {isTamil ? "தனியுரிமைக் கொள்கை" : "Privacy Policy"}
+            </Link>
+            <Link href="/terms" className="hover:text-[#f0822b] transition-colors">
+              {isTamil ? "பயன்பாட்டு விதிகள்" : "Terms of Service"}
+            </Link>
           </div>
         </div>
 

@@ -4,6 +4,22 @@ import { useMemo, useState, useRef, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import settings from "@/data/settings.json";
 import type { DownloadItem } from "@/lib/types";
+import { useLanguage } from "@/components/LanguageProvider";
+
+const CATEGORY_TA: Record<string, string> = {
+  "Past Papers": "கடந்தகால வினாத்தாள்கள்",
+  "Python & Practical Sheets": "செய்முறை & பயிற்சித் தாள்கள்",
+  "Unit Notes": "அலகுக் குறிப்புகள்",
+  Books: "பாடநூல்கள்",
+  "Model Papers": "மாதிரி வினாத்தாள்கள்",
+  "School Exam Papers": "பாடசாலைத் தவணை வினாத்தாள்கள்",
+};
+
+const TERM_TA: Record<string, string> = {
+  "Term 1": "தவணை 1",
+  "Term 2": "தவணை 2",
+  "Term 3": "தவணை 3",
+};
 
 const STANDARD_CATEGORIES = [
   "Past Papers",
@@ -69,6 +85,7 @@ function EmptyVaultIcon() {
 }
 
 export default function DownloadsList({ items = [] }: { items: DownloadItem[] }) {
+  const { isTamil } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -247,9 +264,13 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 border border-white/10 mb-4">
           <EmptyVaultIcon />
         </div>
-        <h3 className="font-display text-lg font-bold text-white">No Downloads Available</h3>
+        <h3 className="font-display text-lg font-bold text-white">
+          {isTamil ? "பதிவிறக்கங்கள் எதுவும் இல்லை" : "No Downloads Available"}
+        </h3>
         <p className="mt-1 text-xs text-slate-400 max-w-sm mx-auto font-medium">
-          ICT study materials, past papers, and model tutes will appear here as soon as they are published.
+          {isTamil
+            ? "ICT பாடக் குறிப்புகள், கடந்தகால வினாத்தாள்கள் மற்றும் மாதிரித் தாள்கள் வெளியிடப்பட்டவுடன் இங்கே தோன்றும்."
+            : "ICT study materials, past papers, and model tutes will appear here as soon as they are published."}
         </p>
       </div>
     );
@@ -267,13 +288,25 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
             type="search"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search by year, topic, Python, SQL, Grade 11..."
+            placeholder={
+              isTamil
+                ? "ஆண்டு, பாடம், Python, SQL, தரம் 11 எனத் தேடுங்கள்..."
+                : "Search by year, topic, Python, SQL, Grade 11..."
+            }
             className="w-full rounded-xl border border-white/10 bg-slate-900/90 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
           />
         </div>
         <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
           <span>
-            Showing <strong className="text-white">{filteredItems.length}</strong> files
+            {isTamil ? (
+              <>
+                <strong className="text-white">{filteredItems.length}</strong> கோப்புகள்
+              </>
+            ) : (
+              <>
+                Showing <strong className="text-white">{filteredItems.length}</strong> files
+              </>
+            )}
           </span>
           {(searchQuery || activeGrade !== "All" || currentCategory === "All") && (
             <button
@@ -288,7 +321,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
               }}
               className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white transition"
             >
-              Reset
+              {isTamil ? "மீட்டமை" : "Reset"}
             </button>
           )}
         </div>
@@ -304,7 +337,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
               : "border-white/10 bg-slate-900/80 text-slate-400 hover:border-slate-700 hover:bg-slate-900 hover:text-white"
           }`}
         >
-          <span>All Files</span>
+          <span>{isTamil ? "அனைத்துக் கோப்புகள்" : "All Files"}</span>
           <span
             className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-extrabold ${
               currentCategory === "All"
@@ -331,7 +364,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
               }`}
             >
               <FolderIcon active={isActive} />
-              <span>{cat}</span>
+              <span>{isTamil ? CATEGORY_TA[cat] || cat : cat}</span>
               <span
                 className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-extrabold transition-colors ${
                   isActive
@@ -351,7 +384,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
         {currentCategory === "School Exam Papers" && availableSubCategories.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-              Term:
+              {isTamil ? "தவணை:" : "Term:"}
             </span>
             {availableSubCategories.map((sub) => {
               const isSubActive = activeSubCategory === sub;
@@ -370,7 +403,13 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                       : "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  {sub === "All" ? "All Terms" : sub}
+                  {sub === "All"
+                    ? isTamil
+                      ? "அனைத்துத் தவணைகள்"
+                      : "All Terms"
+                    : isTamil
+                    ? TERM_TA[sub] || sub
+                    : sub}
                 </button>
               );
             })}
@@ -379,7 +418,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-            Grade:
+            {isTamil ? "தரம்:" : "Grade:"}
           </span>
           {availableGrades.map((g) => {
             const isGradeActive = activeGrade === g;
@@ -393,7 +432,13 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                     : "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                {g === "All" ? "All Grades" : g}
+                {g === "All"
+                  ? isTamil
+                    ? "அனைத்து தரங்கள்"
+                    : "All Grades"
+                  : isTamil
+                  ? g.replace(/^Grade\b/, "தரம்")
+                  : g}
               </button>
             );
           })}
@@ -422,7 +467,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                       )}
                       {item.comingSoon && (
                         <span className="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-300 uppercase">
-                          Pending Upload
+                          {isTamil ? "விரைவில் பதிவேற்றப்படும்" : "Pending Upload"}
                         </span>
                       )}
                     </div>
@@ -453,7 +498,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20"
                     >
-                      Request via WhatsApp →
+                      {isTamil ? "WhatsApp இல் கேட்க →" : "Request via WhatsApp →"}
                     </a>
                   ) : item.fileUrl.endsWith(".html") ? (
                     <a
@@ -463,7 +508,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                       className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#8a00c2]/20 transition-all hover:bg-[#7200a3]"
                     >
                       <ViewIcon />
-                      <span>Open Printable Sheet →</span>
+                      <span>{isTamil ? "அச்சிடக்கூடிய தாளைத் திற →" : "Open Printable Sheet →"}</span>
                     </a>
                   ) : (
                     <>
@@ -474,7 +519,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                         className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-bold text-slate-300 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
                       >
                         <ViewIcon />
-                        <span>Preview</span>
+                        <span>{isTamil ? "பார்வையிடு" : "Preview"}</span>
                       </a>
 
                       <a
@@ -483,7 +528,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                         className="inline-flex items-center gap-2 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#8a00c2]/20 transition-all hover:bg-[#7200a3] hover:scale-105"
                       >
                         <DownloadIcon />
-                        <span>Download</span>
+                        <span>{isTamil ? "பதிவிறக்கு" : "Download"}</span>
                       </a>
                     </>
                   )}
@@ -500,11 +545,11 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                 disabled={currentPage === 1}
                 className="rounded-xl border border-white/10 bg-slate-900 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                &larr; Previous Page
+                {isTamil ? "← முந்தைய பக்கம்" : "← Previous Page"}
               </button>
 
               <span className="font-mono text-xs font-bold text-slate-400 bg-slate-900 px-4 py-2 rounded-xl border border-white/5">
-                Page {currentPage} of {totalPages}
+                {isTamil ? `பக்கம் ${currentPage} / ${totalPages}` : `Page ${currentPage} of ${totalPages}`}
               </span>
 
               <button
@@ -512,7 +557,7 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
                 disabled={currentPage === totalPages}
                 className="rounded-xl border border-white/10 bg-[#8a00c2] px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#7200a3] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-[#8a00c2]/20"
               >
-                Next Page &rarr;
+                {isTamil ? "அடுத்த பக்கம் →" : "Next Page →"}
               </button>
             </div>
           )}
@@ -520,7 +565,9 @@ export default function DownloadsList({ items = [] }: { items: DownloadItem[] })
       ) : (
         <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-8 text-center backdrop-blur-md">
           <p className="font-mono text-xs font-semibold text-slate-400">
-            No downloadable materials match your current search or filter.
+            {isTamil
+              ? "உங்கள் தேடல் அல்லது தெரிவுக்குப் பொருத்தமான கோப்புகள் எதுவும் இல்லை."
+              : "No downloadable materials match your current search or filter."}
           </p>
         </div>
       )}

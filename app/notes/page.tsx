@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import NotesHubClient from "@/components/NotesHubClient";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "ICT Unit Notes & Study Sheets (Grades 6–13)",
@@ -22,16 +23,19 @@ export default function NotesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#8a00c2]/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            Sri Lankan School Syllabus Notes
+            <T en="Sri Lankan School Syllabus Notes" ta="இலங்கை பாடசாலை ICT பாடக் குறிப்புகள்" />
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
-            ICT Unit Notes &amp;{" "}
+            <T en="ICT Unit Notes &" ta="ICT அலகுக் குறிப்புகள் &" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              Study Sheets
+              <T en="Study Sheets" ta="மீள்பார்வைத் தாள்கள்" />
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Concise, syllabus-aligned ICT revision notes and printable reference sheets engineered for Sri Lankan Grades 6–13 students. Review Number Systems, Logic Gates, Python programming syntax, SQL databases, and OSI networking, or open printable study sheets for offline revision.
+            <T
+              en="Concise, syllabus-aligned ICT revision notes and printable reference sheets engineered for Sri Lankan Grades 6–13 students."
+              ta="தரம் 6–13 மாணவர்களுக்கான பாடத்திட்டத்திற்கு ஏற்ப உருவாக்கப்பட்ட சுருக்கமான ICT மீள்பார்வைக் குறிப்புகள் மற்றும் அச்சிடக்கூடிய பயிற்சித் தாள்கள்."
+            />
           </p>
         </div>
       </section>

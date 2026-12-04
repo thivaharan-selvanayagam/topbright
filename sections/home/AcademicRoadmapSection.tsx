@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import settings from "@/data/settings.json";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function CodeIcon() {
   return (
@@ -50,55 +51,89 @@ const ALL_GRADES = [
 const roadmaps = [
   {
     stage: "Stage 01",
+    stageTa: "நிலை 01",
     grades: "Grades 6 – 9",
+    gradesTa: "தரம் 6 – 9",
     defaultGrade: "Grade 8",
     title: "Junior ICT Foundation",
-    badge: "Early Start",
+    titleTa: "கனிஷ்ட ICT அடித்தளம்",
+    badge: "NIE New Syllabus",
+    badgeTa: "புதிய பாடத்திட்டம்",
     badgeColor: "bg-[#f0822b]/10 border-[#f0822b]/30 text-[#f0822b]",
-    desc: "Builds essential computational thinking and computer literacy long before national exams begin.",
+    desc: "Aligned with the latest Sri Lankan NIE Grades 6–9 ICT syllabus — updated smoothly as new school modules are introduced.",
+    descTa: "இலங்கை NIE தரம் 6–9 புதிய ICT பாடத்திட்டத்திற்கு ஏற்ப வடிவமைக்கப்பட்டது — புதிய பாடத்திட்ட மாற்றங்களை எளிதாகப் பின்பற்றுகின்றோம்.",
     topics: [
-      "Computer Fundamentals & Hardware",
-      "Block Coding & Logic Thinking",
-      "Office Productivity Suites",
-      "Safe Internet & Cyber Ethics",
+      "Computer Systems, OS & Number Systems",
+      "Word Processing, Spreadsheets & Graphics",
+      "Flowcharts, Scratch & Intro to Microcontrollers",
+      "Internet, Digital Citizenship & Cyber Safety",
+    ],
+    topicsTa: [
+      "கணினி முறைமைகள், OS & எண் முறைமைகள்",
+      "சொற்செயலாக்கம், விரிதாள் & வரைகலை",
+      "பாய்வுக்கோட்டுப் படம், Scratch & நுண்கட்டுப்படுத்தி",
+      "இணையம், டிஜிட்டல் ஒழுக்கநெறி & பாதுகாப்பு",
     ],
     icon: CodeIcon,
   },
   {
     stage: "Stage 02",
+    stageTa: "நிலை 02",
     grades: "Grades 10 – 11",
+    gradesTa: "தரம் 10 – 11",
     defaultGrade: "Grade 11",
-    title: "O/Level Masterclass",
-    badge: "Core Syllabus",
+    title: "G.C.E. O/L ICT Syllabus",
+    titleTa: "க.பொ.த. சாதாரண தரம் (O/L)",
+    badge: "NIE O/L Syllabus",
+    badgeTa: "O/L பாடத்திட்டம்",
     badgeColor: "bg-[#8a00c2]/20 border-[#8a00c2]/40 text-purple-300",
-    desc: "Targeted national syllabus preparation designed to build strong conceptual clarity and confident O/L exam performance.",
+    desc: "Complete Sri Lankan NIE G.C.E. O/L ICT coverage with structured past paper drills, adaptable to every new syllabus update.",
+    descTa: "இலங்கை NIE க.பொ.த. சாதாரண தரம் (O/L) ICT முழுப் பாடத்திட்டம் — புதிய மாற்றங்களுக்கு ஏற்ப எளிதாகப் புதுப்பிக்கப்படும் கற்பித்தல்.",
     topics: [
-      "Number Systems & Binary Logic",
-      "Python Programming & Algorithms",
-      "Database Design & SQL Queries",
-      "Structured Past Paper Drilling",
+      "Data Representation, Logic Gates & OS",
+      "Word Processing, Spreadsheets & Databases (DBMS)",
+      "Algorithms, Flowcharts & Pascal Programming",
+      "Web Design (HTML), Multimedia & Past Papers",
+    ],
+    topicsTa: [
+      "தரவு வகைக்குறிப்பு, தர்க்க வாயில்கள் & OS",
+      "சொற்செயலாக்கம், விரிதாள் & தரவுத்தளம் (DBMS)",
+      "நெறிமுறைகள், பாய்வுக்கோட்டுப் படம் & Pascal",
+      "இணைய வடிவமைப்பு (HTML), பல்லூடகம் & வினாத்தாள்கள்",
     ],
     icon: ServerIcon,
   },
   {
     stage: "Stage 03",
+    stageTa: "நிலை 03",
     grades: "Grades 12 – 13",
+    gradesTa: "தரம் 12 – 13",
     defaultGrade: "Grade 12",
-    title: "A/Level Advanced ICT",
-    badge: "Top Ranking",
+    title: "G.C.E. A/L ICT Syllabus",
+    titleTa: "க.பொ.த. உயர்தரம் (A/L)",
+    badge: "NIE A/L Syllabus",
+    badgeTa: "A/L பாடத்திட்டம்",
     badgeColor: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
-    desc: "Rigorous academic training for high A/L ranks, university computing pathways, and system architecture.",
+    desc: "Full coverage of all 13 Sri Lankan NIE A/L ICT units with hands-on practicals, ready for new curriculum enhancements.",
+    descTa: "இலங்கை NIE உயர்தர (A/L) ICT 13 அலகுகளின் முழுமையான கற்பித்தல் — புதிய பாடத்திட்ட மேம்பாடுகளுக்கு ஏற்ப உடனடியாகத் தகவமைப்பு.",
     topics: [
-      "Data Structures & Algorithm Complexity",
-      "IP Networking & Routing Protocols",
-      "System Engineering & ER Diagrams",
-      "Data Security & Encryption",
+      "Computer Architecture, Logic Gates & OS",
+      "Networking, IPv4 Subnetting & IoT (Arduino)",
+      "SDLC, ER Diagrams, Normalization & SQL",
+      "Python Programming & Web Dev (HTML/CSS/PHP)",
+    ],
+    topicsTa: [
+      "கணினி கட்டமைப்பு, தர்க்க வாயில்கள் & OS",
+      "வலையமைப்பு, IPv4 உபவலை & IoT (Arduino)",
+      "SDLC, ER வரைபடங்கள், இயல்பாக்கம் & SQL",
+      "Python நிரலாக்கம் & இணைய உருவாக்கம் (HTML/CSS/PHP)",
     ],
     icon: AcademicCapIcon,
   },
 ];
 
 export default function AcademicRoadmapSection() {
+  const { isTamil } = useLanguage();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -156,16 +191,29 @@ export default function AcademicRoadmapSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-[#8a00c2]/20 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-purple-200 uppercase shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
-            Curriculum Structure
+            {isTamil ? "பாடத்திட்டக் கட்டமைப்பு" : "Curriculum Structure"}
           </span>
           <h2 className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white uppercase">
-            A Clear Roadmap From <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
-              Grade 6 to A/Level Success.
-            </span>
+            {isTamil ? (
+              <>
+                தரம் 6 முதல் உயர்தரம் வரை{" "}
+                <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
+                  தெளிவான கற்றல் பாதை
+                </span>
+              </>
+            ) : (
+              <>
+                A Clear Roadmap From <br className="hidden sm:inline" />
+                <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
+                  Grade 6 to A/Level Success.
+                </span>
+              </>
+            )}
           </h2>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mx-auto">
-            Step-by-step academic progressions ensuring zero knowledge gaps as your child moves from secondary school into national board examinations.
+            {isTamil
+              ? "இலங்கை தேசியக் கல்வி நிறுவக (NIE) பாடத்திட்டத்திற்கு 100% இணக்கமான கற்பித்தல் — புதிய பாடத்திட்ட மாற்றங்களை Top Bright Academy உடனடியாகவும் எளிதாகவும் உள்வாங்கி மாணவர்களைத் தயார்படுத்துகிறது."
+              : "100% aligned with the Sri Lankan NIE National School ICT Syllabus — Top Bright Academy adapts seamlessly to new curriculum reforms so students are always prepared ahead of school term tests and national exams."}
           </p>
         </div>
 
@@ -173,6 +221,7 @@ export default function AcademicRoadmapSection() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {roadmaps.map((item) => {
             const Icon = item.icon;
+            const topicList = isTamil ? item.topicsTa : item.topics;
             return (
               <div
                 key={item.stage}
@@ -183,10 +232,10 @@ export default function AcademicRoadmapSection() {
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="font-mono text-xs font-extrabold text-[#f0822b] uppercase tracking-wider">
-                      {item.stage} · {item.grades}
+                      {isTamil ? `${item.stageTa} · ${item.gradesTa}` : `${item.stage} · ${item.grades}`}
                     </span>
                     <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${item.badgeColor}`}>
-                      {item.badge}
+                      {isTamil ? item.badgeTa : item.badge}
                     </span>
                   </div>
 
@@ -195,20 +244,20 @@ export default function AcademicRoadmapSection() {
                       <Icon />
                     </div>
                     <h3 className="font-display text-xl font-bold text-white group-hover:text-[#f0822b] transition-colors">
-                      {item.title}
+                      {isTamil ? item.titleTa : item.title}
                     </h3>
                   </div>
 
                   <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed mb-6">
-                    {item.desc}
+                    {isTamil ? item.descTa : item.desc}
                   </p>
 
                   <div className="space-y-2.5 border-t border-white/10 pt-5">
                     <span className="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider block mb-1">
-                      Core Syllabus Focus:
+                      {isTamil ? "முக்கிய பாட அலகுகள்:" : "Core Syllabus Focus:"}
                     </span>
                     <ul className="space-y-2">
-                      {item.topics.map((tp) => (
+                      {topicList.map((tp) => (
                         <li key={tp} className="flex items-center gap-2 text-xs text-slate-200 font-medium">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#f0822b] shrink-0" />
                           <span>{tp}</span>
@@ -220,8 +269,12 @@ export default function AcademicRoadmapSection() {
 
                 <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-mono text-slate-400 uppercase">Availability</span>
-                    <span className="text-xs font-bold text-emerald-400">Open for 2027 Intake</span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase">
+                      {isTamil ? "தற்போதைய நிலை" : "Availability"}
+                    </span>
+                    <span className="text-xs font-bold text-emerald-400">
+                      {isTamil ? "2027 பதிவு ஆரம்பம்" : "Open for 2027 Intake"}
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -235,7 +288,7 @@ export default function AcademicRoadmapSection() {
                       )}`}
                       className="inline-flex items-center justify-center rounded-xl bg-[#8a00c2] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8a00c2]/30 transition-all hover:bg-[#7200a3] hover:scale-105 active:scale-95"
                     >
-                      2027 Batch →
+                      {isTamil ? "2027 தொகுதி →" : "2027 Batch →"}
                     </Link>
                   </div>
                 </div>
@@ -248,10 +301,12 @@ export default function AcademicRoadmapSection() {
         <div className="mt-12 rounded-2xl border border-purple-500/30 bg-gradient-to-r from-[#8a00c2]/20 via-slate-900 to-[#f0822b]/20 p-6 sm:p-8 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-2xl">
           <div>
             <h3 className="font-display text-base sm:text-lg font-bold text-white uppercase tracking-wider">
-              Unsure Which Batch Fits Your Child?
+              {isTamil ? "உங்கள் பிள்ளைக்கு எந்த வகுப்பு பொருத்தமானது?" : "Unsure Which Batch Fits Your Child?"}
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-              Speak with Lavanya Teacher directly to discuss your child&apos;s current grade, school syllabus, and recommended timetable slot.
+              {isTamil
+                ? "தரம், பாடசாலைப் பாடத்திட்டம் மற்றும் பொருத்தமான நேர அட்டவணை குறித்து லாவண்யா ஆசிரியருடன் நேரடியாகப் பேசுங்கள்."
+                : "Speak with Lavanya Teacher directly to discuss your child's current grade, school syllabus, and recommended timetable slot."}
             </p>
           </div>
 
@@ -261,7 +316,7 @@ export default function AcademicRoadmapSection() {
               onClick={() => handleOpenEnroll("Grade 10")}
               className="w-full sm:w-auto text-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition-all"
             >
-              Quick Enrollment Form
+              {isTamil ? "விரைவுப் பதிவுப் படிவம்" : "Quick Enrollment Form"}
             </button>
             <a
               href={`https://wa.me/${settings.whatsapp}`}
@@ -270,7 +325,7 @@ export default function AcademicRoadmapSection() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#27c93f] px-5 py-3 text-xs font-extrabold text-slate-950 shadow-lg shadow-[#27c93f]/20 transition-all hover:bg-[#22b538] hover:scale-105"
             >
               <WhatsAppIcon />
-              <span>Consult on WhatsApp</span>
+              <span>{isTamil ? "WhatsApp ஆலோசனை" : "Consult on WhatsApp"}</span>
             </a>
           </div>
         </div>

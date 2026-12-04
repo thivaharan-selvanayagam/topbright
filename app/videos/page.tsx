@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import VideoGrid from "@/components/VideoGrid";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "ICT Video Lessons & Tutorials",
@@ -56,12 +57,17 @@ export default async function VideosPage() {
       <section className="relative overflow-hidden border-b border-[#8a00c2]/30 bg-[#0d0114]">
         <div className="absolute -left-20 -top-20 h-80 w-80 animate-pulse rounded-full bg-[#8a00c2]/25 blur-[120px]" />
         <div className="container-page relative z-10 py-16">
-          <p className="font-mono text-sm font-medium text-[#f0822b]">Curated ICT Video Library</p>
+          <p className="font-mono text-sm font-medium text-[#f0822b]">
+            <T en="Curated ICT Video Library" ta="தேர்ந்தெடுக்கப்பட்ட ICT வீடியோ நூலகம்" />
+          </p>
           <h1 className="mt-3 max-w-2xl font-display text-3xl font-semibold text-white sm:text-4xl">
-            Curated Recommended ICT Tutorials
+            <T en="Curated Recommended ICT Tutorials" ta="பரிந்துரைக்கப்பட்ட ICT வீடியோ பாடங்கள்" />
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
-            Explore hand-picked ICT video tutorials recommended by Top Bright Academy for Grades 6 through 13 revision. Enrolled students can also access our private live class recordings inside the Student Portal.
+            <T
+              en="Explore hand-picked ICT video tutorials recommended by Top Bright Academy for Grades 6 through 13 revision. Enrolled students can also access our private live class recordings inside the Student Portal."
+              ta="தரம் 6–13 மீள்பார்வைக்காக Top Bright Academy பரிந்துரைக்கும் ICT வீடியோ பாடங்கள். பதிவு செய்த மாணவர்கள் எமது நேரலை வகுப்புப் பதிவுகளை மாணவர் இணையத்தளத்தில் காணலாம்."
+            />
           </p>
         </div>
       </section>
