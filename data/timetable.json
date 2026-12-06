@@ -1,234 +1,194 @@
 [
   {
-    "id": "T6X-eauz",
+    "id": "MON-G6",
     "day": "Monday",
-    "time": "03:30 PM – 04:30 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
-  },
-  {
-    "id": "7zLMTn4u",
-    "day": "Monday",
-    "time": "04:30 PM – 05:30 PM",
-    "grade": "Grade 7",
-    "mode": "Online",
-    "topic": "Junior ICT School Syllabus"
-  },
-  {
-    "id": "ICukfc9t",
-    "day": "Monday",
-    "time": "06:00 PM – 07:00 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 2)"
-  },
-  {
-    "id": "AL12-MON",
-    "day": "Monday",
-    "time": "07:15 PM – 08:45 PM",
-    "grade": "Grade 12",
-    "mode": "Online",
-    "topic": "A/L ICT Theory & Python Fundamentals (2027 Batch)"
-  },
-  {
-    "id": "GR6-TUE",
-    "day": "Tuesday",
     "time": "03:00 PM – 04:00 PM",
     "grade": "Grade 6",
     "mode": "Online",
-    "topic": "Junior ICT Foundation & Scratch Basics"
+    "topic": "Junior ICT Foundation (NIE Syllabus)"
   },
   {
-    "id": "5w4M2iYx",
-    "day": "Tuesday",
+    "id": "MON-G7",
+    "day": "Monday",
     "time": "04:00 PM – 05:00 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
-  },
-  {
-    "id": "GR8-TUE",
-    "day": "Tuesday",
-    "time": "05:15 PM – 06:15 PM",
-    "grade": "Grade 8",
-    "mode": "Online",
-    "topic": "Junior ICT Logic & Spreadsheets"
-  },
-  {
-    "id": "AL13-TUE",
-    "day": "Tuesday",
-    "time": "07:00 PM – 08:30 PM",
-    "grade": "Grade 13",
-    "mode": "Online",
-    "topic": "A/L ICT Past Paper & Networking Revision"
-  },
-  {
-    "id": "tPSZj9U-",
-    "day": "Wednesday",
-    "time": "03:00 PM – 04:00 PM",
     "grade": "Grade 7",
     "mode": "Online",
     "topic": "Junior ICT School Syllabus"
   },
   {
-    "id": "GA7sZ_I2",
-    "day": "Wednesday",
-    "time": "04:00 PM – 05:00 PM",
+    "id": "MON-G10",
+    "day": "Monday",
+    "time": "05:00 PM – 06:00 PM",
     "grade": "Grade 10",
     "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
+    "topic": "O/L ICT Theory & Practicals (Batch 1)"
   },
   {
-    "id": "TqQ4W0-q",
+    "id": "MON-G11",
+    "day": "Monday",
+    "time": "06:00 PM – 07:00 PM",
+    "grade": "Grade 11",
+    "mode": "Online",
+    "topic": "O/L ICT Exam Revision & Past Papers"
+  },
+  {
+    "id": "TUE-G8",
+    "day": "Tuesday",
+    "time": "03:00 PM – 04:00 PM",
+    "grade": "Grade 8",
+    "mode": "Online",
+    "topic": "Junior ICT Logic, Flowcharts & Spreadsheets"
+  },
+  {
+    "id": "TUE-G9",
+    "day": "Tuesday",
+    "time": "04:00 PM – 05:00 PM",
+    "grade": "Grade 9",
+    "mode": "Online",
+    "topic": "Junior ICT & Pre-O/L Foundation"
+  },
+  {
+    "id": "TUE-G10",
+    "day": "Tuesday",
+    "time": "05:00 PM – 06:00 PM",
+    "grade": "Grade 10",
+    "mode": "Online",
+    "topic": "O/L ICT Theory & Practicals (Batch 2)"
+  },
+  {
+    "id": "TUE-G11",
+    "day": "Tuesday",
+    "time": "06:00 PM – 07:00 PM",
+    "grade": "Grade 11",
+    "mode": "Group",
+    "topic": "O/L MCQ Speed Test & Paper Discussion"
+  },
+  {
+    "id": "WED-G6",
+    "day": "Wednesday",
+    "time": "03:00 PM – 04:00 PM",
+    "grade": "Grade 6",
+    "mode": "Online",
+    "topic": "Junior ICT Scratch & Hardware Basics"
+  },
+  {
+    "id": "WED-G7",
+    "day": "Wednesday",
+    "time": "04:00 PM – 05:00 PM",
+    "grade": "Grade 7",
+    "mode": "Online",
+    "topic": "Junior ICT Practical & Term Test Prep"
+  },
+  {
+    "id": "WED-G10",
     "day": "Wednesday",
     "time": "05:00 PM – 06:00 PM",
     "grade": "Grade 10",
-    "mode": "One-to-One",
-    "topic": "Individual O/L Coaching (Slot A)"
+    "mode": "Online",
+    "topic": "O/L ICT Number Systems & Logic Gates"
   },
   {
-    "id": "GR11-WED",
+    "id": "WED-G11",
     "day": "Wednesday",
-    "time": "06:30 PM – 08:00 PM",
+    "time": "06:00 PM – 07:00 PM",
     "grade": "Grade 11",
     "mode": "Online",
-    "topic": "O/L Exam Revision & Past Paper Drilling"
+    "topic": "O/L ICT Pascal, DBMS & HTML Practicals"
   },
   {
-    "id": "ww1WoNGN",
+    "id": "THU-G8",
     "day": "Thursday",
     "time": "03:00 PM – 04:00 PM",
-    "grade": "Grade 9",
+    "grade": "Grade 8",
     "mode": "Online",
-    "topic": "Junior ICT School Syllabus & Pre-O/L Prep"
+    "topic": "Junior ICT School Syllabus & Practicals"
   },
   {
-    "id": "qsdFzuka",
+    "id": "THU-G9",
     "day": "Thursday",
     "time": "04:00 PM – 05:00 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
-  },
-  {
-    "id": "GR8-THU",
-    "day": "Thursday",
-    "time": "05:15 PM – 06:15 PM",
-    "grade": "Grade 8",
-    "mode": "Group",
-    "topic": "Junior ICT Practical & Logic Group"
-  },
-  {
-    "id": "AL12-THU",
-    "day": "Thursday",
-    "time": "07:00 PM – 08:30 PM",
-    "grade": "Grade 12",
-    "mode": "Online",
-    "topic": "A/L ICT Database (SQL) & Algorithms"
-  },
-  {
-    "id": "rZVRmcmQ",
-    "day": "Friday",
-    "time": "03:00 PM – 04:00 PM",
     "grade": "Grade 9",
     "mode": "Online",
-    "topic": "Junior ICT School Syllabus"
+    "topic": "Junior ICT School Syllabus & Past Papers"
   },
   {
-    "id": "rWW4QlO8",
-    "day": "Friday",
-    "time": "04:30 PM – 05:30 PM",
+    "id": "THU-G10",
+    "day": "Thursday",
+    "time": "05:00 PM – 06:00 PM",
     "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
+    "mode": "One-to-One",
+    "topic": "Individual O/L Coaching (Private Slot)"
   },
   {
-    "id": "WvZbfrTj",
-    "day": "Friday",
-    "time": "05:30 PM – 06:30 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 2)"
-  },
-  {
-    "id": "AL13-FRI",
-    "day": "Friday",
-    "time": "07:00 PM – 08:30 PM",
-    "grade": "Grade 13",
-    "mode": "Online",
-    "topic": "A/L ICT Model Paper & Python Practicals"
-  },
-  {
-    "id": "o1gZOzTy",
-    "day": "Saturday",
-    "time": "08:00 AM – 10:00 AM",
+    "id": "THU-G11",
+    "day": "Thursday",
+    "time": "06:00 PM – 07:00 PM",
     "grade": "Grade 11",
-    "mode": "Physical",
-    "topic": "O/L Physical Class & Paper Discussion (Kallady Center)"
+    "mode": "Online",
+    "topic": "O/L ICT Past Paper Drilling"
   },
   {
-    "id": "GR6-SAT",
-    "day": "Saturday",
-    "time": "10:00 AM – 11:00 AM",
+    "id": "FRI-G6",
+    "day": "Friday",
+    "time": "03:00 PM – 04:00 PM",
     "grade": "Grade 6",
+    "mode": "Group",
+    "topic": "Junior ICT Revision & Interactive Practice"
+  },
+  {
+    "id": "FRI-G7",
+    "day": "Friday",
+    "time": "04:00 PM – 05:00 PM",
+    "grade": "Grade 7",
+    "mode": "Group",
+    "topic": "Junior ICT Revision & Term Test Prep"
+  },
+  {
+    "id": "FRI-G10",
+    "day": "Friday",
+    "time": "05:00 PM – 06:00 PM",
+    "grade": "Grade 10",
+    "mode": "Online",
+    "topic": "O/L ICT School Syllabus (Batch 1)"
+  },
+  {
+    "id": "FRI-G11",
+    "day": "Friday",
+    "time": "06:00 PM – 07:00 PM",
+    "grade": "Grade 11",
+    "mode": "One-to-One",
+    "topic": "Individual O/L Revision Coaching (Private Slot)"
+  },
+  {
+    "id": "SAT-G8",
+    "day": "Saturday",
+    "time": "03:00 PM – 04:00 PM",
+    "grade": "Grade 8",
     "mode": "Physical",
     "topic": "Junior ICT Physical Batch (Kallady Center)"
   },
   {
-    "id": "8CKW-iMo",
+    "id": "SAT-G9",
     "day": "Saturday",
-    "time": "11:00 AM – 12:00 PM",
+    "time": "04:00 PM – 05:00 PM",
     "grade": "Grade 9",
-    "mode": "Online",
-    "topic": "Junior ICT School Syllabus"
+    "mode": "Physical",
+    "topic": "Junior ICT Physical Batch (Kallady Center)"
   },
   {
-    "id": "GR10-SAT-PHY",
+    "id": "SAT-G10",
     "day": "Saturday",
-    "time": "02:00 PM – 04:00 PM",
+    "time": "05:00 PM – 06:00 PM",
     "grade": "Grade 10",
     "mode": "Physical",
     "topic": "O/L Physical Classroom Batch (Kallady Center)"
   },
   {
-    "id": "Wevb3BFC",
-    "day": "Saturday",
-    "time": "05:00 PM – 06:00 PM",
-    "grade": "Grade 10",
-    "mode": "Online",
-    "topic": "O/L School Syllabus (Batch 1)"
-  },
-  {
-    "id": "Maszj4x0",
+    "id": "SAT-G11",
     "day": "Saturday",
     "time": "06:00 PM – 07:00 PM",
     "grade": "Grade 11",
-    "mode": "One-to-One",
-    "topic": "Individual O/L Revision Coaching"
-  },
-  {
-    "id": "AL12-SUN",
-    "day": "Sunday",
-    "time": "08:30 AM – 11:00 AM",
-    "grade": "Grade 12",
     "mode": "Physical",
-    "topic": "A/L ICT Physical Theory & Lab (Kallady Center)"
-  },
-  {
-    "id": "AL13-SUN",
-    "day": "Sunday",
-    "time": "11:15 AM – 01:45 PM",
-    "grade": "Grade 13",
-    "mode": "Physical",
-    "topic": "A/L ICT Past Paper & Speed Revision (Kallady Center)"
-  },
-  {
-    "id": "GR11-SUN-ONLINE",
-    "day": "Sunday",
-    "time": "04:00 PM – 05:30 PM",
-    "grade": "Grade 11",
-    "mode": "Group",
-    "topic": "O/L MCQ Speed Test & Paper Class (2027 Intake)"
+    "topic": "O/L Physical Class & Paper Discussion (Kallady Center)"
   }
 ]

@@ -41,8 +41,6 @@ const GRADE_OPTIONS = [
   "Grade 9",
   "Grade 10",
   "Grade 11",
-  "Grade 12",
-  "Grade 13",
 ];
 
 const MODE_OPTIONS = ["All", "Online", "Physical", "Group", "One-to-One"];
@@ -122,8 +120,8 @@ export default function TimetableClient({
               >
                 {grade === "All"
                   ? isTamil
-                    ? "அனைத்து தரங்கள் (6–13)"
-                    : "All Grades (6–13)"
+                    ? "அனைத்து தரங்கள் (6–11)"
+                    : "All Grades (6–11)"
                   : isTamil
                   ? grade.replace("Grade", "தரம்")
                   : grade}

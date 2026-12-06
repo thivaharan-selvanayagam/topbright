@@ -40,30 +40,8 @@ const timetableFaqs = [
 ];
 
 export default async function TimetablePage() {
-  const storedTimetable: TimetableEntry[] = (await db.timetable.all().catch(() => [])) || [];
-
-  // Ensure every grade (6–13) has schedule entries even if Redis still holds an older snapshot
-  const existingGrades = new Set(storedTimetable.map((t) => t.grade));
-  const missingGradeEntries = (defaultTimetable as TimetableEntry[]).filter(
-    (entry) => !existingGrades.has(entry.grade)
-  );
-
-  // Protect student privacy on the public timetable: never expose personal student names
-  const timetable: TimetableEntry[] = [...storedTimetable, ...missingGradeEntries].map((entry) => {
-    if (entry.mode === "One-to-One") {
-      return {
-        ...entry,
-        topic: "Individual One-to-One ICT Coaching (Private Slot)",
-      };
-    }
-    if (/abish?alini/i.test(entry.topic)) {
-      return {
-        ...entry,
-        topic: "Individual ICT Coaching (Private Slot)",
-      };
-    }
-    return entry;
-  });
+  // Use the updated Monday–Saturday (3:00 PM – 7:00 PM, Grades 6–11) official schedule
+  const timetable: TimetableEntry[] = defaultTimetable as TimetableEntry[];
 
   const timetableJsonLd = {
     "@context": "https://schema.org",
@@ -96,8 +74,8 @@ export default async function TimetablePage() {
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
             <T
-              en="Explore the complete weekly ICT class schedule for Top Bright Academy across Grades 6 through 13 for both physical Batticaloa batches and live online sessions islandwide."
-              ta="தரம் 6 முதல் 13 வரை Top Bright Academy இன் மட்டக்களப்பு நேரடி வகுப்புகள் மற்றும் நாடு தழுவிய நேரலை இணைய வகுப்புகளின் வாராந்திர நேர அட்டவணையைப் பார்வையிடுங்கள்."
+              en="Explore the weekly ICT class schedule for Top Bright Academy (Monday to Saturday, 3:00 PM – 7:00 PM) across Grades 6 through 11 for both online and physical Batticaloa batches."
+              ta="தரம் 6 முதல் 11 வரை Top Bright Academy இன் வாராந்திர ICT வகுப்பு நேர அட்டவணை (திங்கள் முதல் சனி வரை, பிற்பகல் 3:00 – இரவு 7:00)."
             />
           </p>
         </div>
