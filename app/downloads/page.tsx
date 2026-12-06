@@ -45,47 +45,25 @@ export default async function DownloadsPage() {
   const storedDownloads = (await db.downloads.all().catch(() => [])) as DownloadItem[];
   const bundledDownloads = defaultDownloads as DownloadItem[];
 
-  // Merge curated Unit Notes, Python Sheets, and 2023 A/L placeholder if Redis still has an older snapshot
+  // Merge curated Unit Notes and Practical Sheets if Redis still has an older snapshot
   const existingIds = new Set(storedDownloads.map((d) => d.id));
-  const hasReal2023AL = storedDownloads.some(
-    (d) =>
-      d.category === "Past Papers" &&
-      /2023/i.test(d.title) &&
-      /a\/l/i.test(d.title) &&
-      !d.comingSoon &&
-      Boolean(d.fileUrl)
-  );
-
   const curatedAdditions = bundledDownloads.filter((item) => {
     if (existingIds.has(item.id)) return false;
-    if (item.id === "al-2023-pending") return !hasReal2023AL;
+    if (item.comingSoon || !item.fileUrl) return false;
     return (
       item.category === "Python & Practical Sheets" ||
       (item.category === "Unit Notes" && !/^test(\s*\d*)?$/i.test(item.title.trim()))
     );
   });
 
-  // Insert 2023 A/L cleanly right after 2024 A/L if added
-  const mergedDownloads: DownloadItem[] = [...storedDownloads];
-  for (const add of curatedAdditions) {
-    if (add.id === "al-2023-pending") {
-      const idx2024 = mergedDownloads.findIndex(
-        (d) => d.category === "Past Papers" && /2024/i.test(d.title) && /a\/l/i.test(d.title)
-      );
-      if (idx2024 !== -1) {
-        mergedDownloads.splice(idx2024 + 1, 0, add);
-      } else {
-        mergedDownloads.push(add);
-      }
-    } else {
-      mergedDownloads.unshift(add);
-    }
-  }
+  const mergedDownloads: DownloadItem[] = [...curatedAdditions, ...storedDownloads];
 
-  // Filter out internal student-only Unit Exams and leftover test placeholders
+  // Filter out internal student-only Unit Exams, pending placeholders without files, and test entries
   const publicItems = mergedDownloads.filter(
     (item) =>
       item.category !== "Unit Exams" &&
+      !item.comingSoon &&
+      Boolean(item.fileUrl) &&
       !/^test(\s*\d*)?$/i.test(item.title.trim())
   );
 
@@ -119,7 +97,7 @@ export default async function DownloadsPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="Resource Library" ta="கல்வி வள நூலகம்" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="Study Vault &" ta="கல்விக் களஞ்சியம் &" /> <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               <T en="Downloads." ta="பதிவிறக்கங்கள்." />

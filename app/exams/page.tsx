@@ -33,7 +33,7 @@ export default async function ExamsHubPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="Quizzes & Assessments" ta="வினாடி வினா & பரீட்சைகள்" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="ICT Quizzes &" ta="ICT வினாடி வினா &" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               <T en="Online Exams" ta="இணையப் பரீட்சைகள்" />
@@ -136,13 +136,16 @@ export default async function ExamsHubPage() {
             className="rounded-2xl border border-white/10 bg-slate-900/70 p-6 hover:border-[#8a00c2]/50 transition"
           >
             <span className="font-mono text-[11px] uppercase text-[#f0822b] font-bold">
-              Revision Hub
+              <T en="Revision Hub" ta="மீள்பார்வை மையம்" />
             </span>
             <h3 className="mt-1 font-display text-lg font-bold text-white">
-              Read ICT Unit Notes &amp; Study Sheets →
+              <T en="Read ICT Unit Notes & Study Sheets →" ta="ICT அலகுக் குறிப்புகள் & பயிற்சித் தாள்கள் →" />
             </h3>
             <p className="mt-1 text-xs text-slate-400">
-              Review key formulas, logic gates, SQL queries, and Python code before attempting exams.
+              <T
+                en="Review key formulas, logic gates, SQL queries, and Python code before attempting exams."
+                ta="பரீட்சைக்கு முன் முக்கிய சூத்திரங்கள், தர்க்க வாயில்கள், SQL மற்றும் நிரலாக்கக் குறிப்புகளைப் படியுங்கள்."
+              />
             </p>
           </Link>
 
@@ -151,13 +154,16 @@ export default async function ExamsHubPage() {
             className="rounded-2xl border border-white/10 bg-slate-900/70 p-6 hover:border-[#f0822b]/50 transition"
           >
             <span className="font-mono text-[11px] uppercase text-purple-300 font-bold">
-              Study Vault
+              <T en="Study Vault" ta="கல்விக் களஞ்சியம்" />
             </span>
             <h3 className="mt-1 font-display text-lg font-bold text-white">
-              Download G.C.E. O/L &amp; A/L Past Papers →
+              <T en="Download G.C.E. O/L & A/L Past Papers →" ta="க.பொ.த. O/L & A/L கடந்தகால வினாத்தாள்கள் →" />
             </h3>
             <p className="mt-1 text-xs text-slate-400">
-              Access national past examination papers and textbooks in Tamil and English medium.
+              <T
+                en="Access national past examination papers and textbooks in Tamil and English medium."
+                ta="தமிழ் மற்றும் ஆங்கில மொழி மூலங்களில் தேசிய கடந்தகால வினாத்தாள்களையும் பாடநூல்களையும் பெறுங்கள்."
+              />
             </p>
           </Link>
         </div>

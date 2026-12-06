@@ -169,7 +169,7 @@ export default function AboutPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="About Top Bright Academy" ta="Top Bright Academy பற்றி" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight max-w-4xl">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight max-w-4xl">
             <T en="ICT Education Rooted In" ta="சிறந்த பரீட்சைப் பெறுபேற்றை நோக்கிய" /> <br />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               <T en="Real Exam Mastery." ta="நம்பிக்கைக்குரிய ICT கல்வி." />
@@ -177,8 +177,8 @@ export default function AboutPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
             <T
-              en="Top Bright Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering top-tier ICT education for students from Grade 6 to Advanced Level across Sri Lanka through physical classes in Batticaloa and interactive online learning nationwide."
-              ta="யாழ்ப்பாணப் பல்கலைக்கழக BICT (Hons) பட்டதாரி லாவண்யா ஆசிரியரால் நிறுவப்பட்ட Top Bright Academy, மட்டக்களப்பு நேரடி வகுப்புகள் மற்றும் நாடு தழுவிய நேரலை இணைய வகுப்புகள் ஊடாகத் தரம் 6 முதல் உயர்தரம் வரை தரமான ICT கல்வியை வழங்குகின்றது."
+              en="Top Bright Academy is an established educational institute founded by Lavanya, BICT (Hons), dedicated to delivering structured ICT education for students from Grade 6 to Advanced Level across Sri Lanka through physical classes in Batticaloa and interactive online learning nationwide."
+              ta="யாழ்ப்பாணப் பல்கலைக்கழக BICT (Hons) பட்டதாரி லாவண்யா ஆசிரியரால் நிறுவப்பட்ட Top Bright Academy, மட்டக்களப்பு நேரடி வகுப்புகள் மற்றும் நாடு தழுவிய நேரலை இணைய வகுப்புகள் ஊடாகத் தரம் 6 முதல் உயர்தரம் வரை முறையான ICT கல்வியை வழங்குகின்றது."
             />
           </p>
         </div>

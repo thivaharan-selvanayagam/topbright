@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 import type { Video } from "@/lib/types";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function VideoGrid({ videos }: { videos: Video[] }) {
+  const { isTamil } = useLanguage();
   const grades = useMemo(() => ["All", ...Array.from(new Set(videos.map((v) => v.grade)))], [videos]);
   const [active, setActive] = useState("All");
 
@@ -23,7 +25,13 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
                 : "border-[#8a00c2]/30 bg-[#160221] text-slate-300 hover:border-[#8a00c2] hover:text-white"
             }`}
           >
-            {g === "All" ? "All Grades" : g}
+            {g === "All"
+              ? isTamil
+                ? "அனைத்து தரங்கள்"
+                : "All Grades"
+              : isTamil
+              ? g.replace(/^Grade\b/, "தரம்")
+              : g}
           </button>
         ))}
       </div>
@@ -48,7 +56,7 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
             <div className="p-5">
               <div className="flex items-center gap-2 text-xs">
                 <span className="rounded-full border border-[#8a00c2]/30 bg-[#1e032d] px-2.5 py-0.5 font-medium text-[#f0822b]">
-                  {v.grade}
+                  {isTamil ? v.grade.replace(/^Grade\b/, "தரம்") : v.grade}
                 </span>
                 <span className="text-slate-400">{v.category}</span>
               </div>
@@ -62,7 +70,9 @@ export default function VideoGrid({ videos }: { videos: Video[] }) {
 
         {filtered.length === 0 && (
           <p className="col-span-full py-12 text-center text-sm text-slate-400">
-            No videos in this grade yet — check back soon.
+            {isTamil
+              ? "இந்தத் தரத்திற்கு வீடியோக்கள் இன்னும் இல்லை — விரைவில் சேர்க்கப்படும்."
+              : "No videos in this grade yet — check back soon."}
           </p>
         )}
       </div>

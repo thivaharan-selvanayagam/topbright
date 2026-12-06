@@ -280,7 +280,7 @@ export function DeviceSorterGame() {
                   type="button"
                   disabled={picked !== null}
                   onClick={() => handlePick(cat)}
-                  className={`rounded-2xl border py-3.5 px-3 font-display text-xs sm:text-sm font-bold transition-all ${style}`}
+                  className={`rounded-2xl border py-3.5 px-3 font-display text-xs sm:text-sm font-bold transition-all last:col-span-2 sm:last:col-span-1 ${style}`}
                 >
                   {isTamil ? CATEGORY_TAMIL[cat] : cat}
                 </button>

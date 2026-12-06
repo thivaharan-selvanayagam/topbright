@@ -25,7 +25,7 @@ export default function NotesPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="Sri Lankan School Syllabus Notes" ta="இலங்கை பாடசாலை ICT பாடக் குறிப்புகள்" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="ICT Unit Notes &" ta="ICT அலகுக் குறிப்புகள் &" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               <T en="Study Sheets" ta="மீள்பார்வைத் தாள்கள்" />
@@ -46,10 +46,13 @@ export default function NotesPage() {
         <div className="rounded-2xl border border-purple-500/30 bg-slate-900/80 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg sm:text-xl font-bold text-white">
-              Ready to test what you just revised?
+              <T en="Ready to test what you just revised?" ta="படித்தவற்றை இப்போதே சோதிக்கத் தயாரா?" />
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Try our auto-marked ICT MCQ challenge or download official G.C.E. past papers.
+              <T
+                en="Try our auto-marked ICT MCQ challenge or download official G.C.E. past papers."
+                ta="எமது உடனடி MCQ சவாலை முயற்சிக்கவும் அல்லது அதிகாரப்பூர்வ கடந்தகால வினாத்தாள்களைப் பதிவிறக்கவும்."
+              />
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -57,13 +60,13 @@ export default function NotesPage() {
               href="/exams"
               className="rounded-xl bg-[#8a00c2] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#7200a3] transition"
             >
-              Practice Quizzes →
+              <T en="Practice Quizzes →" ta="MCQ வினாடி வினா →" />
             </Link>
             <Link
               href="/downloads"
               className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/10 transition"
             >
-              Study Vault Downloads
+              <T en="Study Vault Downloads" ta="கல்விக் களஞ்சியம்" />
             </Link>
           </div>
         </div>

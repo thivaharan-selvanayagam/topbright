@@ -47,6 +47,11 @@ export const metadata: Metadata = {
     "ICT MCQ Online Exam Portal",
     "ICT Model Papers Download",
     "Top Bright Student Portal",
+    "மட்டக்களப்பு ICT வகுப்பு",
+    "தமிழ் மூலம் ICT வகுப்பு",
+    "O/L ICT தமிழ்",
+    "A/L ICT தமிழ்",
+    "இணைய ICT வகுப்பு இலங்கை",
   ],
   authors: [{ name: "Top Bright Academy" }],
   creator: "Top Bright Academy",
@@ -63,6 +68,7 @@ export const metadata: Metadata = {
       "Join online and physical ICT classes in Batticaloa for Grades 6–13 at Top Bright Academy (topbright.lk). Interactive lessons, MCQ quizzes, past papers, and unit notes.",
     siteName: "Top Bright Academy",
     locale: "en_LK",
+    alternateLocale: ["ta_LK"],
     type: "website",
     url: "https://topbright.lk",
     images: [
@@ -100,7 +106,7 @@ export const metadata: Metadata = {
       },
     ],
     shortcut: "/icon.svg",
-    apple: "/apple-icon.png",
+    apple: "/logo.jpeg",
   },
 };
 
@@ -178,20 +184,32 @@ const jsonLd = {
       {
         "@type": "Course",
         name: "Grade 6-9 Online ICT Classes",
-        description: "Foundational ICT concepts, Scratch coding, Tamil & English Medium.",
-        provider: "Top Bright Academy",
+        description: "Sri Lankan NIE Junior ICT syllabus: computer systems, Scratch, flowcharts, Tamil & English Medium.",
+        provider: {
+          "@type": "Organization",
+          name: "Top Bright Academy",
+          sameAs: "https://topbright.lk",
+        },
       },
       {
         "@type": "Course",
         name: "O/L ICT Online Classes (Grade 10 & 11)",
-        description: "G.C.E. O/L ICT syllabus coverage, past paper discussions, and live MCQ drills.",
-        provider: "Top Bright Academy",
+        description: "Sri Lankan NIE G.C.E. O/L ICT syllabus: number systems, logic gates, DBMS, Pascal, HTML & past papers.",
+        provider: {
+          "@type": "Organization",
+          name: "Top Bright Academy",
+          sameAs: "https://topbright.lk",
+        },
       },
       {
         "@type": "Course",
         name: "A/L ICT Online Classes (Grade 12 & 13)",
-        description: "G.C.E. A/L ICT Advanced Level curriculum, Python programming, and practical guides.",
-        provider: "Top Bright Academy",
+        description: "Sri Lankan NIE G.C.E. A/L ICT all 13 units: Python, SQL, IPv4 networking, PHP/MySQL, and IoT.",
+        provider: {
+          "@type": "Organization",
+          name: "Top Bright Academy",
+          sameAs: "https://topbright.lk",
+        },
       },
     ],
   },

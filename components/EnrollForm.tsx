@@ -241,11 +241,11 @@ export default function EnrollForm() {
         />
       </div>
 
-      <div className="pt-2 flex flex-wrap items-center gap-3">
+      <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
         <button
           type="submit"
           disabled={loading}
-          className="flex-1 sm:flex-none rounded-xl bg-[#8a00c2] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#8a00c2]/30 hover:bg-[#7200a3] transition-all hover:scale-[1.01] disabled:opacity-50"
+          className="w-full sm:w-auto sm:flex-none rounded-xl bg-[#8a00c2] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#8a00c2]/30 hover:bg-[#7200a3] transition-all hover:scale-[1.01] disabled:opacity-50 text-center"
         >
           {loading
             ? isTamil
@@ -260,7 +260,7 @@ export default function EnrollForm() {
           href={whatsappDirectUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition"
+          className="w-full sm:w-auto text-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition"
         >
           {isTamil ? "அல்லது WhatsApp மூலம் விண்ணப்பிக்கவும்" : "Or Apply via WhatsApp"}
         </a>

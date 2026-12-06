@@ -4,7 +4,7 @@ import IctToolsSection from "@/sections/home/IctToolsSection";
 import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
-  title: "Free ICT Tools & Games (Grades 6–13) — Top Bright Academy",
+  title: "Free ICT Tools & Games (Grades 6–13)",
   description:
     "Interactive Sri Lankan school ICT tools and games by Top Bright Academy. Junior ICT (Grades 6–9): Device Sorter, Binary Lightbulbs, Flowcharts, Cyber Safety. O/L & A/L: Number System Converter & Logic Gates.",
   alternates: {
@@ -25,7 +25,7 @@ export default function ToolsPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="Free Interactive ICT Lab · Grades 6–13" ta="இலவச ஊடாடும் ICT ஆய்வகம் · தரம் 6–13" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="ICT Practice" ta="ICT பயிற்சிக்" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               <T en="Tools & Games" ta="கருவிகள் & விளையாட்டுகள்" />

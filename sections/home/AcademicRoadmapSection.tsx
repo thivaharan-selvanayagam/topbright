@@ -212,8 +212,8 @@ export default function AcademicRoadmapSection() {
           </h2>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mx-auto">
             {isTamil
-              ? "இலங்கை தேசியக் கல்வி நிறுவக (NIE) பாடத்திட்டத்திற்கு 100% இணக்கமான கற்பித்தல் — புதிய பாடத்திட்ட மாற்றங்களை Top Bright Academy உடனடியாகவும் எளிதாகவும் உள்வாங்கி மாணவர்களைத் தயார்படுத்துகிறது."
-              : "100% aligned with the Sri Lankan NIE National School ICT Syllabus — Top Bright Academy adapts seamlessly to new curriculum reforms so students are always prepared ahead of school term tests and national exams."}
+              ? "இலங்கை தேசியக் கல்வி நிறுவக (NIE) பாடத்திட்டத்திற்கு ஏற்ப வடிவமைக்கப்பட்ட கற்பித்தல் — புதிய பாடத்திட்ட மாற்றங்களை Top Bright Academy எளிதாக உள்வாங்கி மாணவர்களைத் தயார்படுத்துகிறது."
+              : "Aligned with the Sri Lankan NIE National School ICT Syllabus — Top Bright Academy adapts smoothly to new curriculum reforms so students stay prepared for school term tests and national exams."}
           </p>
         </div>
 
@@ -335,7 +335,7 @@ export default function AcademicRoadmapSection() {
       {/* ENROLLMENT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-3xl border border-white/10 bg-slate-900 p-6 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-white/10 bg-slate-900 p-6 sm:p-8 shadow-2xl">
             <div className="pointer-events-none absolute -left-20 -top-20 h-40 w-40 rounded-full bg-[#8a00c2]/30 blur-[80px]" />
 
             <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-5">
@@ -395,7 +395,7 @@ export default function AcademicRoadmapSection() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
                       Grade
@@ -428,7 +428,7 @@ export default function AcademicRoadmapSection() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
                       Preferred Mode

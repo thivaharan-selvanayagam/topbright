@@ -151,7 +151,7 @@ export default function SignupPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[10px] font-mono font-bold uppercase text-slate-400 mb-1">
                     Grade
@@ -187,7 +187,7 @@ export default function SignupPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[10px] font-mono font-bold uppercase text-slate-400 mb-1">
                     Place / Town

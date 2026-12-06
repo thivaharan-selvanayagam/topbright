@@ -3,6 +3,25 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { TimetableEntry } from "@/lib/types";
+import { useLanguage } from "@/components/LanguageProvider";
+
+const DAY_TA: Record<string, string> = {
+  Monday: "திங்கட்கிழமை (Monday)",
+  Tuesday: "செவ்வாய்க்கிழமை (Tuesday)",
+  Wednesday: "புதன்கிழமை (Wednesday)",
+  Thursday: "வியாழக்கிழமை (Thursday)",
+  Friday: "வெள்ளிக்கிழமை (Friday)",
+  Saturday: "சனிக்கிழமை (Saturday)",
+  Sunday: "ஞாயிற்றுக்கிழமை (Sunday)",
+};
+
+const MODE_TA: Record<string, string> = {
+  All: "அனைத்து முறைகளும்",
+  Online: "இணையம் (Online)",
+  Physical: "நேரடி (Physical)",
+  Group: "குழு (Group)",
+  "One-to-One": "தனிப்பட்ட (1-to-1)",
+};
 
 const DAY_ORDER = [
   "Monday",
@@ -56,6 +75,7 @@ export default function TimetableClient({
 }: {
   entries: TimetableEntry[];
 }) {
+  const { isTamil } = useLanguage();
   const [selectedGrade, setSelectedGrade] = useState("All");
   const [selectedMode, setSelectedMode] = useState("All");
 
@@ -85,7 +105,7 @@ export default function TimetableClient({
       <div className="rounded-2xl border border-[#8a00c2]/30 bg-[#160221]/90 p-5 space-y-4 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-            Grade:
+            {isTamil ? "தரம்:" : "Grade:"}
           </span>
           {GRADE_OPTIONS.map((grade) => {
             const active = selectedGrade === grade;
@@ -100,7 +120,13 @@ export default function TimetableClient({
                     : "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                {grade === "All" ? "All Grades (6–13)" : grade}
+                {grade === "All"
+                  ? isTamil
+                    ? "அனைத்து தரங்கள் (6–13)"
+                    : "All Grades (6–13)"
+                  : isTamil
+                  ? grade.replace("Grade", "தரம்")
+                  : grade}
               </button>
             );
           })}
@@ -109,7 +135,7 @@ export default function TimetableClient({
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-              Mode:
+              {isTamil ? "முறை:" : "Mode:"}
             </span>
             {MODE_OPTIONS.map((mode) => {
               const active = selectedMode === mode;
@@ -124,14 +150,22 @@ export default function TimetableClient({
                       : "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  {mode === "All" ? "All Modes" : mode}
+                  {isTamil ? MODE_TA[mode] || mode : mode === "All" ? "All Modes" : mode}
                 </button>
               );
             })}
           </div>
 
           <span className="font-mono text-xs text-slate-400">
-            Showing <strong className="text-white">{filtered.length}</strong> sessions
+            {isTamil ? (
+              <>
+                <strong className="text-white">{filtered.length}</strong> வகுப்புகள்
+              </>
+            ) : (
+              <>
+                Showing <strong className="text-white">{filtered.length}</strong> sessions
+              </>
+            )}
           </span>
         </div>
       </div>
@@ -143,17 +177,17 @@ export default function TimetableClient({
             <div key={g.day}>
               <h3 className="font-display text-lg font-bold text-[#f0822b] flex items-center gap-2 mb-3">
                 <span className="h-2 w-2 rounded-full bg-[#8a00c2]" />
-                {g.day}
+                {isTamil ? DAY_TA[g.day] || g.day : g.day}
               </h3>
               <div className="overflow-x-auto rounded-lg border border-[#8a00c2]/30 bg-[#160221]/90 shadow-lg backdrop-blur">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-[#8a00c2]/30 bg-[#1e032d]/80 font-mono text-xs uppercase tracking-wider text-slate-400">
-                      <th scope="col" className="py-3 px-4 sm:w-52">Time</th>
-                      <th scope="col" className="py-3 px-4">Subject Topic</th>
-                      <th scope="col" className="py-3 px-4 sm:w-32">Grade</th>
-                      <th scope="col" className="py-3 px-4 sm:w-32">Class Mode</th>
-                      <th scope="col" className="py-3 px-4 sm:w-28 text-right">Action</th>
+                      <th scope="col" className="py-3 px-4 sm:w-52">{isTamil ? "நேரம்" : "Time"}</th>
+                      <th scope="col" className="py-3 px-4">{isTamil ? "பாட அலகு" : "Subject Topic"}</th>
+                      <th scope="col" className="py-3 px-4 sm:w-32">{isTamil ? "தரம்" : "Grade"}</th>
+                      <th scope="col" className="py-3 px-4 sm:w-32">{isTamil ? "வகுப்பு முறை" : "Class Mode"}</th>
+                      <th scope="col" className="py-3 px-4 sm:w-28 text-right">{isTamil ? "செயல்" : "Action"}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#8a00c2]/20">
@@ -169,7 +203,7 @@ export default function TimetableClient({
                           {e.topic}
                         </td>
                         <td className="py-3.5 px-4 text-sm text-slate-300 whitespace-nowrap">
-                          {e.grade}
+                          {isTamil ? e.grade.replace("Grade", "தரம்") : e.grade}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
@@ -178,7 +212,7 @@ export default function TimetableClient({
                               "bg-slate-800 text-slate-300 border border-slate-700"
                             }`}
                           >
-                            {e.mode}
+                            {isTamil ? MODE_TA[e.mode] || e.mode : e.mode}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -186,7 +220,7 @@ export default function TimetableClient({
                             href={`/enroll?grade=${encodeURIComponent(e.grade)}&mode=${encodeURIComponent(e.mode)}`}
                             className="inline-flex items-center rounded-lg border border-[#8a00c2]/40 bg-[#8a00c2]/15 px-3 py-1 text-xs font-bold text-purple-200 transition hover:bg-[#8a00c2] hover:text-white"
                           >
-                            Enroll →
+                            {isTamil ? "இணைக →" : "Enroll →"}
                           </Link>
                         </td>
                       </tr>
@@ -200,10 +234,14 @@ export default function TimetableClient({
       ) : (
         <div className="rounded-xl border border-dashed border-[#8a00c2]/30 bg-[#160221]/50 p-12 text-center text-slate-400">
           <p className="text-sm font-semibold text-white">
-            No scheduled classes match {selectedGrade} ({selectedMode}).
+            {isTamil
+              ? "இந்தத் தெரிவுக்குப் பொருத்தமான வகுப்புகள் எதுவும் இல்லை."
+              : `No scheduled classes match ${selectedGrade} (${selectedMode}).`}
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            Try resetting filters or request a custom one-to-one slot.
+            {isTamil
+              ? "வடிகட்டிகளை மீட்டமைக்கவும் அல்லது தனிப்பட்ட நேரத்திற்கு WhatsApp இல் தொடர்பு கொள்ளவும்."
+              : "Try resetting filters or request a custom one-to-one slot."}
           </p>
           <button
             type="button"
@@ -213,7 +251,7 @@ export default function TimetableClient({
             }}
             className="mt-4 rounded-xl bg-[#8a00c2] px-4 py-2 text-xs font-bold text-white hover:bg-[#7200a3]"
           >
-            Reset Filters
+            {isTamil ? "வடிகட்டிகளை மீட்டமை" : "Reset Filters"}
           </button>
         </div>
       )}

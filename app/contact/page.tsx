@@ -48,19 +48,27 @@ function MailIcon() {
 const contactFaqs = [
   {
     q: "How can I enroll a student at Top Bright Academy?",
+    qTa: "Top Bright Academy இல் மாணவரை எவ்வாறு பதிவு செய்வது?",
     a: "You can enroll directly through our online enrollment page (/enroll), by messaging us on WhatsApp (+94 71 431 6092), calling directly, or submitting the contact form on this page. Our admissions desk will confirm batch schedules and send registration details.",
+    aTa: "எமது இணையப் பதிவுப் பக்கம் (/enroll), WhatsApp (+94 71 431 6092), நேரடித் தொலைபேசி அழைப்பு அல்லது இப்பக்கத்தில் உள்ள படிவம் மூலம் பதிவு செய்யலாம். வகுப்பு நேர அட்டவணை மற்றும் பதிவு விவரங்கள் உடனடியாக உறுதிப்படுத்தப்படும்.",
   },
   {
     q: "Are admissions open for both physical and online classes?",
+    qTa: "நேரடி மற்றும் இணைய வகுப்புகள் இரண்டிற்கும் பதிவுகள் திறந்துள்ளனவா?",
     a: "Yes, we accept new student registrations for in-person physical classes at Kallady, Batticaloa, as well as live interactive online batches for students across Sri Lanka.",
+    aTa: "ஆம், மட்டக்களப்பு கல்லடி நேரடி வகுப்புகள் மற்றும் இலங்கை முழுவதும் உள்ள மாணவர்களுக்கான நேரலை இணைய வகுப்புகள் இரண்டிற்கும் புதிய மாணவர் பதிவுகள் நடைபெறுகின்றன.",
   },
   {
     q: "What are the visiting hours for the Kallady, Batticaloa center?",
+    qTa: "மட்டக்களப்பு கல்லடி மையத்தைப் பார்வையிடும் நேரங்கள் என்ன?",
     a: "Parents and students can visit our physical center on Saturdays and Sundays between 8:00 AM and 6:00 PM, or schedule a weekday appointment via WhatsApp.",
+    aTa: "பெற்றோரும் மாணவர்களும் சனி மற்றும் ஞாயிற்றுக்கிழமைகளில் காலை 8:00 முதல் மாலை 6:00 மணி வரை நேரடியாக வரலாம், அல்லது வார நாட்களில் WhatsApp மூலம் நேரம் ஒழுங்கமைக்கலாம்.",
   },
   {
     q: "What payment options are supported for monthly course fees?",
+    qTa: "மாதாந்த வகுப்புக் கட்டணத்தைச் செலுத்தும் முறைகள் என்ன?",
     a: "We support direct commercial bank transfers, online banking transfers, and cash payments during physical class sessions in Batticaloa.",
+    aTa: "வங்கிப் பரிமாற்றம் (Bank Transfer), இணைய வங்கிச் சேவை (Online Banking) மற்றும் மட்டக்களப்பு நேரடி வகுப்புகளில் நேரடிப் பணம் செலுத்தல் ஆகிய முறைகள் ஆதரிக்கப்படுகின்றன.",
   },
 ];
 
@@ -126,7 +134,7 @@ export default function ContactPage() {
             <span className="h-2 w-2 rounded-full bg-[#f0822b] animate-ping" />
             <T en="Admissions & Support" ta="பதிவு & உதவி மையம்" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="Connect With" ta="தொடர்பு கொள்ளுங்கள் —" /> <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               Top Bright Academy
@@ -147,10 +155,13 @@ export default function ContactPage() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-bold text-white mb-4">
-                Contact Channels &amp; Direct Support
+                <T en="Contact Channels & Direct Support" ta="தொடர்பு வழிகள் & நேரடி உதவி" />
               </h2>
               <p className="text-xs text-slate-400 mb-6">
-                Reach out across our official communication lines for admissions and student assistance.
+                <T
+                  en="Reach out across our official communication lines for admissions and student assistance."
+                  ta="வகுப்புப் பதிவு மற்றும் மாணவர் உதவிக்கு எமது அதிகாரப்பூர்வ தொடர்பு வழிகளைப் பயன்படுத்துங்கள்."
+                />
               </p>
             </div>
             
@@ -161,12 +172,21 @@ export default function ContactPage() {
                   <div className="flex items-center justify-between mb-4">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 uppercase tracking-wider">
                       <WhatsAppIcon />
-                      Instant Messaging
+                      <T en="Instant Messaging" ta="உடனடித் தொடர்பு" />
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">Daily 8 AM – 9 PM</span>
+                    <span className="text-[10px] font-mono text-slate-400">
+                      <T en="Daily 8 AM – 9 PM" ta="தினமும் காலை 8 – இரவு 9" />
+                    </span>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-white">WhatsApp Inquiry</h3>
-                  <p className="text-xs text-slate-300 font-medium mt-1">Get immediate responses regarding fees, batch times, and study tutes.</p>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    <T en="WhatsApp Inquiry" ta="WhatsApp விசாரணை" />
+                  </h3>
+                  <p className="text-xs text-slate-300 font-medium mt-1">
+                    <T
+                      en="Message us regarding fees, batch times, and study tutes."
+                      ta="வகுப்புக் கட்டணம், நேர அட்டவணை மற்றும் பாடக் குறிப்புகள் குறித்து எமக்குச் செய்தி அனுப்புங்கள்."
+                    />
+                  </p>
                   
                   <a
                     href={`https://wa.me/${settings.whatsapp}`}
@@ -175,7 +195,7 @@ export default function ContactPage() {
                     className="mt-6 flex items-center justify-center gap-2.5 w-full rounded-xl bg-[#27c93f] px-6 py-3.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-[#27c93f]/20 transition-all hover:bg-[#22b538] hover:scale-[1.02]"
                   >
                     <WhatsAppIcon />
-                    <span>Chat Directly on WhatsApp</span>
+                    <span><T en="Chat Directly on WhatsApp" ta="WhatsApp இல் நேரடியாக உரையாடுங்கள்" /></span>
                   </a>
                 </div>
               </li>
@@ -188,8 +208,12 @@ export default function ContactPage() {
                       <PhoneIcon />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-white">Direct Phone Call</h4>
-                      <p className="text-[11px] text-slate-400 font-medium">Speak with Lavanya Teacher</p>
+                      <h4 className="font-display text-sm font-bold text-white">
+                        <T en="Direct Phone Call" ta="நேரடித் தொலைபேசி அழைப்பு" />
+                      </h4>
+                      <p className="text-[11px] text-slate-400 font-medium">
+                        <T en="Speak with Lavanya Teacher" ta="லாவண்யா ஆசிரியருடன் பேசுங்கள்" />
+                      </p>
                     </div>
                   </div>
                   <a 
@@ -209,8 +233,12 @@ export default function ContactPage() {
                       <MapPinIcon />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-white">Academy Location</h4>
-                      <p className="text-[11px] text-slate-400 font-medium">Batticaloa, Sri Lanka</p>
+                      <h4 className="font-display text-sm font-bold text-white">
+                        <T en="Academy Location" ta="கல்வி மைய முகவரி" />
+                      </h4>
+                      <p className="text-[11px] text-slate-400 font-medium">
+                        <T en="Batticaloa, Sri Lanka" ta="மட்டக்களப்பு, இலங்கை" />
+                      </p>
                     </div>
                   </div>
                   <p className="text-xs text-slate-200 font-semibold leading-relaxed">{settings.address}</p>
@@ -225,7 +253,9 @@ export default function ContactPage() {
                       <MailIcon />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-white">Email Address</h4>
+                      <h4 className="font-display text-sm font-bold text-white">
+                        <T en="Email Address" ta="மின்னஞ்சல் முகவரி" />
+                      </h4>
                       <a 
                         href={`mailto:${settings.email}`} 
                         className="font-mono text-xs font-bold text-[#f0822b] hover:underline"
@@ -245,11 +275,18 @@ export default function ContactPage() {
             <div>
               <div className="mb-6 pb-4 border-b border-white/10 flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-white uppercase tracking-wider">Send A Message</h2>
-                  <p className="text-xs text-slate-400 font-medium mt-1">Complete the form below and we will respond promptly.</p>
+                  <h2 className="font-display text-xl font-bold text-white uppercase tracking-wider">
+                    <T en="Send A Message" ta="செய்தி அனுப்புங்கள்" />
+                  </h2>
+                  <p className="text-xs text-slate-400 font-medium mt-1">
+                    <T
+                      en="Complete the form below and we will respond promptly."
+                      ta="கீழே உள்ள படிவத்தை நிரப்புங்கள், விரைவில் பதிலளிப்போம்."
+                    />
+                  </p>
                 </div>
                 <span className="hidden sm:inline-block font-mono text-[10px] font-bold text-[#8a00c2] bg-[#8a00c2]/20 px-3 py-1 rounded-full border border-[#8a00c2]/30 uppercase tracking-widest">
-                  Quick Form
+                  <T en="Quick Form" ta="விரைவுப் படிவம்" />
                 </span>
               </div>
 
@@ -259,7 +296,9 @@ export default function ContactPage() {
 
             <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
               <span>Top Bright Academy</span>
-              <span className="text-[#f0822b] font-bold">Batticaloa &amp; Online</span>
+              <span className="text-[#f0822b] font-bold">
+                <T en="Batticaloa & Online" ta="மட்டக்களப்பு & இணையம்" />
+              </span>
             </div>
           </div>
 
@@ -269,51 +308,54 @@ export default function ContactPage() {
         <div className="mt-16 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl">
           <div className="border-b border-white/10 bg-white/5 px-6 py-4">
             <h2 className="font-display text-lg font-bold text-white uppercase tracking-wider">
-              Admissions &amp; Support Channels Directory
+              <T en="Admissions & Support Channels Directory" ta="தொடர்பு & உதவி நேர அட்டவணை" />
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Official contact methods, operating hours, and average response times.
+              <T
+                en="Official contact methods, operating hours, and average response times."
+                ta="அதிகாரப்பூர்வ தொடர்பு வழிகள், சேவை நேரங்கள் மற்றும் சராசரி பதில் நேரங்கள்."
+              />
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-white/10 bg-slate-950 font-mono text-[11px] uppercase tracking-wider text-[#f0822b]">
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Channel</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Contact Detail</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Operating Hours</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Average Response</th>
-                  <th scope="col" className="py-3.5 px-4 sm:px-6">Best For</th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6"><T en="Channel" ta="வழிமுறை" /></th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6"><T en="Contact Detail" ta="தொடர்பு விவரம்" /></th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6"><T en="Operating Hours" ta="சேவை நேரம்" /></th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6"><T en="Average Response" ta="பதில் நேரம்" /></th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6"><T en="Best For" ta="பயன்பாடு" /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 text-slate-300">
                 <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">WhatsApp Desk</td>
+                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap"><T en="WhatsApp Desk" ta="WhatsApp சேவை" /></td>
                   <td className="py-4 px-4 sm:px-6 font-mono text-[#27c93f] whitespace-nowrap">+94 71 431 6092</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Daily: 8 AM – 9 PM</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Same Day (Usually 1–2 hrs)</td>
-                  <td className="py-4 px-4 sm:px-6">Batch admission inquiries, fee slips &amp; portal login help</td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Daily: 8 AM – 9 PM" ta="தினமும்: காலை 8 – இரவு 9" /></td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap"><T en="Same Day (Usually 1–2 hrs)" ta="அதே நாளில் (1–2 மணி)" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Batch admission inquiries, fee slips & portal login help" ta="வகுப்புப் பதிவு, கட்டண இரசீது & மாணவர் உள்நுழைவு உதவி" /></td>
                 </tr>
                 <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Direct Phone Call</td>
+                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap"><T en="Direct Phone Call" ta="நேரடி அழைப்பு" /></td>
                   <td className="py-4 px-4 sm:px-6 font-mono text-[#f0822b] whitespace-nowrap">+94 71 431 6092</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">8:00 AM – 8:00 PM</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">During Call Hours</td>
-                  <td className="py-4 px-4 sm:px-6">Direct academic discussion with Lavanya Teacher</td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="8:00 AM – 8:00 PM" ta="காலை 8:00 – இரவு 8:00" /></td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap"><T en="During Call Hours" ta="அழைப்பு நேரங்களில்" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Direct academic discussion with Lavanya Teacher" ta="லாவண்யா ஆசிரியருடன் நேரடிக் கல்வி ஆலோசனை" /></td>
                 </tr>
                 <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Kallady Campus</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Kallady, Batticaloa</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Sat &amp; Sun: 8 AM – 6 PM</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">In-Person</td>
-                  <td className="py-4 px-4 sm:px-6">Physical classroom sessions &amp; textbook/tute collection</td>
+                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap"><T en="Kallady Campus" ta="கல்லடி மையம்" /></td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Kallady, Batticaloa" ta="கல்லடி, மட்டக்களப்பு" /></td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Sat & Sun: 8 AM – 6 PM" ta="சனி & ஞாயிறு: 8 AM – 6 PM" /></td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap"><T en="In-Person" ta="நேரில்" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Physical classroom sessions & textbook/tute collection" ta="நேரடி வகுப்புகள் & பாடக் குறிப்புகள் பெறுதல்" /></td>
                 </tr>
                 <tr className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap">Official Email</td>
+                  <td className="py-4 px-4 sm:px-6 font-bold text-white whitespace-nowrap"><T en="Official Email" ta="அதிகாரப்பூர்வ மின்னஞ்சல்" /></td>
                   <td className="py-4 px-4 sm:px-6 font-mono text-purple-300 whitespace-nowrap">info@topbright.lk</td>
-                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap">Monday – Friday</td>
-                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap">Within 24 Hours</td>
-                  <td className="py-4 px-4 sm:px-6">Formal academic records &amp; institutional verifications</td>
+                  <td className="py-4 px-4 sm:px-6 whitespace-nowrap"><T en="Monday – Friday" ta="திங்கள் – வெள்ளி" /></td>
+                  <td className="py-4 px-4 sm:px-6 text-emerald-400 font-semibold whitespace-nowrap"><T en="Within 24 Hours" ta="24 மணி நேரத்திற்குள்" /></td>
+                  <td className="py-4 px-4 sm:px-6"><T en="Formal academic records & institutional verifications" ta="அதிகாரப்பூர்வ ஆவணங்கள் & கல்வித் தகவல்கள்" /></td>
                 </tr>
               </tbody>
             </table>
@@ -324,13 +366,16 @@ export default function ContactPage() {
         <div className="mt-16 max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f0822b]">
-              Admissions FAQ
+              <T en="Admissions FAQ" ta="பதிவு தொடர்பான கேள்விகள்" />
             </span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-white uppercase">
-              Frequently Asked Admissions Questions
+              <T en="Frequently Asked Admissions Questions" ta="பதிவு குறித்து அடிக்கடி கேட்கப்படும் கேள்விகள்" />
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-400">
-              Find quick answers regarding our admission process, payment methods, and batch schedules.
+              <T
+                en="Find quick answers regarding our admission process, payment methods, and batch schedules."
+                ta="வகுப்புப் பதிவு, கட்டண முறைகள் மற்றும் நேர அட்டவணை குறித்த விரைவான பதில்கள்."
+              />
             </p>
           </div>
 
@@ -342,13 +387,13 @@ export default function ContactPage() {
                 open={idx === 0}
               >
                 <summary className="flex cursor-pointer items-center justify-between font-display text-sm sm:text-base font-bold text-white group-hover:text-[#f0822b]">
-                  <span>{faq.q}</span>
+                  <span><T en={faq.q} ta={faq.qTa} /></span>
                   <span className="ml-4 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 font-mono text-xs text-[#f0822b] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
                 <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-300 font-medium">
-                  {faq.a}
+                  <T en={faq.a} ta={faq.aTa} />
                 </p>
               </details>
             ))}

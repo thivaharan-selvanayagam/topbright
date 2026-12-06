@@ -108,7 +108,7 @@ export default function Navbar() {
             alt="Top Bright Academy Logo"
             width={480}
             height={112}
-            className="h-14 w-auto object-contain py-1"
+            className="h-10 sm:h-12 md:h-14 w-auto object-contain py-1"
             priority
           />
         </Link>

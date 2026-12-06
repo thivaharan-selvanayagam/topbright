@@ -16,25 +16,37 @@ export const metadata: Metadata = {
 const INTAKE_BATCHES = [
   {
     badge: "2027 Intake",
+    badgeTa: "2027 புதிய தொகுதி",
     title: "2027 Junior ICT Batch",
+    titleTa: "2027 கனிஷ்ட ICT தொகுதி",
     grades: "Grades 6 – 9",
+    gradesTa: "தரம் 6 – 9",
     desc: "Sri Lankan NIE Junior ICT syllabus: computer systems, office tools, Scratch, flowcharts, and term test mastery.",
+    descTa: "இலங்கை NIE தரம் 6–9 பாடத்திட்டம்: கணினி முறைமைகள், அலுவலக மென்பொருள், Scratch, பாய்வுக்கோட்டுப் படம் & தவணைப் பரீட்சை.",
     href: "/enroll?batch=2027+Junior+Intake+(Grades+6%E2%80%939)&grade=Grade+6",
     accent: "border-emerald-500/40 hover:border-emerald-400",
   },
   {
     badge: "2027 Intake",
+    badgeTa: "2027 புதிய தொகுதி",
     title: "2027 O/L ICT Batch",
+    titleTa: "2027 க.பொ.த. O/L ICT தொகுதி",
     grades: "Grades 10 – 11",
+    gradesTa: "தரம் 10 – 11",
     desc: "Complete NIE G.C.E. O/L syllabus: number systems, logic gates, DBMS, Pascal, HTML web design, and past papers.",
+    descTa: "இலங்கை NIE O/L முழுப் பாடத்திட்டம்: எண் முறைமைகள், தர்க்க வாயில்கள், DBMS, Pascal, HTML & கடந்தகால வினாத்தாள்கள்.",
     href: "/enroll?batch=2027+O%2FL+Intake&grade=Grade+10",
     accent: "border-[#8a00c2]/40 hover:border-[#8a00c2]",
   },
   {
     badge: "2027 Intake",
+    badgeTa: "2027 புதிய தொகுதி",
     title: "2027 A/L ICT Batch",
+    titleTa: "2027 க.பொ.த. A/L ICT தொகுதி",
     grades: "Grades 12 – 13",
+    gradesTa: "தரம் 12 – 13",
     desc: "All 13 NIE G.C.E. A/L ICT units: Python, SQL & normalization, IPv4 networking, PHP/MySQL web dev, and IoT.",
+    descTa: "இலங்கை NIE A/L 13 அலகுகளும்: Python, SQL & இயல்பாக்கம், IPv4 வலையமைப்பு, PHP/MySQL & IoT.",
     href: "/enroll?batch=2027+A%2FL+Intake&grade=Grade+12",
     accent: "border-[#f0822b]/40 hover:border-[#f0822b]",
   },
@@ -53,7 +65,7 @@ export default function EnrollPage() {
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
             <T en="2027 Intakes Now Open" ta="2027 புதிய பதிவுகள் ஆரம்பம்" />
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
+          <h1 className="mt-5 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-tight">
             <T en="Enroll In" ta="இணைந்திடுங்கள் —" />{" "}
             <span className="bg-gradient-to-r from-[#8a00c2] via-purple-300 to-[#f0822b] bg-clip-text text-transparent">
               Top Bright Academy
@@ -83,14 +95,18 @@ export default function EnrollPage() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#f0822b]">
-                    {b.badge}
+                    <T en={b.badge} ta={b.badgeTa} />
                   </span>
-                  <span className="font-mono text-xs text-slate-400">{b.grades}</span>
+                  <span className="font-mono text-xs text-slate-400">
+                    <T en={b.grades} ta={b.gradesTa} />
+                  </span>
                 </div>
                 <h3 className="font-display text-lg font-bold text-white group-hover:text-[#f0822b] transition-colors">
-                  {b.title}
+                  <T en={b.title} ta={b.titleTa} />
                 </h3>
-                <p className="mt-2 text-xs text-slate-400 leading-relaxed">{b.desc}</p>
+                <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                  <T en={b.desc} ta={b.descTa} />
+                </p>
                 <span className="mt-4 inline-block text-xs font-bold text-purple-300 group-hover:text-white">
                   <T en="Select This Batch →" ta="இந்தத் தொகுதியைத் தெரிவு செய் →" />
                 </span>
@@ -127,7 +143,7 @@ export default function EnrollPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 sm:p-7">
               <h3 className="font-display text-lg font-bold text-white uppercase mb-4">
-                What Happens After You Apply?
+                <T en="What Happens After You Apply?" ta="விண்ணப்பித்த பிறகு என்ன நடக்கும்?" />
               </h3>
               <ol className="space-y-4 text-xs sm:text-sm text-slate-300 list-none p-0">
                 <li className="flex items-start gap-3">
@@ -135,8 +151,13 @@ export default function EnrollPage() {
                     1
                   </span>
                   <span>
-                    <strong className="text-white block">Batch Confirmation (Usually Same Day)</strong>
-                    We message you on WhatsApp with available class times and medium options.
+                    <strong className="text-white block">
+                      <T en="Batch Confirmation (Usually Same Day)" ta="வகுப்பு உறுதிப்படுத்தல் (அதே நாளில்)" />
+                    </strong>
+                    <T
+                      en="We message you on WhatsApp with available class times and medium options."
+                      ta="கிடைக்கும் வகுப்பு நேரங்கள் மற்றும் மொழி மூல விவரங்களுடன் WhatsApp இல் தொடர்பு கொள்வோம்."
+                    />
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -144,8 +165,13 @@ export default function EnrollPage() {
                     2
                   </span>
                   <span>
-                    <strong className="text-white block">Student Portal Credentials</strong>
-                    Receive your personal Student ID for auto-marked MCQ exams, unit notes, and HD class replays.
+                    <strong className="text-white block">
+                      <T en="Student Portal Credentials" ta="மாணவர் இணையத்தள உள்நுழைவு" />
+                    </strong>
+                    <T
+                      en="Receive your personal Student ID for auto-marked MCQ exams, unit notes, and HD class replays."
+                      ta="தானியங்கி MCQ பரீட்சைகள், அலகுக் குறிப்புகள் மற்றும் HD வகுப்புப் பதிவுகளுக்கான உங்கள் Student ID வழங்கப்படும்."
+                    />
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -153,8 +179,13 @@ export default function EnrollPage() {
                     3
                   </span>
                   <span>
-                    <strong className="text-white block">Join Your First Session</strong>
-                    Attend live online or in-person at Kallady, Batticaloa with full digital study tutes.
+                    <strong className="text-white block">
+                      <T en="Join Your First Session" ta="முதல் வகுப்பில் இணைந்திடுங்கள்" />
+                    </strong>
+                    <T
+                      en="Attend live online or in-person at Kallady, Batticaloa with full digital study tutes."
+                      ta="முழுமையான பாடக் குறிப்புகளுடன் நேரலை இணையம் அல்லது மட்டக்களப்பு கல்லடி நேரடி வகுப்பில் கலந்துகொள்ளுங்கள்."
+                    />
                   </span>
                 </li>
               </ol>
@@ -162,14 +193,18 @@ export default function EnrollPage() {
 
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-mono uppercase text-slate-400">Need Schedule First?</p>
-                <p className="text-sm font-bold text-white mt-0.5">Browse All Grades 6–13 Times</p>
+                <p className="text-xs font-mono uppercase text-slate-400">
+                  <T en="Need Schedule First?" ta="முதலில் நேர அட்டவணை பார்க்கவா?" />
+                </p>
+                <p className="text-sm font-bold text-white mt-0.5">
+                  <T en="Browse All Grades 6–13 Times" ta="தரம் 6–13 நேர அட்டவணையைப் பார்" />
+                </p>
               </div>
               <Link
                 href="/timetable"
                 className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition"
               >
-                Timetable →
+                <T en="Timetable →" ta="அட்டவணை →" />
               </Link>
             </div>
           </div>

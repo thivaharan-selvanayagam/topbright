@@ -48,13 +48,18 @@ export default async function TimetablePage() {
     (entry) => !existingGrades.has(entry.grade)
   );
 
-  // Protect student privacy on the public timetable: strip personal student names from One-to-One slots
+  // Protect student privacy on the public timetable: never expose personal student names
   const timetable: TimetableEntry[] = [...storedTimetable, ...missingGradeEntries].map((entry) => {
     if (entry.mode === "One-to-One") {
-      const cleaned = entry.topic.replace(/\s*\([^)]*\)\s*/g, "").trim();
       return {
         ...entry,
-        topic: cleaned ? `${cleaned} (Private Slot)` : "Individual One-to-One Coaching",
+        topic: "Individual One-to-One ICT Coaching (Private Slot)",
+      };
+    }
+    if (/abish?alini/i.test(entry.topic)) {
+      return {
+        ...entry,
+        topic: "Individual ICT Coaching (Private Slot)",
       };
     }
     return entry;

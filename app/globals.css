@@ -12,6 +12,11 @@
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: #F5F7FA;
   color: #0B1220;
