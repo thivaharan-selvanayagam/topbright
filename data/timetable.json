@@ -96,22 +96,6 @@
     "topic": "O/L ICT Pascal, DBMS & HTML Practicals"
   },
   {
-    "id": "THU-G8",
-    "day": "Thursday",
-    "time": "03:00 PM – 04:00 PM",
-    "grade": "Grade 8",
-    "mode": "Online",
-    "topic": "Junior ICT School Syllabus & Practicals"
-  },
-  {
-    "id": "THU-G9",
-    "day": "Thursday",
-    "time": "04:00 PM – 05:00 PM",
-    "grade": "Grade 9",
-    "mode": "Online",
-    "topic": "Junior ICT School Syllabus & Past Papers"
-  },
-  {
     "id": "THU-G10",
     "day": "Thursday",
     "time": "05:00 PM – 06:00 PM",
@@ -126,22 +110,6 @@
     "grade": "Grade 11",
     "mode": "Online",
     "topic": "O/L ICT Past Paper Drilling"
-  },
-  {
-    "id": "FRI-G6",
-    "day": "Friday",
-    "time": "03:00 PM – 04:00 PM",
-    "grade": "Grade 6",
-    "mode": "Group",
-    "topic": "Junior ICT Revision & Interactive Practice"
-  },
-  {
-    "id": "FRI-G7",
-    "day": "Friday",
-    "time": "04:00 PM – 05:00 PM",
-    "grade": "Grade 7",
-    "mode": "Group",
-    "topic": "Junior ICT Revision & Term Test Prep"
   },
   {
     "id": "FRI-G10",
