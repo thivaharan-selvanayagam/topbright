@@ -18,7 +18,7 @@ export default function WhatsAppButton() {
   }
 
   const message = encodeURIComponent(
-    "Hi Lavanya Teacher, I'd like to know more about your ICT classes."
+    "Hi Lavanya Teacher, I'd like to ask about ICT class times and monthly fees for my child."
   );
   const href = `https://wa.me/${settings.whatsapp}?text=${message}`;
 
@@ -27,7 +27,7 @@ export default function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Lavanya on WhatsApp"
+      aria-label="Ask about class times and fees on WhatsApp"
       className="group fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-0 rounded-full bg-[#25D366]/95 text-white shadow-md shadow-black/25 backdrop-blur-sm transition-all hover:bg-[#25D366] sm:hover:gap-3 sm:hover:pr-5 focus-ring"
     >
       <span className="flex h-11 w-11 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-full">
@@ -36,7 +36,7 @@ export default function WhatsAppButton() {
         </svg>
       </span>
       <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium sm:group-hover:inline sm:group-hover:max-w-xs">
-        Chat on WhatsApp
+        Ask about class times &amp; fees
       </span>
     </a>
   );

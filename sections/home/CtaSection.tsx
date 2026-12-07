@@ -77,13 +77,15 @@ export default function CtaSection() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
           {/* Primary WhatsApp Button */}
           <a
-            href={`https://wa.me/${settings.whatsapp}`}
+            href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+              "Hi Lavanya Teacher, I'd like to ask about ICT class times and monthly fees for my child."
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex items-center justify-center gap-3 w-full sm:w-auto rounded-2xl bg-[#8a00c2] px-8 py-4 text-base font-bold text-white shadow-xl shadow-[#8a00c2]/30 transition-all duration-300 hover:bg-[#7200a3] hover:scale-105 active:scale-95 ring-2 ring-purple-400/30"
           >
             <WhatsAppIcon />
-            <span>{isTamil ? "WhatsApp இல் உரையாடுங்கள்" : "Chat on WhatsApp"}</span>
+            <span>{isTamil ? "வகுப்பு நேரம் & கட்டணம் கேட்க" : "Ask about class times & fees"}</span>
           </a>
 
           {/* Secondary Enroll Link */}

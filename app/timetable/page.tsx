@@ -7,9 +7,9 @@ import TimetableClient from "@/components/TimetableClient";
 import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
-  title: "ICT Class Timetable & Schedule (Grades 6–13)",
+  title: "ICT Timetable for Grades 6–11",
   description:
-    "Check the latest ICT class timetable for Grades 6–13 at Top Bright Academy. Browse physical Batticaloa and online weekly session schedules.",
+    "Check the weekly ICT class timetable (Monday to Saturday, 3:00 PM – 7:00 PM) for Grades 6–11 at Top Bright Academy. A/L (Grades 12–13) times are arranged individually via WhatsApp.",
   alternates: {
     canonical: "/timetable",
   },

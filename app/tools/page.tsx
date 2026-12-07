@@ -6,7 +6,7 @@ import { T } from "@/components/LocalizedText";
 export const metadata: Metadata = {
   title: "Free ICT Tools & Games (Grades 6–13)",
   description:
-    "Interactive Sri Lankan school ICT tools and games by Top Bright Academy. Junior ICT (Grades 6–9): Device Sorter, Binary Lightbulbs, Flowcharts, Cyber Safety. O/L & A/L: Number System Converter & Logic Gates.",
+    "Interactive Sri Lankan school ICT tools and games by Top Bright Academy. Grades 6–9: Device Sorter, Binary Lightbulbs, Cyber Safety. Grades 8–11: Flowchart Matcher. O/L & A/L: Number System Converter, Logic Gates, SQL Lab & IPv4 Subnet Calculator.",
   alternates: {
     canonical: "/tools",
   },
@@ -33,8 +33,8 @@ export default function ToolsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed font-medium">
             <T
-              en="Organized grade-wise for Sri Lankan school ICT students by Top Bright Academy. Practice Hardware Sorting, Binary Lightbulbs, Flowcharts, and Cyber Safety for Grades 6–9, or use the Number System Converter, Logic Gates, SQL Lab, and IPv4 Subnet Calculator for G.C.E. O/L & A/L exams."
-              ta="இலங்கை பாடசாலை ICT மாணவர்களுக்காகத் தரம் வாரியாக ஒழுங்கமைக்கப்பட்ட பயிற்சிக் கருவிகள். தரம் 6–9 மாணவர்களுக்கான வன்பொருள் வகைப்படுத்தல், இரும மின்விளக்குகள், பாய்வுக்கோட்டுப் படங்கள், இணையப் பாதுகாப்பு மற்றும் O/L, A/L மாணவர்களுக்கான எண் முறைமை மாற்றி, தர்க்க வாயில்கள், SQL ஆய்வகம் மற்றும் IPv4 உபவலை கணிப்பான்."
+              en="Organized grade-wise for Sri Lankan school ICT students by Top Bright Academy. Practice Hardware Sorting, Binary Lightbulbs, and Cyber Safety for Grades 6–9, Flowchart Matching for Grades 8–11, and the Number System Converter, Logic Gates, SQL Lab, and IPv4 Subnet Calculator for G.C.E. O/L & A/L exams."
+              ta="இலங்கை பாடசாலை ICT மாணவர்களுக்காகத் தரம் வாரியாக ஒழுங்கமைக்கப்பட்ட பயிற்சிக் கருவிகள். தரம் 6–9 க்கு வன்பொருள் வகைப்படுத்தல், இரும மின்விளக்குகள் & இணையப் பாதுகாப்பு, தரம் 8–11 க்கு பாய்வுக்கோட்டுப் படம், மற்றும் O/L, A/L மாணவர்களுக்கான எண் முறைமை மாற்றி, தர்க்க வாயில்கள், SQL ஆய்வகம் மற்றும் IPv4 உபவலை கணிப்பான்."
             />
           </p>
         </div>

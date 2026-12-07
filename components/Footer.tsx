@@ -153,14 +153,16 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`https://wa.me/${settings.whatsapp}`}
+                  href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+                    "Hi Lavanya Teacher, I'd like to ask about ICT class times and monthly fees for my child."
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-emerald-400 transition-all hover:bg-emerald-500/20 hover:border-emerald-500/50"
                 >
                   <WhatsAppIcon />
                   <span className="font-bold text-xs">
-                    {isTamil ? "WhatsApp இல் உரையாடுங்கள்" : "Chat on WhatsApp"}
+                    {isTamil ? "வகுப்பு நேரம் & கட்டணம் கேட்க" : "Ask about class times & fees"}
                   </span>
                 </a>
               </li>
