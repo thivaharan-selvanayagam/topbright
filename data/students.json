@@ -1,5 +1,21 @@
 [
   {
+    "id": "ICT2026006",
+    "name": "lavatest1",
+    "grade": "Grade 10",
+    "medium": "Tamil",
+    "place": "batticaloa",
+    "mode": "Online",
+    "phone": "775560218",
+    "feesPerClass": 600,
+    "password": "lavatest1",
+    "passwordHash": "$2a$10$hhA1XHfEK4M71q1TyDlVa.8lnSXOw1019PWSeOUeCaYIgLGmRJJpC",
+    "approved": true,
+    "lastPaymentDate": "",
+    "lastPaymentAmount": 0,
+    "createdAt": "2026-12-07"
+  },
+  {
     "id": "ICT2026005",
     "name": "Abishali",
     "grade": "Grade 9",
