@@ -92,8 +92,8 @@ export default async function TimetablePage() {
         {/* Info Box */}
         <div className="mt-10 rounded-lg border border-[#8a00c2]/30 bg-[#160221] p-6 text-sm text-slate-300 backdrop-blur">
           <T
-            en="Want a one-to-one session outside these times? Message"
-            ta="இந்த நேரங்களுக்கு வெளியே தனிப்பட்ட (One-to-One) வகுப்பு வேண்டுமா? நேரம் ஒழுங்கமைக்க WhatsApp இல் தொடர்பு கொள்ளவும்:"
+            en="A/L (Grades 12–13) and one-to-one class times are arranged individually. Message"
+            ta="க.பொ.த. உயர்தரம் (A/L · தரம் 12–13) மற்றும் தனிப்பட்ட (One-to-One) வகுப்பு நேரங்கள் தனித்தனியாக ஒழுங்கமைக்கப்படும். WhatsApp இல் தொடர்பு கொள்ளவும்:"
           />{" "}
           <a
             href={`https://wa.me/${settings.whatsapp}`}

@@ -101,20 +101,20 @@ export default function WhyChooseUsSection() {
             </span>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl">
               {isTamil
-                ? "இலங்கை ICT பாடத்திட்டத்தில் சிறந்த பெறுபேறுக்காக வடிவமைக்கப்பட்டது."
-                : "Built specifically for Sri Lankan ICT syllabus excellence."}
+                ? "இலங்கை பாடசாலை ICT பாடத்திட்டத்தை அடிப்படையாகக் கொண்ட கற்பித்தல்."
+                : "Built around the Sri Lankan school ICT syllabus."}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slate-600">
               {isTamil
-                ? "நாம் கணினி அறிவை மாத்திரமன்றி, கட்டமைக்கப்பட்ட மீள்பார்வைகள், உடனடிப் பரீட்சைப் பகுப்பாய்வு மற்றும் தனிப்பட்ட வழிகாட்டல் மூலம் தேசியப் பரீட்சைகளில் 'A' சித்தியை எட்ட மாணவர்களைத் தயார்படுத்துகின்றோம்."
-                : "We don't just teach computer literacy. We prepare students for national examination standards with structured revision modules, real-time diagnostic testing, and active tutor guidance to ensure an \"A\" grade is always within reach."}
+                ? "நாம் கணினி அறிவை மாத்திரமன்றி, கட்டமைக்கப்பட்ட மீள்பார்வைகள், உடனடிப் பரீட்சைப் பகுப்பாய்வு மற்றும் தனிப்பட்ட வழிகாட்டல் மூலம் ஒவ்வொரு மாணவரும் தன்னம்பிக்கையுடன் ICT பரீட்சைகளுக்குத் தயாராக உதவுகின்றோம்."
+                : "We don't just teach computer literacy. We prepare students for national examination standards with structured revision modules, real-time diagnostic testing, and active tutor guidance to help every student prepare for their ICT exams with confidence."}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#8a00c2]/10 px-5 py-2.5 text-sm font-semibold text-[#8a00c2] transition hover:bg-[#8a00c2]/20"
               >
-                {isTamil ? "ஆசிரியரின் விவரத்தைப் பார்க்க" : "Read teacher's profile"}
+                {isTamil ? "லாவண்யா ஆசிரியரின் விவரத்தைப் பார்க்க" : "Read Teacher Lavanya's profile"}
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>

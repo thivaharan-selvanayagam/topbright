@@ -100,7 +100,10 @@ export default async function ExamsHubPage() {
                       </h3>
                       {exam.description && (
                         <p className="mt-2 text-xs text-slate-400 leading-relaxed line-clamp-2">
-                          {exam.description}
+                          {exam.description.replace(
+                            /Understanding about the input and output devices/gi,
+                            "Understanding input and output devices"
+                          )}
                         </p>
                       )}
                       <div className="mt-4 flex items-center gap-4 font-mono text-[11px] text-slate-400">

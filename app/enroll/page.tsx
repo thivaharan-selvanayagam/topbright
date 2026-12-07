@@ -45,8 +45,8 @@ const INTAKE_BATCHES = [
     titleTa: "2027 க.பொ.த. A/L ICT தொகுதி",
     grades: "Grades 12 – 13",
     gradesTa: "தரம் 12 – 13",
-    desc: "All 13 NIE G.C.E. A/L ICT units: Python, SQL & normalization, IPv4 networking, PHP/MySQL web dev, and IoT.",
-    descTa: "இலங்கை NIE A/L 13 அலகுகளும்: Python, SQL & இயல்பாக்கம், IPv4 வலையமைப்பு, PHP/MySQL & IoT.",
+    desc: "All 13 NIE G.C.E. A/L ICT units: Python, SQL & normalization, IPv4 networking, PHP/MySQL web dev, and IoT. A/L class times are arranged individually — WhatsApp us.",
+    descTa: "இலங்கை NIE A/L 13 அலகுகளும்: Python, SQL & இயல்பாக்கம், IPv4 வலையமைப்பு, PHP/MySQL & IoT. A/L வகுப்பு நேரங்கள் தனித்தனியாக ஒழுங்கமைக்கப்படும் — WhatsApp இல் தொடர்பு கொள்ளவும்.",
     href: "/enroll?batch=2027+A%2FL+Intake&grade=Grade+12",
     accent: "border-[#f0822b]/40 hover:border-[#f0822b]",
   },
@@ -197,7 +197,7 @@ export default function EnrollPage() {
                   <T en="Need Schedule First?" ta="முதலில் நேர அட்டவணை பார்க்கவா?" />
                 </p>
                 <p className="text-sm font-bold text-white mt-0.5">
-                  <T en="Browse All Grades 6–13 Times" ta="தரம் 6–13 நேர அட்டவணையைப் பார்" />
+                  <T en="Browse Class Times" ta="வகுப்பு நேர அட்டவணையைப் பார்" />
                 </p>
               </div>
               <Link
