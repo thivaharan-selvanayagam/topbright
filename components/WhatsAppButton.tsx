@@ -5,7 +5,17 @@ import settings from "@/data/settings.json";
 
 export default function WhatsAppButton() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/tools") return null;
+  if (
+    pathname === "/" ||
+    pathname === "/tools" ||
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/exam/") ||
+    pathname.startsWith("/admin") ||
+    pathname === "/login" ||
+    pathname === "/signup"
+  ) {
+    return null;
+  }
 
   const message = encodeURIComponent(
     "Hi Lavanya Teacher, I'd like to know more about your ICT classes."

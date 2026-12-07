@@ -106,10 +106,10 @@ type ToolMeta = {
 const TOOL_CATALOG: ToolMeta[] = [
   {
     id: "devices",
-    grades: ["Grade 6", "Grade 7"],
+    grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9"],
     label: "Hardware Device Sorter",
     labelTa: "வன்பொருள் வகைப்படுத்தி (Device Sorter)",
-    gradeTag: "G6–7",
+    gradeTag: "G6–9",
     activeClass: "border-sky-400 bg-sky-400 text-slate-950 shadow-lg shadow-sky-400/25",
   },
   {
@@ -122,26 +122,26 @@ const TOOL_CATALOG: ToolMeta[] = [
   },
   {
     id: "flowcharts",
-    grades: ["Grade 8", "Grade 9", "Grade 10"],
+    grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11"],
     label: "Flowchart Matcher",
     labelTa: "பாய்வுக்கோட்டுப் படம் (Flowcharts)",
-    gradeTag: "G8–10",
+    gradeTag: "G8–11",
     activeClass: "border-purple-400 bg-purple-400 text-slate-950 shadow-lg shadow-purple-400/25",
   },
   {
     id: "safety",
-    grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9"],
+    grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"],
     label: "Cyber Safety Quiz",
     labelTa: "இணையப் பாதுகாப்பு (Cyber Safety)",
-    gradeTag: "G6–9",
+    gradeTag: "G6–11",
     activeClass: "border-rose-400 bg-rose-400 text-slate-950 shadow-lg shadow-rose-400/25",
   },
   {
     id: "converter",
-    grades: ["Grade 10", "Grade 11", "Grade 12"],
+    grades: ["Grade 10", "Grade 11", "Grade 12", "Grade 13"],
     label: "Number System Converter",
     labelTa: "எண் முறைமை மாற்றி (Number Converter)",
-    gradeTag: "G10–12",
+    gradeTag: "G10–13",
     activeClass: "border-[#8a00c2] bg-[#8a00c2] text-white shadow-lg shadow-[#8a00c2]/30",
   },
   {
@@ -170,17 +170,60 @@ const TOOL_CATALOG: ToolMeta[] = [
   },
 ];
 
-export default function IctToolsSection({ standalone = false }: { standalone?: boolean }) {
+function normalizeGrade(raw?: string): SelectedGrade {
+  if (!raw) return "All";
+  const match = raw.match(/\d+/);
+  if (!match) return "All";
+  const candidate = `Grade ${match[0]}` as SelectedGrade;
+  return GRADE_FILTERS.includes(candidate) ? candidate : "All";
+}
+
+type BulbDifficulty = "easy" | "medium" | "hard";
+
+const BULB_DIFFICULTIES: {
+  id: BulbDifficulty;
+  label: string;
+  labelTa: string;
+  min: number;
+  max: number;
+}[] = [
+  { id: "easy", label: "Easy (1–15)", labelTa: "எளிது (1–15)", min: 1, max: 15 },
+  { id: "medium", label: "Medium (16–63)", labelTa: "நடுத்தரம் (16–63)", min: 16, max: 63 },
+  { id: "hard", label: "Hard (64–255)", labelTa: "கடினம் (64–255)", min: 64, max: 255 },
+];
+
+export default function IctToolsSection({
+  standalone = false,
+  lockedGrade,
+}: {
+  standalone?: boolean;
+  lockedGrade?: string;
+}) {
   const { isTamil } = useLanguage();
-  const [selectedGrade, setSelectedGrade] = useState<SelectedGrade>("All");
-  const [activeTab, setActiveTab] = useState<ToolId>("devices");
+  const normalizedLockedGrade = normalizeGrade(lockedGrade);
+  const isPortalLocked = normalizedLockedGrade !== "All";
+
+  const [selectedGrade, setSelectedGrade] = useState<SelectedGrade>(
+    isPortalLocked ? normalizedLockedGrade : "All"
+  );
+  const [activeTab, setActiveTab] = useState<ToolId>(() => {
+    if (isPortalLocked) {
+      const firstMatch = TOOL_CATALOG.find((t) =>
+        t.grades.includes(normalizedLockedGrade)
+      );
+      return firstMatch ? firstMatch.id : "devices";
+    }
+    return "devices";
+  });
+
+  const effectiveGrade = isPortalLocked ? normalizedLockedGrade : selectedGrade;
 
   const visibleTools = useMemo(
     () =>
-      selectedGrade === "All"
+      effectiveGrade === "All"
         ? TOOL_CATALOG
-        : TOOL_CATALOG.filter((t) => t.grades.includes(selectedGrade)),
-    [selectedGrade]
+        : TOOL_CATALOG.filter((t) => t.grades.includes(effectiveGrade)),
+    [effectiveGrade]
   );
 
   function handleGradeChange(nextGrade: SelectedGrade) {
@@ -205,6 +248,7 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
 
   // Binary Lightbulb Switcher state (Grades 6–9)
   const [bulbs, setBulbs] = useState<number[]>([0, 0, 1, 0, 1, 1, 0, 1]); // 45 by default
+  const [bulbDifficulty, setBulbDifficulty] = useState<BulbDifficulty>("medium");
   const [challengeTarget, setChallengeTarget] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
   const [solvedCurrent, setSolvedCurrent] = useState(false);
@@ -231,8 +275,14 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
     });
   }
 
-  function startNewChallenge() {
-    const nextTarget = Math.floor(Math.random() * 245) + 5; // 5 to 249
+  function startNewChallenge(level: BulbDifficulty = bulbDifficulty) {
+    const cfg = BULB_DIFFICULTIES.find((d) => d.id === level) || BULB_DIFFICULTIES[1];
+    let nextTarget =
+      Math.floor(Math.random() * (cfg.max - cfg.min + 1)) + cfg.min;
+    if (nextTarget === challengeTarget && cfg.max > cfg.min) {
+      nextTarget = nextTarget < cfg.max ? nextTarget + 1 : cfg.min;
+    }
+    setBulbDifficulty(level);
     setChallengeTarget(nextTarget);
     setBulbs([0, 0, 0, 0, 0, 0, 0, 0]);
     setSolvedCurrent(false);
@@ -390,37 +440,52 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
           </div>
         )}
 
-        {/* Grade-Wise Selector Bar */}
+        {/* Grade-Wise Selector Bar (or Personalized Portal Bar when lockedGrade is set) */}
         <div className="mb-8 rounded-2xl border border-white/10 bg-slate-900/70 p-4 sm:p-5 backdrop-blur-md space-y-4">
-          {/* Individual Grade Buttons (Grade 6 – Grade 13) */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-              {isTamil ? "தரம்:" : "Grade:"}
-            </span>
-            {GRADE_FILTERS.map((grade) => {
-              const active = selectedGrade === grade;
-              return (
-                <button
-                  key={grade}
-                  type="button"
-                  onClick={() => handleGradeChange(grade)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-                    active
-                      ? "bg-[#8a00c2] text-white shadow-md shadow-[#8a00c2]/30"
-                      : "border border-white/10 bg-slate-950/80 text-slate-300 hover:border-white/25 hover:text-white"
-                  }`}
-                >
-                  {grade === "All"
-                    ? isTamil
-                      ? "அனைத்து தரங்கள்"
-                      : "All Grades"
-                    : isTamil
-                    ? grade.replace("Grade", "தரம்")
-                    : grade}
-                </button>
-              );
-            })}
-          </div>
+          {isPortalLocked ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-purple-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                {isTamil
+                  ? `எனது பயிற்சிக் கருவிகள் · ${normalizedLockedGrade.replace("Grade", "தரம்")}`
+                  : `My Personalized ICT Tools · ${normalizedLockedGrade}`}
+              </span>
+              <span className="font-mono text-[11px] text-slate-400">
+                {isTamil
+                  ? "ஒவ்வொரு சுற்றிலும் புதிய வினாக்கள்"
+                  : "Fresh shuffled questions every round"}
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                {isTamil ? "தரம்:" : "Grade:"}
+              </span>
+              {GRADE_FILTERS.map((grade) => {
+                const active = selectedGrade === grade;
+                return (
+                  <button
+                    key={grade}
+                    type="button"
+                    onClick={() => handleGradeChange(grade)}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+                      active
+                        ? "bg-[#8a00c2] text-white shadow-md shadow-[#8a00c2]/30"
+                        : "border border-white/10 bg-slate-950/80 text-slate-300 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    {grade === "All"
+                      ? isTamil
+                        ? "அனைத்து தரங்கள்"
+                        : "All Grades"
+                      : isTamil
+                      ? grade.replace("Grade", "தரம்")
+                      : grade}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Matching Tools for Selected Grade */}
           <div className="flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-4">
@@ -841,7 +906,7 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
                 )}
                 <button
                   type="button"
-                  onClick={startNewChallenge}
+                  onClick={() => startNewChallenge(bulbDifficulty)}
                   className="rounded-xl bg-emerald-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md shadow-emerald-400/20 hover:bg-emerald-300 transition"
                 >
                   🎯{" "}
@@ -872,6 +937,30 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
                   {isTamil ? "எழுமாறு (Random)" : "Random"}
                 </button>
               </div>
+            </div>
+
+            {/* Difficulty Selector Bar for Challenge Mode */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">
+                {isTamil ? "கடின நிலை:" : "Difficulty:"}
+              </span>
+              {BULB_DIFFICULTIES.map((lvl) => {
+                const active = bulbDifficulty === lvl.id;
+                return (
+                  <button
+                    key={lvl.id}
+                    type="button"
+                    onClick={() => startNewChallenge(lvl.id)}
+                    className={`rounded-xl px-3.5 py-1.5 font-mono text-xs font-bold transition ${
+                      active
+                        ? "bg-[#f0822b] text-slate-950 shadow-sm"
+                        : "border border-white/10 bg-slate-950 text-slate-300 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    {isTamil ? lvl.labelTa : lvl.label}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Active Challenge Banner */}
@@ -931,7 +1020,7 @@ export default function IctToolsSection({ standalone = false }: { standalone?: b
                 ) : (
                   <button
                     type="button"
-                    onClick={startNewChallenge}
+                    onClick={() => startNewChallenge(bulbDifficulty)}
                     className="rounded-xl bg-emerald-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-300 transition shrink-0"
                   >
                     {isTamil ? "அடுத்த எண் →" : "Next Number →"}

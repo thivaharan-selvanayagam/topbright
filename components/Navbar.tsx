@@ -239,35 +239,36 @@ export default function Navbar() {
             </button>
           </div>
 
-          <Link
-            href="/enroll"
-            className="rounded-md bg-[#f0822b] px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm shadow-[#f0822b]/20 transition hover:bg-[#df7420] focus-ring whitespace-nowrap"
-          >
-            {isTamil ? "பதிவு செய்க" : "Enroll"}
-          </Link>
-
           {session?.loggedIn ? (
             <>
               <Link
                 href="/dashboard"
-                className="rounded-md border border-[#8a00c2]/50 px-3 py-1.5 text-sm text-slate-200 hover:text-[#f0822b]"
+                className="rounded-md border border-[#8a00c2]/50 px-3 py-1.5 text-sm text-slate-200 hover:text-[#f0822b] whitespace-nowrap"
               >
-                {session.name?.split(" ")[0] ?? "Dashboard"}
+                {session.name?.split(" ")[0] ?? (isTamil ? "பகுதி" : "Dashboard")}
               </Link>
               <button
                 onClick={handleLogout}
-                className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-slate-300 hover:border-[#f0822b] hover:text-[#f0822b] focus-ring"
+                className="rounded-md border border-white/15 px-3 py-1.5 text-sm text-slate-300 hover:border-[#f0822b] hover:text-[#f0822b] focus-ring whitespace-nowrap"
               >
                 {isTamil ? "வெளியேறு" : "Log out"}
               </button>
             </>
           ) : (
-            <Link
-              href="/login"
-              className="rounded-md bg-[#8a00c2] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#7200a3] focus-ring whitespace-nowrap"
-            >
-              {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
-            </Link>
+            <>
+              <Link
+                href="/enroll"
+                className="rounded-md bg-[#f0822b] px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm shadow-[#f0822b]/20 transition hover:bg-[#df7420] focus-ring whitespace-nowrap"
+              >
+                {isTamil ? "பதிவு செய்க" : "Enroll"}
+              </Link>
+              <Link
+                href="/login"
+                className="rounded-md bg-[#8a00c2] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#7200a3] focus-ring whitespace-nowrap"
+              >
+                {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
+              </Link>
+            </>
           )}
         </div>
 
@@ -380,31 +381,32 @@ export default function Navbar() {
 
             {/* Mobile Action Buttons */}
             <div className="mt-2 border-t border-[#8a00c2]/30 pt-3 flex flex-col gap-2.5 px-2">
-              <Link
-                href="/enroll"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-center rounded-md bg-[#f0822b] px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-[#df7420]"
-              >
-                {isTamil ? "2027 வகுப்பில் பதிவு செய்க" : "Enroll"}
-              </Link>
-
               {session?.loggedIn ? (
                 <div className="flex items-center justify-between pt-1">
                   <Link href="/dashboard" onClick={() => setOpen(false)} className="text-sm text-slate-200">
-                    {session.name} — Dashboard
+                    {session.name} — {isTamil ? "மாணவர் பகுதி" : "Dashboard"}
                   </Link>
                   <button onClick={handleLogout} className="text-sm text-[#f0822b]">
                     {isTamil ? "வெளியேறு" : "Log out"}
                   </button>
                 </div>
               ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center rounded-md bg-[#8a00c2] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#7200a3]"
-                >
-                  {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
-                </Link>
+                <>
+                  <Link
+                    href="/enroll"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-center rounded-md bg-[#f0822b] px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-[#df7420]"
+                  >
+                    {isTamil ? "2027 வகுப்பில் பதிவு செய்க" : "Enroll"}
+                  </Link>
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-center rounded-md bg-[#8a00c2] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#7200a3]"
+                  >
+                    {isTamil ? "மாணவர் உள்நுழைவு" : "Student Login"}
+                  </Link>
+                </>
               )}
             </div>
           </div>

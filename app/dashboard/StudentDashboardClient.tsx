@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { compressImage } from "@/lib/compressor";
+import IctToolsSection from "@/sections/home/IctToolsSection";
 
 export default function StudentDashboardClient({
   session,
@@ -13,7 +14,7 @@ export default function StudentDashboardClient({
   unitNotes = [],
   mySubmissions = [],
 }: any) {
-  const [activeTab, setActiveTab] = useState<"practice" | "unit-exams" | "notes" | "results">("practice");
+  const [activeTab, setActiveTab] = useState<"practice" | "my-tools" | "unit-exams" | "notes" | "results">("practice");
   const [selectedExam, setSelectedExam] = useState<any | null>(null);
   const [uploadFiles, setUploadFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -234,6 +235,16 @@ export default function StudentDashboardClient({
             Practice Exams ({availablePracticeExams.length})
           </button>
           <button
+            onClick={() => setActiveTab("my-tools")}
+            className={`rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold transition-all ${
+              activeTab === "my-tools"
+                ? "bg-[#f0822b] text-slate-950 shadow-lg shadow-[#f0822b]/25 ring-1 ring-[#f0822b]"
+                : "bg-slate-900/80 text-slate-300 border border-[#f0822b]/30 hover:bg-slate-900 hover:text-white"
+            }`}
+          >
+            ⚡ My Tools {student?.grade ? `(${student.grade})` : ""}
+          </button>
+          <button
             onClick={() => setActiveTab("unit-exams")}
             className={`rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold transition-all ${
               activeTab === "unit-exams"
@@ -264,6 +275,13 @@ export default function StudentDashboardClient({
             MCQ Results ({combinedResults.length})
           </button>
         </div>
+
+        {/* 0. MY TOOLS TAB (GRADE-LOCKED PERSONALIZED PRACTICE ZONE) */}
+        {activeTab === "my-tools" && (
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+            <IctToolsSection standalone lockedGrade={student?.grade} />
+          </div>
+        )}
 
         {/* 1. PRACTICE EXAMS TAB */}
         {activeTab === "practice" && (
