@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
                 <td style="padding: 10px 0; color: #f0822b; font-weight: bold;">${record.mode}</td>
               </tr>
               <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                <td style="padding: 10px 0; color: #94a3b8;">Town / School:</td>
+                <td style="padding: 10px 0; color: #94a3b8;">Town / District:</td>
                 <td style="padding: 10px 0; color: #ffffff;">${record.place || "Not provided"}</td>
               </tr>
               <tr>

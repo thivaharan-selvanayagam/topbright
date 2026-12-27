@@ -81,7 +81,7 @@ export default function EnrollForm() {
   }
 
   const whatsappDirectUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
-    `Hi Lavanya Teacher, I just submitted an enrollment application.\nName: ${formData.name}\nBatch: ${formData.batch}\nGrade: ${formData.grade}\nMedium: ${formData.medium}\nMode: ${formData.mode}\nPhone: ${formData.phone}`
+    `Hi Lavanya Teacher, I just submitted an enrollment application.\nName: ${formData.name}\nBatch: ${formData.batch}\nGrade: ${formData.grade}\nMedium: ${formData.medium}\nMode: ${formData.mode}\nPlace: ${formData.place || "Not specified"}\nPhone: ${formData.phone}`
   )}`;
 
   if (success) {
@@ -215,11 +215,12 @@ export default function EnrollForm() {
 
         <div>
           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            {isTamil ? "ஊர் / பாடசாலை" : "Town / School"}
+            {isTamil ? "ஊர் / மாவட்டம் *" : "Town / District *"}
           </label>
           <input
+            required
             type="text"
-            placeholder={isTamil ? "உதா: மட்டக்களப்பு / இந்துக் கல்லூரி" : "e.g. Batticaloa / Hindu College"}
+            placeholder={isTamil ? "உதா: கல்லடி, மட்டக்களப்பு" : "e.g. Kallady, Batticaloa"}
             value={formData.place}
             onChange={(e) => setFormData({ ...formData, place: e.target.value })}
             className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"

@@ -447,11 +447,12 @@ export default function AcademicRoadmapSection() {
 
                   <div>
                     <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
-                      Town / School
+                      Town / District *
                     </label>
                     <input
+                      required
                       type="text"
-                      placeholder="e.g. Batticaloa"
+                      placeholder="e.g. Kallady, Batticaloa"
                       value={formData.place}
                       onChange={(e) => setFormData({ ...formData, place: e.target.value })}
                       className="w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-[#8a00c2] focus:ring-1 focus:ring-[#8a00c2]"
