@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS } from "@/data/blogs";
 
 const LAST_MODIFIED = new Date("2027-01-01T00:00:00Z");
 
@@ -18,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/privacy", changeFrequency: "yearly" as const, priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },
+    { path: "/blog", changeFrequency: "weekly" as const, priority: 0.75 },
+    ...BLOG_POSTS.map((post) => ({
+      path: `/blog/${post.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 
   return routes.map((route) => ({

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BLOG_POSTS } from "@/data/blogs";
 
 export async function GET() {
   const host = "topbright.lk";
@@ -19,6 +20,8 @@ export async function GET() {
     `https://${host}/terms`,
     `https://${host}/llms.txt`,
     `https://${host}/llms-full.txt`,
+    `https://${host}/blog`,
+    ...BLOG_POSTS.map((p) => `https://${host}/blog/${p.slug}`),
   ];
 
   try {

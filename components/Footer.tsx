@@ -178,6 +178,9 @@ export default function Footer() {
             {isTamil ? "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." : "All rights reserved."}
           </p>
           <div className="flex items-center gap-6">
+            <Link href="/blog" className="hover:text-[#f0822b] transition-colors">
+              {isTamil ? "ICT வழிகாட்டிகள்" : "ICT Guides"}
+            </Link>
             <Link href="/privacy" className="hover:text-[#f0822b] transition-colors">
               {isTamil ? "தனியுரிமைக் கொள்கை" : "Privacy Policy"}
             </Link>

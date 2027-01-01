@@ -15,6 +15,7 @@ For the comprehensive knowledge base, full course modules, and educator credenti
 - [Interactive ICT Tools & Games](https://topbright.lk/tools): Free grade-wise ICT lab featuring Hardware Device Sorter, Binary Lightbulbs, Cyber Safety Quiz, Flowchart Matcher, Number System Converter, Logic Gates Simulator, SQL Lab, and IPv4 Subnet Calculator.
 - [Video Library](https://topbright.lk/videos): High-definition recorded video lessons and revision tutorials available on-demand.
 - [Contact & Admissions](https://topbright.lk/contact): Enrollment queries, class coordination, WhatsApp hotline, and location details.
+- [ICT Study Guides & Knowledge Hub](https://topbright.lk/blog): 250 in-depth Sri Lankan ICT syllabus guides covering Batticaloa & islandwide online classes, O/L & A/L units, Python, SQL, IPv4 subnetting, logic gates, and Junior ICT.
 - [Student Portal](https://topbright.lk/login): Dedicated student login for computer-based testing, progress analytics, and fee tracking.
 
 ## Academic Programs & Curriculum
