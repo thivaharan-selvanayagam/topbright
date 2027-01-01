@@ -102,3 +102,21 @@ export type Settings = {
   facebook?: string;
   youtube?: string;
 };
+
+export type TrafficEvent = {
+  id: string;
+  timestamp: string;
+  path: string;
+  referrer: string;
+  source: string;
+  device: "Mobile" | "Tablet" | "Desktop" | "Bot";
+  browser: string;
+  os: string;
+  visitorType: "Human" | "AI Crawler" | "Search Bot";
+  botName?: string;
+  country: string;
+  city: string;
+  region?: string;
+  sessionId: string;
+  language?: string;
+};

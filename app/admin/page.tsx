@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { calculateFee } from "@/lib/feeCalculator";
+import AdminAnalyticsClient from "./analytics/AdminAnalyticsClient";
 
 type Tab =
   | "submissions"
@@ -11,7 +12,8 @@ type Tab =
   | "exams"
   | "videos"
   | "downloads"
-  | "timetable";
+  | "timetable"
+  | "analytics";
 
 const GRADES = [
   "Grade 6",
@@ -107,6 +109,7 @@ export default function AdminPage() {
     { id: "videos", label: "Videos" },
     { id: "downloads", label: "Downloads" },
     { id: "timetable", label: "Timetable" },
+    { id: "analytics", label: "Traffic Analytics" },
   ];
 
   return (
@@ -159,6 +162,7 @@ export default function AdminPage() {
           {tab === "videos" && <VideosTab />}
           {tab === "downloads" && <DownloadsTab />}
           {tab === "timetable" && <TimetableTab />}
+          {tab === "analytics" && <AdminAnalyticsClient />}
         </div>
       </div>
     </div>

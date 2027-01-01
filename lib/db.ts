@@ -129,4 +129,8 @@ export const db = {
     get: () => readJson<import("./types").Settings>("settings.json", {} as import("./types").Settings),
     save: (data: import("./types").Settings) => writeJson("settings.json", data),
   },
+  analytics: {
+    all: () => readJson<import("./types").TrafficEvent[]>("analytics.json", []),
+    save: (data: import("./types").TrafficEvent[]) => writeJson("analytics.json", data),
+  },
 };

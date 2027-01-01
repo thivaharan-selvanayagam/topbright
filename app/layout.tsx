@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -248,6 +249,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col font-body bg-slate-950 text-white antialiased">
         <LanguageProvider>
+          <AnalyticsTracker />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
