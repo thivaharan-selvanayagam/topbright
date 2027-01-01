@@ -42,11 +42,14 @@ TopBright ICT Academy follows the official curriculum set by the National Instit
 - National exam blueprint analysis, model paper discussions, and island rank preparation.
 
 ## 4. Student Digital Learning Ecosystem
+- **Online Enrollment (2027 Intakes)**: https://topbright.lk/enroll — Direct batch registration for 2027 Junior ICT (Grades 6–9), G.C.E. O/L, and G.C.E. A/L cohorts.
 - **Interactive Student Portal**: https://topbright.lk/login
-- **Auto-Marked MCQ Exams**: Students complete timed online multiple-choice questions with instant scoring and detailed step-by-step explanations.
-- **24/7 HD Video Replay Archives**: Live online classes are recorded in 1080p and published to the student portal within 24 hours.
+- **Auto-Marked MCQ Quizzes & Exams**: https://topbright.lk/exams — Students complete timed online multiple-choice questions with instant scoring and detailed step-by-step explanations.
+- **Interactive ICT Lab (Tools & Games)**: https://topbright.lk/tools — Free grade-wise interactive simulators including Hardware Device Sorter, Binary Lightbulbs, Cyber Safety Quiz, Flowchart Matcher, Number System Converter, Logic Gates Simulator, SQL Lab, and IPv4 Subnet Calculator.
+- **ICT Unit Notes & Study Sheets**: https://topbright.lk/notes — Concise, printable NIE syllabus revision sheets for Grades 6–13.
+- **24/7 HD Video Replay Archives**: https://topbright.lk/videos — Live online classes are recorded in 1080p and published to the student portal within 24 hours.
 - **Study Vault**: https://topbright.lk/downloads — Free public access to national past papers, provincial model papers, unit summary notes, and revision tutes in Tamil and English medium.
-- **Weekly Class Timetable**: https://topbright.lk/timetable — Structured session schedules for weekday and weekend batches.
+- **Weekly Class Timetable**: https://topbright.lk/timetable — Structured session schedules for Monday–Saturday (3:00 PM – 7:00 PM) Grades 6–11 batches, with individual A/L scheduling.
 
 ## 5. Contact & Admissions
 - **WhatsApp**: +94 71 431 6092 (Direct link: https://wa.me/94714316092)

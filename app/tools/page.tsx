@@ -2,19 +2,46 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import IctToolsSection from "@/sections/home/IctToolsSection";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema, ORG_ID } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Free ICT Tools & Games (Grades 6–13)",
   description:
     "Interactive Sri Lankan school ICT tools and games by Top Bright Academy. Grades 6–9: Device Sorter, Binary Lightbulbs, Cyber Safety. Grades 8–11: Flowchart Matcher. O/L & A/L: Number System Converter, Logic Gates, SQL Lab & IPv4 Subnet Calculator.",
-  alternates: {
-    canonical: "/tools",
-  },
-};
+  path: "/tools",
+});
 
 export default function ToolsPage() {
+  const toolsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://topbright.lk/tools#app",
+        name: "Top Bright Academy Interactive ICT Lab (Grades 6–13)",
+        description:
+          "Free interactive ICT practice tools and games for Sri Lankan school students: Hardware Device Sorter, Binary Lightbulbs, Cyber Safety Quiz, Flowchart Matcher, Number System Converter, Logic Gates Simulator, SQL Lab, and IPv4 Subnet Calculator.",
+        url: "https://topbright.lk/tools",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        inLanguage: ["en", "ta"],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "LKR",
+        },
+        provider: { "@id": ORG_ID },
+      },
+      createBreadcrumbSchema([{ name: "ICT Tools & Games", path: "/tools" }]),
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsJsonLd) }}
+      />
       <div className="pointer-events-none absolute -left-40 top-0 h-[460px] w-[460px] rounded-full bg-[#8a00c2]/20 blur-[150px]" />
       <div className="pointer-events-none absolute -right-40 top-1/3 h-[460px] w-[460px] rounded-full bg-[#f0822b]/15 blur-[150px]" />
 

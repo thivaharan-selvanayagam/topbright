@@ -28,6 +28,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "ta" || saved === "en") {
         setLangState(saved);
+        document.documentElement.lang = saved;
       }
     } catch {
       // ignore storage errors
@@ -36,6 +37,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   function setLang(next: Language) {
     setLangState(next);
+    document.documentElement.lang = next;
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

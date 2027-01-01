@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
 function pickRandom<T>(bank: T[], count: number): T[] {
@@ -290,8 +290,12 @@ const DEVICE_ROUND_SIZE = 12;
 export function DeviceSorterGame() {
   const { isTamil } = useLanguage();
   const [roundCards, setRoundCards] = useState<DeviceCard[]>(() =>
-    pickRandom(DEVICE_BANK, DEVICE_ROUND_SIZE)
+    DEVICE_BANK.slice(0, DEVICE_ROUND_SIZE)
   );
+
+  useEffect(() => {
+    setRoundCards(pickRandom(DEVICE_BANK, DEVICE_ROUND_SIZE));
+  }, []);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<DeviceCategory | null>(null);
   const [score, setScore] = useState(0);
@@ -771,8 +775,12 @@ function FlowchartShapeSvg({ shape, label }: { shape: FlowchartShape; label: str
 export function FlowchartMatcherGame() {
   const { isTamil } = useLanguage();
   const [roundQuestions, setRoundQuestions] = useState<FlowchartQuestion[]>(() =>
-    pickRandom(FLOWCHART_BANK, FLOWCHART_ROUND_SIZE)
+    FLOWCHART_BANK.slice(0, FLOWCHART_ROUND_SIZE)
   );
+
+  useEffect(() => {
+    setRoundQuestions(pickRandom(FLOWCHART_BANK, FLOWCHART_ROUND_SIZE));
+  }, []);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -1124,8 +1132,12 @@ const SAFETY_ROUND_SIZE = 6;
 export function CyberSafetyQuiz() {
   const { isTamil } = useLanguage();
   const [roundItems, setRoundItems] = useState<SafetyScenario[]>(() =>
-    pickRandom(SAFETY_BANK, SAFETY_ROUND_SIZE)
+    SAFETY_BANK.slice(0, SAFETY_ROUND_SIZE)
   );
+
+  useEffect(() => {
+    setRoundItems(pickRandom(SAFETY_BANK, SAFETY_ROUND_SIZE));
+  }, []);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<boolean | null>(null);
   const [score, setScore] = useState(0);

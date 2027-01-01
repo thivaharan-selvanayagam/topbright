@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import settings from "@/data/settings.json";
 import ContactForm from "@/components/ContactForm";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact & ICT Admissions in Batticaloa",
   description:
     "Contact Top Bright Academy in Batticaloa. Inquire about ICT class admissions, schedules, or online portal access via WhatsApp, phone, or direct email.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 function PhoneIcon() {
   return (
@@ -84,6 +83,7 @@ export default function ContactPage() {
         description:
           "Contact information, WhatsApp inquiries, ICT student admissions, and campus location for Top Bright Academy in Batticaloa, Sri Lanka.",
         mainEntity: {
+          "@id": "https://topbright.lk/#organization",
           "@type": "EducationalOrganization",
           name: "Top Bright Academy",
           telephone: "+94714316092",
@@ -113,6 +113,7 @@ export default function ContactPage() {
           },
         })),
       },
+      createBreadcrumbSchema([{ name: "Contact", path: "/contact" }]),
     ],
   };
 

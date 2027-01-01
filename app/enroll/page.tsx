@@ -3,15 +3,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 import EnrollForm from "@/components/EnrollForm";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema, ORG_ID } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Class Enrollment & 2027 Batch Registration",
   description:
     "Enroll in Top Bright Academy's 2027 O/L, 2027 A/L, and Junior ICT (Grades 6–9) online and physical classes in Batticaloa, Sri Lanka.",
-  alternates: {
-    canonical: "/enroll",
-  },
-};
+  path: "/enroll",
+});
 
 const INTAKE_BATCHES = [
   {
@@ -53,8 +52,33 @@ const INTAKE_BATCHES = [
 ];
 
 export default function EnrollPage() {
+  const enrollJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://topbright.lk/enroll",
+        name: "ICT Class Enrollment & 2027 Batch Registration",
+        url: "https://topbright.lk/enroll",
+        about: { "@id": ORG_ID },
+      },
+      ...INTAKE_BATCHES.map((b) => ({
+        "@type": "Course",
+        name: b.title,
+        description: b.desc,
+        provider: { "@id": ORG_ID },
+        inLanguage: ["en", "ta"],
+      })),
+      createBreadcrumbSchema([{ name: "Enroll", path: "/enroll" }]),
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(enrollJsonLd) }}
+      />
       <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-[#8a00c2]/20 blur-[150px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#f0822b]/15 blur-[150px]" />
 

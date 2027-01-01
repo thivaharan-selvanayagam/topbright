@@ -6,18 +6,17 @@ import { db } from "@/lib/db";
 import DownloadsList from "@/components/DownloadsList";
 import type { DownloadItem } from "@/lib/types";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Study Vault & Past Papers",
   description:
     "Download free G.C.E. O/L and A/L ICT past papers, model exam papers, unit notes, and school syllabus textbooks from Top Bright Academy's Study Vault.",
-  alternates: {
-    canonical: "/downloads",
-  },
-};
+  path: "/downloads",
+});
 
 const downloadsFaqs = [
   {
@@ -69,15 +68,20 @@ export default async function DownloadsPage() {
 
   const downloadsJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: downloadsFaqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: downloadsFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
       },
-    })),
+      createBreadcrumbSchema([{ name: "Study Vault", path: "/downloads" }]),
+    ],
   };
 
   return (

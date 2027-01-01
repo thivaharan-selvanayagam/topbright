@@ -113,8 +113,11 @@ export const metadata: Metadata = {
 // Structured Data (JSON-LD) for Search Engines & AI Chatbot Indexing (GEO)
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: "Top Bright Academy",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://topbright.lk/#organization",
+      name: "Top Bright Academy",
   alternateName: [
     "TopBright Academy",
     "Top Bright ICT Academy",
@@ -213,6 +216,18 @@ const jsonLd = {
       },
     ],
   },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://topbright.lk/#website",
+      url: "https://topbright.lk",
+      name: "Top Bright Academy",
+      inLanguage: ["en", "ta"],
+      publisher: {
+        "@id": "https://topbright.lk/#organization",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({

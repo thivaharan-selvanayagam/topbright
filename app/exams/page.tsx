@@ -4,25 +4,47 @@ import { db } from "@/lib/db";
 import type { Exam } from "@/lib/types";
 import QuickPracticeQuiz from "@/components/QuickPracticeQuiz";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema, ORG_ID } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Online Quizzes & Practice Exams",
   description:
     "Practice auto-marked ICT MCQ quizzes and timed online unit exams for Grades 6–13 at Top Bright Academy. Instant scoring and detailed answer feedback.",
-  alternates: {
-    canonical: "/exams",
-  },
-};
+  path: "/exams",
+});
 
 export default async function ExamsHubPage() {
   const allExams = (await db.exams.all().catch(() => [])) as Exam[];
   const publishedExams = allExams.filter((e) => e.published);
 
+  const examsJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Quiz",
+        "@id": "https://topbright.lk/exams#quiz",
+        name: "Sri Lankan School ICT Online MCQ Quizzes & Practice Exams",
+        description:
+          "Auto-marked ICT MCQ quizzes and timed online unit exams for Grades 6–13, G.C.E. O/L, and G.C.E. A/L students in Sri Lanka.",
+        url: "https://topbright.lk/exams",
+        educationalLevel: ["Grades 6-9", "G.C.E. O/L", "G.C.E. A/L"],
+        inLanguage: ["en", "ta"],
+        isAccessibleForFree: true,
+        provider: { "@id": ORG_ID },
+      },
+      createBreadcrumbSchema([{ name: "Quizzes & Exams", path: "/exams" }]),
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(examsJsonLd) }}
+      />
       <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-[#8a00c2]/20 blur-[150px]" />
       <div className="pointer-events-none absolute -right-40 top-1/3 h-[500px] w-[500px] rounded-full bg-[#f0822b]/15 blur-[150px]" />
 

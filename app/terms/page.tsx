@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import settings from "@/data/settings.json";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Terms of Service",
   description:
     "Review the Terms of Service for Top Bright Academy (topbright.lk), covering class enrollment, student portal usage, study materials, and fee policies.",
-  alternates: {
-    canonical: "/terms",
-  },
-};
+  path: "/terms",
+});
 
 const terms = [
   {

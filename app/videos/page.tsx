@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import VideoGrid from "@/components/VideoGrid";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Video Lessons & Tutorials",
   description:
     "Watch on-demand ICT lesson video recordings and topic tutorials for Grades 6–13 students from Top Bright Academy's digital learning archive.",
-  alternates: {
-    canonical: "/videos",
-  },
-};
+  path: "/videos",
+});
 
 // Force Next.js to fetch fresh Redis videos on every visit
 export const dynamic = "force-dynamic";
@@ -42,15 +41,20 @@ export default async function VideosPage() {
 
   const videosJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: videoFaqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: videoFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
       },
-    })),
+      createBreadcrumbSchema([{ name: "Videos", path: "/videos" }]),
+    ],
   };
 
   return (

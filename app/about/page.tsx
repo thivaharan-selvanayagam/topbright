@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CtaSection from "@/sections/home/CtaSection";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us — ICT Classes & Educator in Batticaloa",
   description:
     "Learn about Top Bright Academy and lead tutor Lavanya (BICT Hons). Offering physical ICT classes in Batticaloa and interactive online courses islandwide.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+  path: "/about",
+});
 
 function AcademicCapIcon() {
   return (
@@ -98,6 +97,8 @@ export default function AboutPage() {
         "@type": "EducationalOrganization",
         "@id": "https://topbright.lk/#organization",
         name: "Top Bright Academy",
+        disambiguatingDescription:
+          "Top Bright Academy is an educational institution in Batticaloa, Sri Lanka providing secondary ICT tuition and online classes for Grades 6–13, founded by Lavanya (BICT Hons). Not affiliated with Topbright toys.",
         url: "https://topbright.lk",
         logo: "https://topbright.lk/icon.svg",
         sameAs: [
@@ -150,6 +151,7 @@ export default function AboutPage() {
           },
         })),
       },
+      createBreadcrumbSchema([{ name: "About", path: "/about" }]),
     ],
   };
 

@@ -2,19 +2,42 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NotesHubClient from "@/components/NotesHubClient";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema, ORG_ID } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Unit Notes & Study Sheets (Grades 6–13)",
   description:
     "Read and print curated Sri Lankan school syllabus ICT unit revision notes and study sheets for Grades 6–13 at Top Bright Academy.",
-  alternates: {
-    canonical: "/notes",
-  },
-};
+  path: "/notes",
+});
 
 export default function NotesPage() {
+  const notesJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "@id": "https://topbright.lk/notes#resource",
+        name: "ICT Unit Notes & Study Sheets (Grades 6–13)",
+        description:
+          "Concise, syllabus-aligned Sri Lankan NIE ICT revision notes and printable reference sheets for Grades 6–13, O/L, and A/L.",
+        url: "https://topbright.lk/notes",
+        educationalLevel: ["Grades 6-9", "G.C.E. O/L", "G.C.E. A/L"],
+        learningResourceType: "Study Guide",
+        inLanguage: ["en", "ta"],
+        isAccessibleForFree: true,
+        provider: { "@id": ORG_ID },
+      },
+      createBreadcrumbSchema([{ name: "Unit Notes", path: "/notes" }]),
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(notesJsonLd) }}
+      />
       <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-[#8a00c2]/20 blur-[150px]" />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#f0822b]/15 blur-[150px]" />
 

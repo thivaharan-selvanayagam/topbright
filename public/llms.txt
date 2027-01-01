@@ -6,9 +6,13 @@ For the comprehensive knowledge base, full course modules, and educator credenti
 
 ## Core Navigation & Resources
 - [Home](https://topbright.lk/): Academy overview, course offerings, student portal features, and verified student testimonials.
+- [Enroll (2027 Intakes)](https://topbright.lk/enroll): Online registration for 2027 Junior ICT (Grades 6–9), G.C.E. O/L (Grades 10–11), and G.C.E. A/L (Grades 12–13) batches.
 - [About Academy](https://topbright.lk/about): Educator background (BICT Hons, University of Jaffna; Visiting Lecturer), teaching methodology, and academic philosophy.
-- [Class Timetable](https://topbright.lk/timetable): Up-to-date weekly schedule for Grades 6–13 physical and online batches.
+- [Class Timetable](https://topbright.lk/timetable): Up-to-date weekly schedule for Grades 6–11 physical and online batches (A/L times arranged individually).
 - [Study Vault](https://topbright.lk/downloads): Curated library of G.C.E. O/L and A/L ICT past papers, school term test papers, and model revision tutes.
+- [Unit Notes & Study Sheets](https://topbright.lk/notes): Syllabus-aligned ICT unit revision notes and printable reference sheets for Grades 6–13.
+- [Quizzes & Online Exams](https://topbright.lk/exams): Free auto-marked ICT MCQ practice quizzes and timed portal unit exams with instant scoring.
+- [Interactive ICT Tools & Games](https://topbright.lk/tools): Free grade-wise ICT lab featuring Hardware Device Sorter, Binary Lightbulbs, Cyber Safety Quiz, Flowchart Matcher, Number System Converter, Logic Gates Simulator, SQL Lab, and IPv4 Subnet Calculator.
 - [Video Library](https://topbright.lk/videos): High-definition recorded video lessons and revision tutorials available on-demand.
 - [Contact & Admissions](https://topbright.lk/contact): Enrollment queries, class coordination, WhatsApp hotline, and location details.
 - [Student Portal](https://topbright.lk/login): Dedicated student login for computer-based testing, progress analytics, and fee tracking.

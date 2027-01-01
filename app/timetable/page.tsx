@@ -5,15 +5,14 @@ import { db } from "@/lib/db";
 import type { TimetableEntry } from "@/lib/types";
 import TimetableClient from "@/components/TimetableClient";
 import { T } from "@/components/LocalizedText";
+import { createPageMetadata, createBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "ICT Timetable for Grades 6–11",
   description:
     "Check the weekly ICT class timetable (Monday to Saturday, 3:00 PM – 7:00 PM) for Grades 6–11 at Top Bright Academy. A/L (Grades 12–13) times are arranged individually via WhatsApp.",
-  alternates: {
-    canonical: "/timetable",
-  },
-};
+  path: "/timetable",
+});
 // Force Next.js to fetch fresh Redis data on every page visit
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -45,15 +44,20 @@ export default async function TimetablePage() {
 
   const timetableJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: timetableFaqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: timetableFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
       },
-    })),
+      createBreadcrumbSchema([{ name: "Timetable", path: "/timetable" }]),
+    ],
   };
 
   return (

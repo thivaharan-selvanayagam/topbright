@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import settings from "@/data/settings.json";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
     "Read the Privacy Policy of Top Bright Academy (topbright.lk). Learn how we protect student records, contact inquiries, portal credentials, and exam results.",
-  alternates: {
-    canonical: "/privacy",
-  },
-};
+  path: "/privacy",
+});
 
 const sections = [
   {
